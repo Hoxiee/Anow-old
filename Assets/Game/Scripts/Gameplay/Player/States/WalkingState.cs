@@ -22,7 +22,6 @@ namespace Game.Scripts.Gameplay.Player.States
             Character.Input.actions["attack"].started += OnAttack;
             Character.Input.actions["interact"].started += OnInteract;
             Character.Input.actions["dash"].started += OnDash;
-            Character.Input.actions["walk"].started += OnWalkProcess;
             Character.Input.actions["walk"].performed += OnWalkProcess;
             Character.Input.actions["walk"].canceled += OnWalkProcess;
         }
@@ -47,7 +46,6 @@ namespace Game.Scripts.Gameplay.Player.States
             
             if (_velocity.magnitude > 0) return;
             
-            Character.Input.actions["walk"].started -= OnWalkProcess;
             Character.Input.actions["walk"].performed -= OnWalkProcess;
             Character.Input.actions["walk"].canceled -= OnWalkProcess;
             
