@@ -9,7 +9,7 @@ namespace Game.Scripts.Core.DataPack
     {
         [SerializeField] private DataPackStorageSO dataPackStorage;
 
-        public DataPackStorageSO DataPackStorage;
+        public DataPackStorageSO DataPackStorage => dataPackStorage;
 
         public void InitDataPacks()
         {
