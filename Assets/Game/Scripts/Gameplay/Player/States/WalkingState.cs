@@ -20,10 +20,8 @@ namespace Game.Scripts.Gameplay.Player.States
             Character.PixelAnimator.StartAnimation("walk");
 
             Character.Input.actions["attack"].started += OnAttack;
-            Character.Input.actions["interact"].started += OnInteract;
             Character.Input.actions["dash"].started += OnDash;
-            Character.Input.actions["walk"].performed += OnWalkProcess;
-            Character.Input.actions["walk"].canceled += OnWalkProcess;
+            Character.Input.actions["interact"].started += OnInteract;
         }
 
         internal override void Exit()
@@ -33,22 +31,26 @@ namespace Game.Scripts.Gameplay.Player.States
             Character.PixelAnimator.StopAnimation();
             
             Character.Input.actions["attack"].started -= OnAttack;
-            Character.Input.actions["interact"].started -= OnInteract;
             Character.Input.actions["dash"].started -= OnDash;
+            Character.Input.actions["interact"].started -= OnInteract;
         }
 
         internal override void FixedUpdate()
         {
             base.FixedUpdate();
             
+            _velocity = Character.Input.actions["walk"].ReadValue<Vector2>();
+            
+            if (_velocity.x > 0)
+                Character.FlipRight();
+            else if (_velocity.x < 0)
+                Character.FlipLeft();
+            
             Character.Rigidbody.velocity =
                 _velocity * GameConfig.DefaultSpeedModifier * Character.Character.Data.Speed;
             
             if (_velocity.magnitude > 0) return;
-            
-            Character.Input.actions["walk"].performed -= OnWalkProcess;
-            Character.Input.actions["walk"].canceled -= OnWalkProcess;
-            
+
             StateMachine.ChangeState(Character.StandingState);
         }
 
@@ -57,24 +59,14 @@ namespace Game.Scripts.Gameplay.Player.States
             StateMachine.ChangeState(Character.AttackState);
         }
 
-        private void OnInteract(InputAction.CallbackContext context)
-        {
-            StateMachine.ChangeState(Character.InteractState);
-        }
-
         private void OnDash(InputAction.CallbackContext context)
         {
             StateMachine.ChangeState(Character.DashingState);
         }
 
-        private void OnWalkProcess(InputAction.CallbackContext context)
+        private void OnInteract(InputAction.CallbackContext context)
         {
-            _velocity = context.ReadValue<Vector2>();
-            
-            if (_velocity.x > 0)
-                Character.FlipRight();
-            else if (_velocity.x < 0)
-                Character.FlipLeft();
+            StateMachine.ChangeState(Character.InteractState);
         }
     }
 }

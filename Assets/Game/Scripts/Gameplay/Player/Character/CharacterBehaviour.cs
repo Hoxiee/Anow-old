@@ -70,6 +70,11 @@ namespace Game.Scripts.Gameplay.Player.Character
             return _stateMachine.CurrentState;
         }
 
+        public State PreviousState()
+        {
+            return _stateMachine.PreviousState;
+        }
+
         protected internal void FlipLeft()
         {
             Direction = CharacterDirection.Left;
