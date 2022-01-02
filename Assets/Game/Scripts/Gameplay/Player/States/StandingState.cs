@@ -19,7 +19,6 @@ namespace Game.Scripts.Gameplay.Player.States
             Character.Input.actions["interact"].started += OnInteract;
             Character.Input.actions["dash"].started += OnDash;
             Character.Input.actions["walk"].started += OnWalk;
-            Character.Input.actions["walk"].performed += OnWalk;
         }
 
         internal override void Exit()
@@ -32,7 +31,6 @@ namespace Game.Scripts.Gameplay.Player.States
             Character.Input.actions["interact"].started -= OnInteract;
             Character.Input.actions["dash"].started -= OnDash;
             Character.Input.actions["walk"].started -= OnWalk;
-            Character.Input.actions["walk"].performed -= OnWalk;
         }
         
         private void OnAttack(InputAction.CallbackContext context)
