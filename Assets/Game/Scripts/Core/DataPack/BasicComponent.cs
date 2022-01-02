@@ -13,6 +13,7 @@ namespace Game.Scripts.Core.DataPack
     {
         [field: SerializeField] public string Id;
         [field: SerializeField] [YamlIgnore] public Sprite Icon { get; private set; }
+        [field: SerializeField] public float Framerate = 5;
         
         public Dictionary<string, AnimationInfo> Animations = default;
         public Dictionary<string, Dictionary<string, string>> Localization = default;

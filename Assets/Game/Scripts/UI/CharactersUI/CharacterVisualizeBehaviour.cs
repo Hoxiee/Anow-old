@@ -12,41 +12,36 @@ namespace Game.Scripts.UI.CharactersUI
         [SerializeField] private Image characterVisualizeImage;
         [SerializeField] private Sprite defaultSprite;
 
-        private CharacterComponent _character;
-        private string _currentAnimation = "idle";
-        private int _cachedSpriteIndex;
+        private PixelAnimator _pixelAnimator;
 
-        private void Visualize()
+        private CharacterComponent _character;
+        private string _currentState = "idle";
+
+        private void Start()
         {
-            characterVisualizeImage.sprite = _character.Animations[_currentAnimation].Frames[_cachedSpriteIndex];
-            
-            _cachedSpriteIndex = _cachedSpriteIndex >= _character.Animations[_currentAnimation].Frames.Count - 1
-                ? 0
-                : _cachedSpriteIndex + 1;
+            _pixelAnimator = GetComponentInChildren<PixelAnimator>();
         }
 
         public void StartVisualize(CharacterComponent character)
         {
-            if (_character == character) return; // TODO: Temporary measure. Fix problem ib CharacterSelectorCardBehaviour
-
-            StopVisualize();
-            
-            _cachedSpriteIndex = default;
+            if (_character == character) return;
 
             _character = character;
-
-            if (_character?.Animations == null || !_character.Animations.ContainsKey("idle"))
+            
+            _pixelAnimator.Init(_character.Animations, _character.Framerate);
+            
+            if (_character?.Animations == null || !_character.Animations.ContainsKey(_currentState))
             {
                 characterVisualizeImage.sprite = defaultSprite;
                 return;
             }
             
-            InvokeRepeating(nameof(Visualize), 0, GameConfig.DefaultAnimationSpeed);
+            _pixelAnimator.StartAnimation(_currentState);
         }
 
         public void StopVisualize()
         {
-            CancelInvoke();
+            _pixelAnimator.StopAnimation();
         }
     }
 }

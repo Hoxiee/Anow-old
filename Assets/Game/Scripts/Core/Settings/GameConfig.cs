@@ -18,7 +18,7 @@ namespace Game.Scripts.Core.Settings
         internal static List<string> AllLanguages => new List<string> { "en", "ru" };
         internal static string DefaultLanguage => "en";
         internal static string DefaultDataPackFolder => Path.Combine(Application.dataPath, "Datapacks");
-        internal static float DefaultAnimationSpeed => .2f;
+        internal static float DefaultFramerate => 5f;
         internal static float DefaultSpeedModifier => 10f;
         internal static float DefaultDashingTime => .2f;
         #endregion

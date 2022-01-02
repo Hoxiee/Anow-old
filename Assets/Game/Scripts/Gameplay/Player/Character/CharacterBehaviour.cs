@@ -46,7 +46,7 @@ namespace Game.Scripts.Gameplay.Player.Character
             InteractState = new InteractState(this, _stateMachine);
             WalkingState = new WalkingState(this, _stateMachine);
 
-            _pixelAnimator.Init(character.Animations);
+            _pixelAnimator.Init(character.Animations, character.Framerate);
             _stateMachine.Init(StandingState);
         }
 
