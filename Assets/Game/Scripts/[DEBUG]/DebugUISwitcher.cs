@@ -1,0 +1,44 @@
+﻿using System;
+using Game.Scripts.Gameplay.Player.Character;
+using Game.Scripts.UI.CharactersUI;
+using Game.Scripts.UI.DataPackUI;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace Game.Scripts._DEBUG_
+{
+    public class DebugUISwitcher : MonoBehaviour
+    {
+        public CharacterSelectorMenuBehaviour _menuSelector;
+        public DataPackMenuBehaviour _menuDataPack;
+        public CharacterBehaviour _character;
+        [Header("Components")]
+        public Text debugText;
+
+        private bool _startRender;
+        
+        private void Update()
+        {
+            if (Input.GetKeyDown(KeyCode.K))
+                _menuSelector.OpenMenu();
+            else if (Input.GetKeyDown(KeyCode.L))
+                _menuSelector.CloseMenu();
+            
+            if (Input.GetKeyDown(KeyCode.I))
+                _menuDataPack.OpenMenu();
+            else if (Input.GetKeyDown(KeyCode.O))
+                _menuDataPack.CloseMenu();
+            
+            if (_startRender && _character.CurrentState() != null)
+            {
+                debugText.text = $"State: {_character.CurrentState().GetType().Name}";
+            }
+        }
+
+        public void StartRender()
+        {
+            _startRender = true;
+            _character = FindObjectOfType<CharacterBehaviour>();
+        }
+    }
+}

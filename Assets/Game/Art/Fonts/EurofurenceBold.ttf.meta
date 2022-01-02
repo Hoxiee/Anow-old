@@ -1,0 +1,22 @@
+fileFormatVersion: 2
+guid: 3d2dc0cbd11df814e80b8087c5d625cf
+TrueTypeFontImporter:
+  externalObjects: {}
+  serializedVersion: 4
+  fontSize: 16
+  forceTextureCase: -2
+  characterSpacing: 0
+  characterPadding: 1
+  includeFontData: 1
+  fontNames:
+  - eurofurence
+  fallbackFontReferences:
+  - {fileID: 12800000, guid: 164a6dae8b1b5184ab36d6bd307e81e7, type: 3}
+  customCharacters: 
+  fontRenderingMode: 0
+  ascentCalculationMode: 1
+  useLegacyBoundsCalculation: 0
+  shouldRoundAdvanceValue: 1
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
