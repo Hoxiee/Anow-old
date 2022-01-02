@@ -11,30 +11,33 @@ namespace Game.Scripts.Gameplay.Player.Character
         [SerializeField] private CharacterComponent character;
         
         private readonly StateMachine _stateMachine = new StateMachine();
-        private PixelAnimator _pixelAnimator;
         private SpriteRenderer _spriteRenderer;
-        private PlayerInput _input;
+        private PixelAnimator _pixelAnimator;
         private TrailRenderer _trail;
+        private PlayerInput _input;
 
         internal PixelAnimator PixelAnimator => _pixelAnimator;
-        internal PlayerInput Input => _input;
         internal CharacterComponent Character => character;
+        internal PlayerInput Input => _input;
 
-        
-        internal Rigidbody2D Rigidbody { get; private set; }
+        #region STATES
         internal State StandingState { get; private set; }
         internal State AttackState { get; private set; }
         internal State DashingState { get; private set; }
         internal State InteractState { get; private set; }
         internal State WalkingState { get; private set; }
-        internal CharacterDirection Direction { get; private set; }
-
+        #endregion
+        
+        internal Rigidbody2D Rigidbody { get; private set; }
+        internal CharacterDirection Direction { get; private set; } = CharacterDirection.Right;
+        
         private void Start()
         {
-            _pixelAnimator = GetComponentInChildren<PixelAnimator>();
             _spriteRenderer = GetComponentInChildren<SpriteRenderer>();
-            _input = GetComponent<PlayerInput>();
+            _pixelAnimator = GetComponentInChildren<PixelAnimator>();
             _trail = GetComponent<TrailRenderer>();
+            _input = GetComponent<PlayerInput>();
+            
             Rigidbody = GetComponent<Rigidbody2D>();
             
             StandingState = new StandingState(this, _stateMachine);
