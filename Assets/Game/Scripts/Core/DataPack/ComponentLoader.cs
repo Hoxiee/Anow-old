@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.IO;
 using Game.Scripts.Core.Settings;
 using Game.Scripts.Core.Tools;

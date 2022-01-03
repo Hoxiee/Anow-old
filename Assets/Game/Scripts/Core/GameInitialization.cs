@@ -4,7 +4,7 @@ using UnityEngine.Events;
 
 namespace Game.Scripts.Core
 {
-    public class InitBehaviour : MonoBehaviour
+    public class GameInitialization : MonoBehaviour
     {
         [SerializeField] private DataPackStorageSO dataPackStorage;
         

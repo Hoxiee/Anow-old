@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Game.Scripts.Core.DataPack;
@@ -10,10 +9,9 @@ using UnityEngine.UI;
 namespace Game.Scripts.UI.DataPackUI
 {
     [RequireComponent(typeof(Animator))]
-    public class DataPackMenuBehaviour : MonoBehaviour
+    public class DataPackMenu : MonoBehaviour
     {
         [SerializeField] private DataPackStorageSO packStorageSO;
-        
         
         [Header("DataPack list")]
         [SerializeField] private GameObject contentGroup;
@@ -56,7 +54,7 @@ namespace Game.Scripts.UI.DataPackUI
             yield return new WaitForSeconds(_animator.GetCurrentAnimatorStateInfo(0).normalizedTime);
             
             _eventSystem.SetSelectedGameObject(
-                contentGroup.GetComponentInChildren<DataPackCardBehaviour>().gameObject);
+                contentGroup.GetComponentInChildren<DataPackCard>().gameObject);
         }
 
         private IEnumerator CloseMenuWithAnimation()
@@ -75,13 +73,13 @@ namespace Game.Scripts.UI.DataPackUI
 
             foreach (var pack in packStorageSO.DataPacks.OrderBy(pack => pack.Name).ToList())
                 Instantiate(cardPrefab, contentGroup.transform)
-                    .GetComponent<DataPackCardBehaviour>()
+                    .GetComponent<DataPackCard>()
                     .Init(pack);
         }
 
         private void DestroyDataPackCardsUI()
         {
-            foreach (var card in contentGroup.GetComponentsInChildren<DataPackCardBehaviour>())
+            foreach (var card in contentGroup.GetComponentsInChildren<DataPackCard>())
                 Destroy(card.gameObject);
         }
 

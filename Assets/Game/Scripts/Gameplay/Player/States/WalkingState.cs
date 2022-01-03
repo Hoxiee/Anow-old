@@ -7,8 +7,6 @@ namespace Game.Scripts.Gameplay.Player.States
 {
     public class WalkingState : State
     {
-        private Vector2 _velocity;
-        
         public WalkingState(CharacterBehaviour character, StateMachine stateMachine) : base(character, stateMachine)
         {
         }
@@ -39,17 +37,17 @@ namespace Game.Scripts.Gameplay.Player.States
         {
             base.FixedUpdate();
             
-            _velocity = Character.Input.actions["walk"].ReadValue<Vector2>();
+            var velocity = Character.Input.actions["walk"].ReadValue<Vector2>();
             
-            if (_velocity.x > 0)
+            if (velocity.x > 0)
                 Character.FlipRight();
-            else if (_velocity.x < 0)
+            else if (velocity.x < 0)
                 Character.FlipLeft();
             
             Character.Rigidbody.velocity =
-                _velocity * GameConfig.DefaultSpeedModifier * Character.Character.Data.Speed;
+                velocity * GameConfig.DefaultSpeedModifier * Character.Character.Data.Speed;
             
-            if (_velocity.magnitude > 0) return;
+            if (velocity.magnitude > 0) return;
 
             StateMachine.ChangeState(Character.StandingState);
         }

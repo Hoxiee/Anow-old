@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace Game.Scripts.Core.DataPack
 {
-    public class DataPackLoaderBehaviour : MonoBehaviour
+    public class DataPackLoader : MonoBehaviour
     {
         [SerializeField] private DataPackStorageSO dataPackStorage;
 

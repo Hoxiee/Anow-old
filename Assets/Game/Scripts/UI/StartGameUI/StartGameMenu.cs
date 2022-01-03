@@ -3,7 +3,7 @@ using UnityEngine.Events;
 
 namespace Game.Scripts.UI.StartGameUI
 {
-    public class StartGameBehaviour : MonoBehaviour
+    public class StartGameMenu : MonoBehaviour
     {
         [SerializeField] private bool blockInput;
         [SerializeField] private bool destroy;
@@ -21,7 +21,7 @@ namespace Game.Scripts.UI.StartGameUI
             StartGame();
         }
 
-        public void StartGame()
+        private void StartGame()
         {
             GetComponent<Animator>().SetTrigger(Started);
             OnGameStart?.Invoke();

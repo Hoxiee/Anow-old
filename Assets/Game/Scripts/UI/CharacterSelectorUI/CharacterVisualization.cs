@@ -1,15 +1,13 @@
-﻿using System;
-using Game.Scripts.Core.Animator;
+﻿using Game.Scripts.Core.Animator;
 using Game.Scripts.Core.DataPack.Components;
-using Game.Scripts.Core.Settings;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Game.Scripts.UI.CharactersUI
+namespace Game.Scripts.UI.CharacterSelectorUI
 {
-    public class CharacterVisualizeBehaviour : MonoBehaviour
+    public class CharacterVisualization : MonoBehaviour
     {
-        [SerializeField] private Image characterVisualizeImage;
+        [SerializeField] private Image characterVisualizationImage;
         [SerializeField] private Sprite defaultSprite;
 
         private PixelAnimator _pixelAnimator;
@@ -22,7 +20,7 @@ namespace Game.Scripts.UI.CharactersUI
             _pixelAnimator = GetComponentInChildren<PixelAnimator>();
         }
 
-        public void StartVisualization(CharacterComponent character)
+        public void Init(CharacterComponent character)
         {
             if (_character == character) return;
 
@@ -31,17 +29,6 @@ namespace Game.Scripts.UI.CharactersUI
             _pixelAnimator.Init(_character.Animations, _character.Framerate);
             
             StartVisualization();
-        }
-
-        public void StartVisualization()
-        {
-            if (_character?.Animations == null || !_character.Animations.ContainsKey(_currentState))
-            {
-                characterVisualizeImage.sprite = defaultSprite;
-                return;
-            }
-
-            _pixelAnimator.StartAnimation(_currentState);
         }
 
         public void StopVisualization()
@@ -53,6 +40,17 @@ namespace Game.Scripts.UI.CharactersUI
         {
             _currentState = state;
             StartVisualization();
+        }
+
+        private void StartVisualization()
+        {
+            if (_character?.Animations == null || !_character.Animations.ContainsKey(_currentState))
+            {
+                characterVisualizationImage.sprite = defaultSprite;
+                return;
+            }
+
+            _pixelAnimator.StartAnimation(_currentState);
         }
     }
 }

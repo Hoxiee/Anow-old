@@ -3,11 +3,11 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Game.Scripts.UI.CharactersUI
+namespace Game.Scripts.UI.CharacterSelectorUI
 {
     // TODO: Add scroll snap functional to character selector
     [RequireComponent(typeof(ScrollRect))]
-    public class CharacterSelectorScrollSnapBehaviour : MonoBehaviour
+    public class SelectorScrollSnap : MonoBehaviour
     {
         [SerializeField] private RectTransform content;
         [Header("Panel size")]

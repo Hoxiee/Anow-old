@@ -1,5 +1,5 @@
 ﻿using Game.Scripts.Gameplay.Player.Character;
-using Game.Scripts.UI.CharactersUI;
+using Game.Scripts.UI.CharacterSelectorUI;
 using Game.Scripts.UI.DataPackUI;
 using UnityEngine;
 using UnityEngine.UI;
@@ -8,8 +8,8 @@ namespace Game.Scripts._DEBUG_
 {
     public class DebugUISwitcher : MonoBehaviour
     {
-        public CharacterSelectorMenuBehaviour _menuSelector;
-        public DataPackMenuBehaviour _menuDataPack;
+        public CharacterSelectorMenu _menuSelector;
+        public DataPackMenu _menuDataPack;
         public CharacterBehaviour _character;
         [Header("Components")]
         public Text debugText;

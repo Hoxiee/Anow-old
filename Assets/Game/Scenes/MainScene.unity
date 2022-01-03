@@ -990,7 +990,7 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 1130786896}
-        m_TargetAssemblyTypeName: Game.Scripts.UI.CharactersUI.CharacterVisualizeBehaviour,
+        m_TargetAssemblyTypeName: Game.Scripts.UI.CharacterSelectorUI.CharacterVisualizeBehaviour,
           Assembly-CSharp
         m_MethodName: StopVisualization
         m_Mode: 1
@@ -3525,7 +3525,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2384cb15fba84bebbe16927544fae0e5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  characterVisualizeImage: {fileID: 1048965063}
+  characterVisualizationImage: {fileID: 1048965063}
   defaultSprite: {fileID: 21300000, guid: c2a6584f38f207a4e811ad415f85737e, type: 3}
 --- !u!1 &1152733897
 GameObject:

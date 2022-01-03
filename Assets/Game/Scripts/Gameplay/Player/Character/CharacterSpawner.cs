@@ -6,24 +6,24 @@ using Random = System.Random;
 
 namespace Game.Scripts.Gameplay.Player.Character
 {
-    public class CharacterSpawnerBehaviour : MonoBehaviour
+    public class CharacterSpawner : MonoBehaviour
     {
         [SerializeField] private DataPackStorageSO packStorage;
         [SerializeField] private CharacterBehaviour characterPrefab;
         [SerializeField] private new CameraFollowing camera;
         
-        public void Spawn(CharacterComponent character)
+        public void Spawn(CharacterComponent characterComponent)
         {
-            var obj = Instantiate(characterPrefab);
-            obj.Init(character);
+            var character = Instantiate(characterPrefab);
+            character.Init(characterComponent);
             
-            camera.ChangeTarget(obj.transform);
+            camera.ChangeTarget(character.transform);
         }
 
         public void SpawnRandom()
         {
-            var rnd = new Random();
-            Spawn(packStorage.AllCharacters[rnd.Next() % packStorage.AllCharacters.Count]);
+            var random = new Random();
+            Spawn(packStorage.AllCharacters[random.Next() % packStorage.AllCharacters.Count]);
         }
     }
 }

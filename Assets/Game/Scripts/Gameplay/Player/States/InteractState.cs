@@ -15,7 +15,7 @@ namespace Game.Scripts.Gameplay.Player.States
             
         }
 
-        internal override void Exit()
+        internal override void Exit() 
         {
             base.Exit();
             
