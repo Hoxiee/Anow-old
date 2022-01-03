@@ -48,6 +48,9 @@ TagManager:
   - name: Floor
     uniqueID: 3131993583
     locked: 0
+  - name: Wall
+    uniqueID: 1702043111
+    locked: 0
   - name: Items
     uniqueID: 1861650685
     locked: 0
