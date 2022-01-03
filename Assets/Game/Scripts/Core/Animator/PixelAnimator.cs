@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Game.Scripts.Core.Settings;
 using UnityEngine;
 using UnityEngine.UI;
@@ -15,6 +16,7 @@ namespace Game.Scripts.Core.Animator
         private SpriteRenderer _spriteRenderer;
         private Image _image;
 
+        internal Action<string> AnimationStarted, AnimationChanged, AnimationStopped;
         internal string CurrentState { get; private set; } = string.Empty;
 
         internal void Init(Dictionary<string, AnimationInfo> animationFrames, float framerate)
@@ -29,17 +31,19 @@ namespace Game.Scripts.Core.Animator
                 _spriteRenderer = GetComponent<SpriteRenderer>();
         }
 
-        internal void StartAnimation(string state)
+        internal int GetCurrentAnimationLength()
         {
-            StopAnimation();
-            SetState(state);
-            _currentFrameIndex = 0;
-            ContinueAnimation();
+            return _animations[CurrentState].Frames.Count;
         }
 
-        internal void StopAnimation()
+        internal float GetCurrentAnimationDuration()
         {
-            CancelInvoke();
+            return _animations[CurrentState].Frames.Count / _framerate;
+        }
+
+        internal string GetCurrentAnimation()
+        {
+            return CurrentState;
         }
 
         internal void ContinueAnimation()
@@ -48,27 +52,51 @@ namespace Game.Scripts.Core.Animator
                 InvokeRepeating(nameof(Animate), 0, 1.0f / _framerate);
         }
 
+        internal void StartAnimation(string state)
+        {
+            _currentFrameIndex = 0;
+            
+            StopAnimation();
+            SetState(state);
+            ContinueAnimation();
+            
+            AnimationStarted?.Invoke(CurrentState);
+        }
+
+        internal void StopAnimation()
+        {
+            CancelInvoke();
+            
+            AnimationStopped?.Invoke(CurrentState);
+        }
+
         private void SetState(string state)
         {
             CurrentState = string.Empty;
             _currentFrameIndex = 0;
 
-            if (_animations is null) return;
-            if (!_animations.ContainsKey(state)) return;
+            if (_animations?.ContainsKey(state) != true) return;
 
             CurrentState = state;
+            
+            AnimationChanged?.Invoke(CurrentState);
         }
 
         private void Animate()
+        {
+            SpriteAnimate();
+
+            _currentFrameIndex = _currentFrameIndex >= _animations[CurrentState].Frames.Count - 1
+                ? 0
+                : _currentFrameIndex + 1;
+        }
+
+        private void SpriteAnimate()
         {
             if (_useImage)
                 _image.sprite = _animations[CurrentState].Frames[_currentFrameIndex];
             else
                 _spriteRenderer.sprite = _animations[CurrentState].Frames[_currentFrameIndex];
-
-            _currentFrameIndex = _currentFrameIndex >= _animations[CurrentState].Frames.Count - 1
-                ? 0
-                : _currentFrameIndex + 1;
         }
     }
 }
