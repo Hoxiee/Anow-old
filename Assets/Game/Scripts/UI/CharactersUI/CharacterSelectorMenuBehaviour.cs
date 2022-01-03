@@ -85,7 +85,7 @@ namespace Game.Scripts.UI.CharactersUI
             _character = character;
             
             UpdateCharacterInfoUI();
-            characterVisualizer.StartVisualize(_character);
+            characterVisualizer.StartVisualization(_character);
         }
 
         private void InstantiateSelectorCardUI()
