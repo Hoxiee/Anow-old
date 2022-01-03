@@ -8,7 +8,7 @@ namespace Game.Scripts.UI.CharactersUI
     [RequireComponent(typeof(Animator), typeof(Toggle))]
     public class CharacterSelectorAnimationCardBehaviour : MonoBehaviour, ISelectHandler
     {
-        [SerializeField] private AnimationInfo animation;
+        [SerializeField] private new AnimationInfo animation;
         [Space]
         [SerializeField] private Text nameText;
         
