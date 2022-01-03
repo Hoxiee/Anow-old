@@ -22,7 +22,7 @@ namespace Game.Scripts.UI.CharactersUI
             _pixelAnimator = GetComponentInChildren<PixelAnimator>();
         }
 
-        public void StartVisualize(CharacterComponent character)
+        public void StartVisualization(CharacterComponent character)
         {
             if (_character == character) return;
 
@@ -35,13 +35,18 @@ namespace Game.Scripts.UI.CharactersUI
                 characterVisualizeImage.sprite = defaultSprite;
                 return;
             }
-            
+        
             _pixelAnimator.StartAnimation(_currentState);
         }
 
-        public void StopVisualize()
+        public void StopVisualization()
         {
             _pixelAnimator.StopAnimation();
+        }
+
+        public void ChangeAnimation(string state)
+        {
+            _currentState = state;
         }
     }
 }
