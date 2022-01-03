@@ -6069,7 +6069,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _menuSelector: {fileID: 757977820}
   _menuDataPack: {fileID: 1671626218}
-  _character: {fileID: 0}
+  _character: {fileID: 8714713381477010690, guid: 315a7f6856826f84791dd2b4392b19a9,
+    type: 3}
   debugText: {fileID: 171586222}
 --- !u!1 &2000015016
 GameObject:
