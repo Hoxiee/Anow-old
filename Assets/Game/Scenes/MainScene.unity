@@ -2925,8 +2925,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   packStorageSO: {fileID: 11400000, guid: 1ddd6828ed6dc5a4c82c29f11e559fec, type: 2}
   characterVisualizer: {fileID: 1130786896}
-  contentGroup: {fileID: 634339159}
-  cardPrefab: {fileID: 3745867258159350791, guid: 57276d65fcd83514e9fba045ae04dd3a,
+  characterContentGroup: {fileID: 634339159}
+  characterCardPrefab: {fileID: 3745867258159350791, guid: 57276d65fcd83514e9fba045ae04dd3a,
     type: 3}
   animationContentGroup: {fileID: 246230559}
   animationCardPrefab: {fileID: 8600937590954817561, guid: 168385e868fcbe24bbf17537cfeb0346,

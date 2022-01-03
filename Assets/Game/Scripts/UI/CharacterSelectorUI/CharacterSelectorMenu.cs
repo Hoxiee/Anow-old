@@ -1,8 +1,8 @@
-﻿using System.Collections;
-using System.Linq;
+﻿using System.Linq;
 using Game.Scripts.Core.DataPack;
 using Game.Scripts.Core.DataPack.Components;
 using Game.Scripts.Gameplay.Player.Character;
+using Game.Scripts.UI.Base;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -10,16 +10,17 @@ using UnityEngine.UI;
 namespace Game.Scripts.UI.CharacterSelectorUI
 {
     [RequireComponent(typeof(Animator))]
-    public class CharacterSelectorMenu : MonoBehaviour
+    public class CharacterSelectorMenu : AbstractMenu
     {
+        #region SERIALIZED FIELDS
         [SerializeField] private DataPackStorageSO packStorageSO;
 
         [Header("General")]
         [SerializeField] private CharacterVisualization characterVisualizer;
 
         [Header("Selector list")]
-        [SerializeField] private GameObject contentGroup;
-        [SerializeField] private GameObject cardPrefab;
+        [SerializeField] private GameObject characterContentGroup;
+        [SerializeField] private GameObject characterCardPrefab;
 
         [Header("Animation list")]
         [SerializeField] private GameObject animationContentGroup;
@@ -29,54 +30,51 @@ namespace Game.Scripts.UI.CharacterSelectorUI
         [SerializeField] private Text characterNameText;
         [SerializeField] private Text characterDataText;
         [SerializeField] private Text characterWeaponDataText;
+        #endregion
 
-        private Animator _animator;
+        #region PRIVATE FIELDS
         private EventSystem _eventSystem;
-        private CharacterSpawner _characterSpawner;
         private CharacterComponent _character;
-        private static readonly int IsOpen = Animator.StringToHash("IsOpen");
+        private CharacterSpawner _characterSpawner;
+        #endregion
 
-        private void Awake()
+        protected override void OnAwake()
         {
-            _animator = GetComponent<Animator>();
-            _characterSpawner = FindObjectOfType<CharacterSpawner>();
             _eventSystem = FindObjectOfType<EventSystem>();
+            _characterSpawner = FindObjectOfType<CharacterSpawner>();
+        }
+
+        protected override void OnBeforeMenuOpened()
+        {
+            InstantiateCharacterCards();
+        }
+
+        protected override void OnAfterMenuOpened()
+        {
+            _eventSystem.SetSelectedGameObject(
+                characterContentGroup.GetComponentInChildren<CharacterCard>().gameObject);
         }
         
-        public void OpenMenu()
+        protected override void OnAfterMenuClosed()
         {
-            if (gameObject.activeSelf) return;
-            
-            gameObject.SetActive(true);
-            StartCoroutine(OpenMenuWithAnimation());
+            DestroyCharacterCards();
+            DestroyAnimationCards();
         }
 
-        public void CloseMenu()
+        public void SetAnimation(string newAnimation)
         {
-            if (!gameObject.activeSelf) return;
-            
-            StartCoroutine(CloseMenuWithAnimation());
+            characterVisualizer.ChangeAnimation(newAnimation);
         }
 
-        private IEnumerator OpenMenuWithAnimation()
+        public void SetCharacter(CharacterComponent character)
         {
-            InstantiateSelectorCardUI();
-            _animator.SetBool(IsOpen, true);
-            
-            yield return new WaitForSeconds(_animator.GetCurrentAnimatorStateInfo(0).normalizedTime);
-            
-            _eventSystem.SetSelectedGameObject(
-                contentGroup.GetComponentInChildren<CharacterCard>().gameObject);
-        }
+            _character = character;
 
-        private IEnumerator CloseMenuWithAnimation()
-        {
-            _animator.SetBool(IsOpen, false);
-            
-            yield return new WaitForSeconds(_animator.GetCurrentAnimatorStateInfo(0).length);
+            characterVisualizer.Init(_character);
 
-            DestroySelectorCardUI();
-            gameObject.SetActive(false);
+            DestroyAnimationCards();
+            UpdateCharacterInfoUI();
+            InstantiateAnimationCards();
         }
 
         public void SpawnSelectedCharacter()
@@ -84,51 +82,36 @@ namespace Game.Scripts.UI.CharacterSelectorUI
             _characterSpawner.Spawn(_character);
         }
 
-        public void SetCharacter(CharacterComponent character)
-        {
-            _character = character;
-            
-            DestroyAnimationListUI();
-            UpdateCharacterInfoUI();
-            InstantiateAnimationListUI();
-            characterVisualizer.Init(_character);
-        }
-        
-        public void SetAnimation(string newAnimation)
-        {
-            characterVisualizer.ChangeAnimation(newAnimation);
-        }
-
-        private void InstantiateSelectorCardUI()
+        private void InstantiateCharacterCards()
         {
             if (packStorageSO.AllCharacters.Count == 0) return;
 
             foreach (var character in packStorageSO.AllCharacters.OrderBy(ch => ch.Id))
-                Instantiate(cardPrefab, contentGroup.transform)
+                Instantiate(characterCardPrefab, characterContentGroup.transform)
                     .GetComponent<CharacterCard>()
                     .Init(character);
         }
 
-        private void InstantiateAnimationListUI()
+        private void InstantiateAnimationCards()
         {
             if (_character.Animations.Count == 0) return;
             
-            foreach (var keyValuePair in _character.Animations)
+            foreach (var animationCardPair in _character.Animations)
                 Instantiate(animationCardPrefab, animationContentGroup.transform)
                     .GetComponent<AnimationCard>()
-                    .Init(keyValuePair.Value);
+                    .Init(animationCardPair.Value);
         }
 
-        private void DestroyAnimationListUI()
+        private void DestroyCharacterCards()
+        {
+            foreach (var characterCard in characterContentGroup.GetComponentsInChildren<CharacterCard>())
+                Destroy(characterCard.gameObject);
+        }
+
+        private void DestroyAnimationCards()
         {
             foreach (var animationCard in animationContentGroup.GetComponentsInChildren<AnimationCard>())
                 Destroy(animationCard.gameObject);
-        }
-        
-        private void DestroySelectorCardUI()
-        {
-            foreach (var character in contentGroup.GetComponentsInChildren<CharacterCard>())
-                Destroy(character.gameObject);
         }
 
         private void UpdateCharacterInfoUI()

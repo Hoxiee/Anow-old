@@ -1,16 +1,16 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using Game.Scripts.Core.DataPack;
+using Game.Scripts.UI.Base;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace Game.Scripts.UI.DataPackUI
 {
-    [RequireComponent(typeof(Animator))]
-    public class DataPackMenu : MonoBehaviour
+    public class DataPackMenu : AbstractMenu
     {
+        #region SERIALIZED FIELDS
         [SerializeField] private DataPackStorageSO packStorageSO;
         
         [Header("DataPack list")]
@@ -20,67 +20,47 @@ namespace Game.Scripts.UI.DataPackUI
         [Header("DataPack info")]
         [SerializeField] private Text headerText;
         [SerializeField] private Text infoText;
+        #endregion
 
-        private Animator _animator;
+        #region PRIVATE FIELD
         private EventSystem _eventSystem;
-        private static readonly int IsOpen = Animator.StringToHash("IsOpen");
+        #endregion
 
-        private void Awake()
+        protected override void OnAwake()
         {
-            _animator = GetComponent<Animator>();
             _eventSystem = FindObjectOfType<EventSystem>();
         }
-
-        public void OpenMenu()
+        
+        protected override void OnBeforeMenuOpened()
         {
-            if (gameObject.activeSelf) return;
-            
-            gameObject.SetActive(true);
-            StartCoroutine(OpenMenuWithAnimation());
+            InstantiateDataPackCards();
         }
 
-        public void CloseMenu()
+        protected override void OnAfterMenuOpened()
         {
-            if (!gameObject.activeSelf) return;
-            
-            StartCoroutine(CloseMenuWithAnimation());
-        }
-
-        private IEnumerator OpenMenuWithAnimation()
-        {
-            InstantiateDataPackCardsUI();
-            _animator.SetBool(IsOpen, true);
-            
-            yield return new WaitForSeconds(_animator.GetCurrentAnimatorStateInfo(0).normalizedTime);
-            
             _eventSystem.SetSelectedGameObject(
                 contentGroup.GetComponentInChildren<DataPackCard>().gameObject);
         }
-
-        private IEnumerator CloseMenuWithAnimation()
+        
+        protected override void OnAfterMenuClosed()
         {
-            _animator.SetBool(IsOpen, false);
-            
-            yield return new WaitForSeconds(_animator.GetCurrentAnimatorStateInfo(0).length);
-
-            DestroyDataPackCardsUI();
-            gameObject.SetActive(false);
+            DestroyDataPackCards();
         }
 
-        private void InstantiateDataPackCardsUI()
+        private void InstantiateDataPackCards()
         {
             if (packStorageSO.DataPacks.Count == 0) return;
 
-            foreach (var pack in packStorageSO.DataPacks.OrderBy(pack => pack.Name).ToList())
+            foreach (var dataPackCard in packStorageSO.DataPacks.OrderBy(pack => pack.Name).ToList())
                 Instantiate(cardPrefab, contentGroup.transform)
                     .GetComponent<DataPackCard>()
-                    .Init(pack);
+                    .Init(dataPackCard);
         }
 
-        private void DestroyDataPackCardsUI()
+        private void DestroyDataPackCards()
         {
-            foreach (var card in contentGroup.GetComponentsInChildren<DataPackCard>())
-                Destroy(card.gameObject);
+            foreach (var dataPackCard in contentGroup.GetComponentsInChildren<DataPackCard>())
+                Destroy(dataPackCard.gameObject);
         }
 
         internal void UpdateDataPackInfoUI(DataPackInfo packInfo)
