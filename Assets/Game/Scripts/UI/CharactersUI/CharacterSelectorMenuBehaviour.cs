@@ -6,6 +6,7 @@ using Game.Scripts.Gameplay.Player.Character;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using AnimationInfo = Game.Scripts.Core.Animator.AnimationInfo;
 
 namespace Game.Scripts.UI.CharactersUI
 {
@@ -21,6 +22,10 @@ namespace Game.Scripts.UI.CharactersUI
         [SerializeField] private GameObject contentGroup;
         [SerializeField] private GameObject cardPrefab;
 
+        [Header("Animation list")]
+        [SerializeField] private GameObject animationContentGroup;
+        [SerializeField] private GameObject animationCardPrefab;
+        
         [Header("Character info")]
         [SerializeField] private Text characterNameText;
         [SerializeField] private Text characterDataText;
@@ -84,8 +89,15 @@ namespace Game.Scripts.UI.CharactersUI
         {
             _character = character;
             
+            DestroyAnimationListUI();
             UpdateCharacterInfoUI();
+            InstantiateAnimationListUI();
             characterVisualizer.StartVisualization(_character);
+        }
+        
+        public void SetAnimation(string newAnimation)
+        {
+            characterVisualizer.ChangeAnimation(newAnimation);
         }
 
         private void InstantiateSelectorCardUI()
@@ -98,6 +110,22 @@ namespace Game.Scripts.UI.CharactersUI
                     .Init(character);
         }
 
+        private void InstantiateAnimationListUI()
+        {
+            if (_character.Animations.Count == 0) return;
+            
+            foreach (var keyValuePair in _character.Animations)
+                Instantiate(animationCardPrefab, animationContentGroup.transform)
+                    .GetComponent<CharacterSelectorAnimationCardBehaviour>()
+                    .Init(keyValuePair.Value);
+        }
+
+        private void DestroyAnimationListUI()
+        {
+            foreach (var animationCard in animationContentGroup.GetComponentsInChildren<CharacterSelectorAnimationCardBehaviour>())
+                Destroy(animationCard.gameObject);
+        }
+        
         private void DestroySelectorCardUI()
         {
             foreach (var character in contentGroup.GetComponentsInChildren<CharacterSelectorCardBehaviour>())

@@ -30,12 +30,17 @@ namespace Game.Scripts.UI.CharactersUI
             
             _pixelAnimator.Init(_character.Animations, _character.Framerate);
             
+            StartVisualization();
+        }
+
+        public void StartVisualization()
+        {
             if (_character?.Animations == null || !_character.Animations.ContainsKey(_currentState))
             {
                 characterVisualizeImage.sprite = defaultSprite;
                 return;
             }
-        
+
             _pixelAnimator.StartAnimation(_currentState);
         }
 
@@ -47,6 +52,7 @@ namespace Game.Scripts.UI.CharactersUI
         public void ChangeAnimation(string state)
         {
             _currentState = state;
+            StartVisualization();
         }
     }
 }
