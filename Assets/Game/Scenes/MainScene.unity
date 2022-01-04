@@ -4353,17 +4353,17 @@ PrefabInstance:
     - target: {fileID: 5412306789916138248, guid: faf0b531d73a2704a80e4223b529b0ea,
         type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5412306789916138248, guid: faf0b531d73a2704a80e4223b529b0ea,
         type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5412306790955247656, guid: faf0b531d73a2704a80e4223b529b0ea,
         type: 3}
       propertyPath: m_SizeDelta.y
-      value: 0
+      value: -1016
       objectReference: {fileID: 0}
     - target: {fileID: 5412306791692749852, guid: faf0b531d73a2704a80e4223b529b0ea,
         type: 3}
@@ -4373,7 +4373,7 @@ PrefabInstance:
     - target: {fileID: 5412306791692749852, guid: faf0b531d73a2704a80e4223b529b0ea,
         type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5412306791692749853, guid: faf0b531d73a2704a80e4223b529b0ea,
         type: 3}
@@ -4483,12 +4483,12 @@ PrefabInstance:
     - target: {fileID: 5412306791812763140, guid: faf0b531d73a2704a80e4223b529b0ea,
         type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5412306791812763140, guid: faf0b531d73a2704a80e4223b529b0ea,
         type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: faf0b531d73a2704a80e4223b529b0ea, type: 3}
@@ -4612,12 +4612,12 @@ PrefabInstance:
     - target: {fileID: 9171388523239148229, guid: b2669a38d552458439dc140c20e6de00,
         type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9171388523362740039, guid: b2669a38d552458439dc140c20e6de00,
         type: 3}
       propertyPath: m_SizeDelta.x
-      value: 0
+      value: -876.0001
       objectReference: {fileID: 0}
     - target: {fileID: 9171388523648487141, guid: b2669a38d552458439dc140c20e6de00,
         type: 3}
@@ -4627,7 +4627,7 @@ PrefabInstance:
     - target: {fileID: 9171388523817956927, guid: b2669a38d552458439dc140c20e6de00,
         type: 3}
       propertyPath: m_SizeDelta.y
-      value: 0
+      value: -160
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b2669a38d552458439dc140c20e6de00, type: 3}
