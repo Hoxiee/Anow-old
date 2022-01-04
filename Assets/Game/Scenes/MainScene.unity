@@ -237,8 +237,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
-  m_Father: {fileID: 1999875195}
-  m_RootOrder: 1
+  m_Father: {fileID: 442754447}
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &92032262
 MonoBehaviour:
@@ -273,7 +273,7 @@ MonoBehaviour:
     IconType: 1090
     IconTexture: {fileID: 0}
     IsIconRecursive: 0
-    BackgroundType: 130
+    BackgroundType: 0
     BackgroundTexture: {fileID: 0}
     IsBackgroundRecursive: 0
     IsHidden: 0
@@ -297,7 +297,7 @@ MonoBehaviour:
     IconType: 1930
     IconTexture: {fileID: 0}
     IsIconRecursive: 0
-    BackgroundType: 70
+    BackgroundType: 0
     BackgroundTexture: {fileID: 0}
     IsBackgroundRecursive: 0
     IsHidden: 0
@@ -441,7 +441,7 @@ MonoBehaviour:
     IconType: 1810
     IconTexture: {fileID: 0}
     IsIconRecursive: 0
-    BackgroundType: 40
+    BackgroundType: 0
     BackgroundTexture: {fileID: 0}
     IsBackgroundRecursive: 0
     IsHidden: 0
@@ -453,7 +453,7 @@ MonoBehaviour:
     IconType: 1080
     IconTexture: {fileID: 0}
     IsIconRecursive: 0
-    BackgroundType: 160
+    BackgroundType: 0
     BackgroundTexture: {fileID: 0}
     IsBackgroundRecursive: 0
     IsHidden: 0
@@ -1358,6 +1358,7 @@ Transform:
   - {fileID: 1170139379}
   - {fileID: 956982168}
   - {fileID: 1799235275}
+  - {fileID: 92032261}
   m_Father: {fileID: 0}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -4168,7 +4169,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children:
   - {fileID: 362080925}
-  - {fileID: 92032261}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
