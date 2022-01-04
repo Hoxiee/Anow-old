@@ -39,11 +39,11 @@ namespace Game.Scripts.Gameplay.Player.Character
             _input = GetComponent<PlayerInput>();
             
             Rigidbody = GetComponent<Rigidbody2D>();
-            
-            StandingState = new StandingState(this, _stateMachine);
+
             AttackState = new AttackState(this, _stateMachine);
             DashingState = new DashingState(this, _stateMachine);
             InteractState = new InteractState(this, _stateMachine);
+            StandingState = new StandingState(this, _stateMachine);
             WalkingState = new WalkingState(this, _stateMachine);
 
             _pixelAnimator.Init(character.Animations, character.Framerate);
