@@ -17,6 +17,8 @@ namespace Game.Scripts.UI.Base
 
         private void Start()
         {
+            gameObject.SetActive(false);
+            
             OnStart();
         }
 
