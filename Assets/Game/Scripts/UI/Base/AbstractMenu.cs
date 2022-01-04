@@ -11,14 +11,12 @@ namespace Game.Scripts.UI.Base
         private void Awake()
         {
             _animator = GetComponent<Animator>();
-            
+
             OnAwake();
         }
 
         private void Start()
         {
-            gameObject.SetActive(false);
-            
             OnStart();
         }
 
