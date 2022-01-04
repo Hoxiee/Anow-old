@@ -40,7 +40,7 @@ namespace Game.Scripts.Core.DataPack
             return AllItems.Find(component => component.Id == id);
         }
 
-        internal CompanionComponent GetNpcById(string id)
+        internal CompanionComponent GetCompanionById(string id)
         {
             return AllCompanions.Find(component => component.Id == id);
         }
