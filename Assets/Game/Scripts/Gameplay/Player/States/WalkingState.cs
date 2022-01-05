@@ -45,7 +45,7 @@ namespace Game.Scripts.Gameplay.Player.States
                 Character.FlipLeft();
             
             Character.Rigidbody.velocity =
-                velocity * GameConfig.DefaultSpeedModifier * Character.Character.Data.Speed;
+                velocity * GameConfig.DefaultSpeedModifier * Character.Stats.Data.Speed;
             
             if (velocity.magnitude > 0) return;
 
