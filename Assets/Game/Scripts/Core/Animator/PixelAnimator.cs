@@ -5,7 +5,6 @@ using UnityEngine.UI;
 
 namespace Game.Scripts.Core.Animator
 {
-    [RequireComponent(typeof(SpriteRenderer))]
     public class PixelAnimator : MonoBehaviour
     {
         private Dictionary<string, AnimationInfo> _animations;
