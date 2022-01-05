@@ -6,6 +6,7 @@ using UnityEngine.InputSystem;
 
 namespace Game.Scripts.Gameplay.Player.Character
 {
+    [RequireComponent(typeof(Rigidbody2D), typeof(CapsuleCollider2D))]
     public class CharacterBehaviour : MonoBehaviour 
     {
         [SerializeField] private CharacterComponent character;
@@ -17,9 +18,13 @@ namespace Game.Scripts.Gameplay.Player.Character
         private PlayerInput _input;
 
         internal PixelAnimator PixelAnimator => _pixelAnimator;
-        internal CharacterComponent Character => character;
+        internal CharacterComponent Stats => character;
         internal PlayerInput Input => _input;
 
+        internal CapsuleCollider2D Collider { get; private set; }
+        internal Rigidbody2D Rigidbody { get; private set; }
+        internal CharacterDirection Direction { get; private set; } = CharacterDirection.Right;
+        
         #region STATES
         internal State StandingState { get; private set; }
         internal State AttackState { get; private set; }
@@ -28,16 +33,14 @@ namespace Game.Scripts.Gameplay.Player.Character
         internal State WalkingState { get; private set; }
         #endregion
         
-        internal Rigidbody2D Rigidbody { get; private set; }
-        internal CharacterDirection Direction { get; private set; } = CharacterDirection.Right;
-        
         private void Start()
         {
             _spriteRenderer = GetComponentInChildren<SpriteRenderer>();
             _pixelAnimator = GetComponentInChildren<PixelAnimator>();
             _trail = GetComponent<TrailRenderer>();
             _input = GetComponent<PlayerInput>();
-            
+
+            Collider = GetComponent<CapsuleCollider2D>();
             Rigidbody = GetComponent<Rigidbody2D>();
 
             AttackState = new AttackState(this, _stateMachine);
