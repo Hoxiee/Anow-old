@@ -4469,6 +4469,77 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 1843215826}
     m_Modifications:
+    - target: {fileID: 3309432384015528906, guid: b2669a38d552458439dc140c20e6de00,
+        type: 3}
+      propertyPath: m_FlipX
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3309432384015528906, guid: b2669a38d552458439dc140c20e6de00,
+        type: 3}
+      propertyPath: m_FlipY
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3309432384015528906, guid: b2669a38d552458439dc140c20e6de00,
+        type: 3}
+      propertyPath: m_Size.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3309432384015528906, guid: b2669a38d552458439dc140c20e6de00,
+        type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: bcfd8579be8c21d4597b10a3d52510e1,
+        type: 3}
+    - target: {fileID: 3309432384015528906, guid: b2669a38d552458439dc140c20e6de00,
+        type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3309432384015528906, guid: b2669a38d552458439dc140c20e6de00,
+        type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3309432384015528906, guid: b2669a38d552458439dc140c20e6de00,
+        type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3309432384015528906, guid: b2669a38d552458439dc140c20e6de00,
+        type: 3}
+      propertyPath: m_DrawMode
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3309432384015528906, guid: b2669a38d552458439dc140c20e6de00,
+        type: 3}
+      propertyPath: m_SortingLayer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3309432384015528906, guid: b2669a38d552458439dc140c20e6de00,
+        type: 3}
+      propertyPath: m_SortingLayerID
+      value: 80238899
+      objectReference: {fileID: 0}
+    - target: {fileID: 3309432384015528906, guid: b2669a38d552458439dc140c20e6de00,
+        type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9171388523015288792, guid: b2669a38d552458439dc140c20e6de00,
+        type: 3}
+      propertyPath: m_Type
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9171388523015288792, guid: b2669a38d552458439dc140c20e6de00,
+        type: 3}
+      propertyPath: m_PreserveAspect
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9171388523015288794, guid: b2669a38d552458439dc140c20e6de00,
+        type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 9171388523239148228, guid: b2669a38d552458439dc140c20e6de00,
         type: 3}
       propertyPath: m_Pivot.x
