@@ -49,4 +49,11 @@
         Salvation,
         Summon
     }
+
+    public enum CharacterDashType
+    {
+        Dash,
+        DashWithDamage,
+        Teleportation,
+    }
 }

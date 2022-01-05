@@ -19,7 +19,9 @@ namespace Game.Scripts.Core.DataPack.Components
             public int Hp = 5;
             public int Def = 5;
             public float Speed = 1.0f;
+            public CharacterDashType DashType = CharacterDashType.Dash;
             public int DashCount = 2;
+            public float DashLength = 4f;
         }
 
         [System.Serializable]
