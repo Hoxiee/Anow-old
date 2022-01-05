@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
-using Game.Scripts.Core.Settings;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace Game.Scripts.Core.Animator
 {
+    [RequireComponent(typeof(SpriteRenderer))]
     public class PixelAnimator : MonoBehaviour
     {
         private Dictionary<string, AnimationInfo> _animations;
