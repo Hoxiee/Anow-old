@@ -1,3 +1,4 @@
+using System;
 using Game.Scripts.Core.Animator;
 using Game.Scripts.Core.DataPack.Components;
 using Game.Scripts.Gameplay.Player.States;
@@ -33,7 +34,7 @@ namespace Game.Scripts.Gameplay.Player.Character
         internal State WalkingState { get; private set; }
         #endregion
         
-        private void Start()
+        private void Awake()
         {
             _spriteRenderer = GetComponentInChildren<SpriteRenderer>();
             _pixelAnimator = GetComponentInChildren<PixelAnimator>();
@@ -42,7 +43,10 @@ namespace Game.Scripts.Gameplay.Player.Character
 
             Collider = GetComponent<CapsuleCollider2D>();
             Rigidbody = GetComponent<Rigidbody2D>();
+        }
 
+        private void Start()
+        {
             AttackState = new AttackState(this, _stateMachine);
             DashingState = new DashingState(this, _stateMachine);
             InteractState = new InteractState(this, _stateMachine);
@@ -51,6 +55,8 @@ namespace Game.Scripts.Gameplay.Player.Character
 
             _pixelAnimator.Init(character.Animations, character.Framerate);
             _stateMachine.Init(StandingState);
+            
+            _spriteRenderer.size = character.Animations["idle"].Size;
         }
 
         private void Update()
