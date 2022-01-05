@@ -166,6 +166,9 @@ MonoBehaviour:
       Chance: 0.5
       Materials: []
       PortalLevel: 1
+    Visual:
+      Trail: 0
+      Color: FFFFFF
 --- !u!114 &-6626513726612968173
 MonoBehaviour:
   m_ObjectHideFlags: 0

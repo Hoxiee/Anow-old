@@ -17,7 +17,7 @@ data:
 
 # Each attack duration depends on animation frames count.
 attack:
-    weapon: Staff           # [Gauntlet, Sword, Spear, Staff] {Gauntlet} # Weapon type
+    weapon: Staff           # [Gauntlet, Sword, Spear, Staff] {Gauntlet}
     damage: 10              # [1-100] {5} # Attack power
     chain: 4                # [1-8] {3} # Max attack chain
     chain_cooldown: 1.0     # [0.1-2.0] {1.0} # Cooldown with attack chains
@@ -27,7 +27,7 @@ attack:
 
 # OBTAINING TYPE: Recruitment
 # obtaining:
-#     method: Recruitment # [Recruitment, Salvation, Summon] {null} # Obtaining method
+#     method: Recruitment # [Recruitment, Salvation, Summon] {null}
 #     currency: Gold      # [Gold] # Currency 
 #     cost: 100           # [10-2147483647]
 
@@ -44,6 +44,11 @@ attack:
 #         - id: ExampleItem
 #           count: 1
 #     portal_level: 1 # [1-3] {1}
+
+# Character visual config
+visual:
+    trail: Color   # [None, Color, Shadows] {None - no trail} # Trail type
+    color: FFFFFF  # [hex] Trail color in hex
 
 # Player collider size - x:1, y:2 units.
 framerate: 5                    # {5}

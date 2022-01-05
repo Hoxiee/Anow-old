@@ -1,5 +1,7 @@
 ﻿using System.Collections.Generic;
+using Game.Scripts.Core.Animator;
 using Game.Scripts.Gameplay;
+using UnityEngine;
 
 namespace Game.Scripts.Core.DataPack.Components
 {
@@ -9,6 +11,7 @@ namespace Game.Scripts.Core.DataPack.Components
         public CharacterData Data;
         public CharacterAttack Attack;
         public CharacterObtaining Obtaining;
+        public CharacterVisual Visual;
 
         [System.Serializable]
         public class CharacterData
@@ -44,6 +47,15 @@ namespace Game.Scripts.Core.DataPack.Components
             // summon
             public List<Material> Materials;
             public int PortalLevel = 1;
+        }
+
+        [System.Serializable]
+        public class CharacterVisual
+        {
+            public TrailType Trail = TrailType.None;
+            
+            // color
+            public string Color = "FFFFFF";
         }
 
         [System.Serializable]
