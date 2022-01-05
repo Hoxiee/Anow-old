@@ -18,7 +18,7 @@ data:
     dash_count: 5           # [0-30] {2}
     dash_length: 4          # [1-8] {4}
 
-# Each attack duration depends on animation frames count.
+# Each attack duration depends on animation frames count
 attack:
     weapon: Staff           # [Gauntlet, Sword, Spear, Staff] {Gauntlet}
     damage: 10              # [1-100] {5} # Attack power
