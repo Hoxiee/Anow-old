@@ -1,4 +1,3 @@
-using System;
 using Game.Scripts.Core.Settings;
 using Game.Scripts.Gameplay.Player.Character;
 using UnityEngine;
