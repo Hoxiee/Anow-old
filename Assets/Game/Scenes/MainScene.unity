@@ -469,7 +469,7 @@ GameObject:
   - component: {fileID: 111959728}
   - component: {fileID: 111959727}
   - component: {fileID: 111959726}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Static Sprite_04
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -680,7 +680,7 @@ GameObject:
   - component: {fileID: 184907482}
   - component: {fileID: 184907481}
   - component: {fileID: 184907480}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Static Sprite_06
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -812,7 +812,7 @@ GameObject:
   - component: {fileID: 211900320}
   - component: {fileID: 211900319}
   - component: {fileID: 211900318}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Wall_Bottom
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1043,7 +1043,7 @@ GameObject:
   - component: {fileID: 408667737}
   - component: {fileID: 408667736}
   - component: {fileID: 408667735}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Static Sprite_03
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1173,7 +1173,7 @@ GameObject:
   m_Component:
   - component: {fileID: 424499544}
   - component: {fileID: 424499545}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Floor
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1255,7 +1255,7 @@ GameObject:
   m_Component:
   - component: {fileID: 431546611}
   - component: {fileID: 431546612}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Example_Interactable_Item
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1374,7 +1374,7 @@ GameObject:
   - component: {fileID: 479658352}
   - component: {fileID: 479658351}
   - component: {fileID: 479658350}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Static Sprite_08
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1503,7 +1503,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 500625728}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1642,7 +1642,7 @@ GameObject:
   - component: {fileID: 588558438}
   - component: {fileID: 588558437}
   - component: {fileID: 588558436}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Static Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1774,7 +1774,7 @@ GameObject:
   - component: {fileID: 603785660}
   - component: {fileID: 603785659}
   - component: {fileID: 603785658}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Static Sprite_02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1904,7 +1904,7 @@ GameObject:
   m_Component:
   - component: {fileID: 609162067}
   - component: {fileID: 609162068}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: RITAAA
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1986,7 +1986,7 @@ GameObject:
   m_Component:
   - component: {fileID: 634626682}
   - component: {fileID: 634626683}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: STONKS
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2068,7 +2068,7 @@ GameObject:
   m_Component:
   - component: {fileID: 649781467}
   - component: {fileID: 649781468}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: APHO
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2152,7 +2152,7 @@ GameObject:
   - component: {fileID: 676716476}
   - component: {fileID: 676716475}
   - component: {fileID: 676716474}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Static Sprite_10
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2281,7 +2281,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 719188588}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Test_HUB
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2320,7 +2320,7 @@ GameObject:
   - component: {fileID: 744309173}
   - component: {fileID: 744309172}
   - component: {fileID: 744309171}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Static Sprite_01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2473,7 +2473,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 781907804}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Test
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2562,7 +2562,7 @@ GameObject:
   - component: {fileID: 995167034}
   - component: {fileID: 995167033}
   - component: {fileID: 995167032}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Static Sprite_09
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2692,7 +2692,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1152733898}
   - component: {fileID: 1152733899}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cringe1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2852,7 +2852,7 @@ GameObject:
   - component: {fileID: 1184751900}
   - component: {fileID: 1184751899}
   - component: {fileID: 1184751898}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Wall_Left
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2981,7 +2981,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1244438390}
   - component: {fileID: 1244438391}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cringe3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3065,7 +3065,7 @@ GameObject:
   - component: {fileID: 1279832058}
   - component: {fileID: 1279832057}
   - component: {fileID: 1279832056}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Wall_Rght
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3208,7 +3208,7 @@ GameObject:
   - component: {fileID: 1330922735}
   - component: {fileID: 1330922734}
   - component: {fileID: 1330922733}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Static Sprite_07
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3338,7 +3338,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1382443725}
   - component: {fileID: 1382443726}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cringe2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3485,7 +3485,7 @@ GameObject:
   - component: {fileID: 1438193780}
   - component: {fileID: 1438193779}
   - component: {fileID: 1438193778}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Wall_Top
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3613,7 +3613,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1466402280}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: '[ENV]'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3871,7 +3871,7 @@ GameObject:
   - component: {fileID: 1697648931}
   - component: {fileID: 1697648930}
   - component: {fileID: 1697648929}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Static Sprite_05
   m_TagString: Untagged
   m_Icon: {fileID: 0}
