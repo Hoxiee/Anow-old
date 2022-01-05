@@ -1,8 +1,6 @@
-using System;
 using Game.Scripts.Core.Settings;
 using Game.Scripts.Gameplay.Player.Character;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 namespace Game.Scripts.Gameplay.Player.States
 {
