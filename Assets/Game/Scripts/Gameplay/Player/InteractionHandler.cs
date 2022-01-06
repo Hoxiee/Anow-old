@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Game.Scripts.Gameplay.Entity;
 using UnityEngine;
 
@@ -28,14 +27,7 @@ namespace Game.Scripts.Gameplay.Player
             _nearestObjects.Remove(col.gameObject);
         }
 
-        private void FixedUpdate()
-        {
-            if (_nearestObjects.Count == 0) return;
-            
-            
-        }
-
-        private GameObject GetNearestObject()
+        internal GameObject GetNearestObject()
         {
             GameObject nearest = null;
             var minDistance = float.MaxValue;
