@@ -57,6 +57,9 @@ TagManager:
   - name: Units
     uniqueID: 3393972251
     locked: 0
+  - name: Items
+    uniqueID: 1185349343
+    locked: 0
   - name: Player
     uniqueID: 917416901
     locked: 0
