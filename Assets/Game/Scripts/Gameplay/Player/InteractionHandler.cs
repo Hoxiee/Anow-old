@@ -1,0 +1,30 @@
+﻿using System.Collections.Generic;
+using Game.Scripts.Gameplay.Entity;
+using UnityEngine;
+
+namespace Game.Scripts.Gameplay.Player
+{
+    [RequireComponent(typeof(CircleCollider2D))]
+    public class InteractionHandler : MonoBehaviour
+    {
+        [SerializeField] private List<GameObject> _nearestObjects;
+
+        private void OnTriggerEnter2D(Collider2D col)
+        {
+            if (!col.TryGetComponent(typeof(IInteractable), out _)) return;
+            
+            if (_nearestObjects.Contains(col.gameObject)) return;
+                
+            _nearestObjects.Add(col.gameObject);
+
+            col.GetComponent<IInteractable>().Interact();
+        }
+
+        private void OnTriggerExit2D(Collider2D col)
+        {
+            if (!col.TryGetComponent(typeof(IInteractable), out _)) return;
+            
+            _nearestObjects.Remove(col.gameObject);
+        }
+    }
+}
