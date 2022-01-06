@@ -12,7 +12,7 @@ namespace Game.Scripts.Gameplay.Player.States
         {
             base.Enter();
             
-            Character.PixelAnimator.StartAnimation("attack1");
+            Character.StartAnimation("attack1");
             
             StateMachine.ChangeState(StateMachine.PreviousState);
         }

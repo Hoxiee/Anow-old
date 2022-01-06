@@ -17,8 +17,7 @@ namespace Game.Scripts.Gameplay.Player.Character
         private PixelAnimator _pixelAnimator;
         private TrailRenderer _trail;
         private PlayerInput _input;
-
-        internal PixelAnimator PixelAnimator => _pixelAnimator;
+        
         internal CharacterComponent Stats => character;
         internal PlayerInput Input => _input;
 
@@ -55,8 +54,6 @@ namespace Game.Scripts.Gameplay.Player.Character
 
             _pixelAnimator.Init(character.Animations, character.Framerate);
             _stateMachine.Init(StandingState);
-            
-            _spriteRenderer.size = character.Animations["idle"].Size;
         }
 
         private void Update()
@@ -84,7 +81,18 @@ namespace Game.Scripts.Gameplay.Player.Character
             return _stateMachine.PreviousState;
         }
 
-        protected internal void FlipLeft()
+        internal void StartAnimation(string state)
+        {
+            if (_pixelAnimator.StartAnimation(state))
+                _spriteRenderer.size = character.Animations[state].Size;
+        }
+
+        internal void StopAnimation()
+        {
+            _pixelAnimator.StopAnimation();
+        }
+
+        internal void FlipLeft()
         {
             Direction = CharacterDirection.Left;
             _spriteRenderer.flipX = true;

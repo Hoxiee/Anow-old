@@ -18,7 +18,7 @@ namespace Game.Scripts.Gameplay.Player.States
             base.Enter();
 
             Character.StartTrail();
-            Character.PixelAnimator.StartAnimation("dash");
+            Character.StartAnimation("dash");
 
             _direction = Character.Rigidbody.velocity.normalized.magnitude > 0
                 ? Character.Rigidbody.velocity.normalized
@@ -34,7 +34,7 @@ namespace Game.Scripts.Gameplay.Player.States
             base.Exit();
 
             Character.StopTrail();
-            Character.PixelAnimator.StopAnimation();
+            Character.StopAnimation();
         }
 
         internal override void FixedUpdate()

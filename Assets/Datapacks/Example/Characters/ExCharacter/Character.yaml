@@ -58,23 +58,23 @@ framerate: 5                    # {5}
 animations:
     idle:
         folder: Idle            # Relative path to folder with animation frames from Animations folder
-        size: {x: 0.5, y: 0.5}
+        size: {x: 2, y: 2}
         offset: {x: 0, y: 0}
     walk:
         folder: Movement        # Relative path to folder with animation frames from Animations folder
-        size: {x: 0.5, y: 0.5}
+        size: {x: 2, y: 2}
         offset: {x: 0, y: 0}
     dash:
         folder: Movement        # Relative path to folder with animation frames from Animations folder
-        size: {x: 0.5, y: 0.5}
+        size: {x: 2, y: 2}
         offset: {x: 0, y: 0}
     attack1:
         folder: Attack          # Relative path to folder with animation frames from Animations folder
-        size: {x: 1, y: 0.5}
+        size: {x: 2, y: 2}
         offset: {x: 0.25, y: 0}
     attack2:
         folder: Attack          # Relative path to folder with animation frames from Animations folder
-        size: {x: 1, y: 1}
+        size: {x: 2, y: 2}
         offset: {x: 0, y: 0.25}
 
 # If doesn't exist localization for current selected languge,

@@ -15,7 +15,7 @@ namespace Game.Scripts.Gameplay.Player.States
         {
             base.Enter();
             
-            Character.PixelAnimator.StartAnimation("walk");
+            Character.StartAnimation("walk");
 
             Character.Input.actions["attack"].started += OnAttack;
             Character.Input.actions["dash"].started += OnDash;
@@ -26,7 +26,7 @@ namespace Game.Scripts.Gameplay.Player.States
         {
             base.Exit();
             
-            Character.PixelAnimator.StopAnimation();
+            Character.StopAnimation();
             
             Character.Input.actions["attack"].started -= OnAttack;
             Character.Input.actions["dash"].started -= OnDash;

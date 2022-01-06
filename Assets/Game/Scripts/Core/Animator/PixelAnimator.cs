@@ -51,15 +51,17 @@ namespace Game.Scripts.Core.Animator
                 InvokeRepeating(nameof(Animate), 0, 1.0f / _framerate);
         }
 
-        internal void StartAnimation(string state)
+        internal bool StartAnimation(string state)
         {
             _currentFrameIndex = 0;
             
             StopAnimation();
-            SetState(state);
+            if (!SetState(state)) return false;
             ContinueAnimation();
             
             AnimationStarted?.Invoke(CurrentState);
+
+            return true;
         }
 
         internal void StopAnimation()
@@ -69,16 +71,18 @@ namespace Game.Scripts.Core.Animator
             AnimationStopped?.Invoke(CurrentState);
         }
 
-        private void SetState(string state)
+        private bool SetState(string state)
         {
             CurrentState = string.Empty;
             _currentFrameIndex = 0;
 
-            if (_animations?.ContainsKey(state) != true) return;
+            if (_animations?.ContainsKey(state) != true) return false;
 
             CurrentState = state;
             
             AnimationChanged?.Invoke(CurrentState);
+
+            return true;
         }
 
         private void Animate()
