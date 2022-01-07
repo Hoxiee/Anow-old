@@ -4207,31 +4207,14 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1799235275}
-  - component: {fileID: 1799235274}
   - component: {fileID: 1799235276}
   m_Layer: 0
-  m_Name: CharacterSpawner
+  m_Name: PlayerSpawner
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1799235274
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1799235273}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c2b52244fe404ebf9d0b5263753c787f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  packStorage: {fileID: 11400000, guid: 1ddd6828ed6dc5a4c82c29f11e559fec, type: 2}
-  characterPrefab: {fileID: 8714713381477010690, guid: 315a7f6856826f84791dd2b4392b19a9,
-    type: 3}
-  camera: {fileID: 519420030}
 --- !u!4 &1799235275
 Transform:
   m_ObjectHideFlags: 0
