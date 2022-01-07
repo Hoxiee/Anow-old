@@ -18,6 +18,16 @@ namespace Game.Scripts.Core.Animator
         internal Action<string> AnimationStarted, AnimationChanged, AnimationStopped;
         internal string CurrentState { get; private set; } = string.Empty;
 
+        private void OnEnable()
+        {
+            ContinueAnimation();
+        }
+
+        private void OnDisable()
+        {
+            StopAnimation();
+        }
+
         internal void Init(Dictionary<string, AnimationInfo> animationFrames, float framerate)
         {
             _animations = animationFrames;
