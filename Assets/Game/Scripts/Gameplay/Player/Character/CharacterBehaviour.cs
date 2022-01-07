@@ -16,15 +16,14 @@ namespace Game.Scripts.Gameplay.Player.Character
         private SpriteRenderer _spriteRenderer;
         private PixelAnimator _pixelAnimator;
         private TrailRenderer _trail;
-        private PlayerInput _input;
-        
+
         internal CharacterComponent Stats => character;
-        internal PlayerInput Input => _input;
 
         internal CapsuleCollider2D Collider { get; private set; }
         internal Rigidbody2D Rigidbody { get; private set; }
+        internal PlayerInput Input { get; private set; }
         internal CharacterDirection Direction { get; private set; } = CharacterDirection.Right;
-        
+
         #region STATES
         internal State StandingState { get; private set; }
         internal State AttackState { get; private set; }
@@ -38,7 +37,6 @@ namespace Game.Scripts.Gameplay.Player.Character
             _spriteRenderer = GetComponentInChildren<SpriteRenderer>();
             _pixelAnimator = GetComponentInChildren<PixelAnimator>();
             _trail = GetComponent<TrailRenderer>();
-            _input = GetComponent<PlayerInput>();
 
             Collider = GetComponent<CapsuleCollider2D>();
             Rigidbody = GetComponent<Rigidbody2D>();
@@ -66,9 +64,15 @@ namespace Game.Scripts.Gameplay.Player.Character
             _stateMachine.CurrentState.FixedUpdate();
         }
 
-        public void Init(CharacterComponent component)
+        private void OnDestroy()
+        {
+            _stateMachine.Destroy();
+        }
+
+        public void Init(CharacterComponent component, PlayerInput input = null)
         {
             character = component;
+            Input = input;
         }
 
         public State CurrentState()

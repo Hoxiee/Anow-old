@@ -1693,7 +1693,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 519420028}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.081334166, y: -2.277995, z: -8.792756}
+  m_LocalPosition: {x: 0, y: 0, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_Children: []
   m_Father: {fileID: 1415881205}
@@ -4208,6 +4208,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1799235275}
   - component: {fileID: 1799235274}
+  - component: {fileID: 1799235276}
   m_Layer: 0
   m_Name: CharacterSpawner
   m_TagString: Untagged
@@ -4245,6 +4246,21 @@ Transform:
   m_Father: {fileID: 442754447}
   m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1799235276
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1799235273}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1aad6ebffedc4316b51826393b44d699, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerPrefab: {fileID: 1408337285036391424, guid: ce6cace3409ef874096b11171249a200,
+    type: 3}
+  camera: {fileID: 519420030}
 --- !u!1 &1843215822
 GameObject:
   m_ObjectHideFlags: 0
@@ -4474,9 +4490,44 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4314884184607074960, guid: a84fe886d586b6b498abac32133c6c85,
         type: 3}
+      propertyPath: OnGameStart.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4314884184607074960, guid: a84fe886d586b6b498abac32133c6c85,
+        type: 3}
+      propertyPath: OnGameStart.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4314884184607074960, guid: a84fe886d586b6b498abac32133c6c85,
+        type: 3}
       propertyPath: OnGameStart.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 757977820}
+    - target: {fileID: 4314884184607074960, guid: a84fe886d586b6b498abac32133c6c85,
+        type: 3}
+      propertyPath: OnGameStart.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1799235276}
+    - target: {fileID: 4314884184607074960, guid: a84fe886d586b6b498abac32133c6c85,
+        type: 3}
+      propertyPath: OnGameStart.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4314884184607074960, guid: a84fe886d586b6b498abac32133c6c85,
+        type: 3}
+      propertyPath: OnGameStart.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: SpawnPlayer
+      objectReference: {fileID: 0}
+    - target: {fileID: 4314884184607074960, guid: a84fe886d586b6b498abac32133c6c85,
+        type: 3}
+      propertyPath: OnGameStart.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: Game.Scripts.Gameplay.Player.PlayerSpawner, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4314884184607074960, guid: a84fe886d586b6b498abac32133c6c85,
+        type: 3}
+      propertyPath: OnGameStart.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 4314884184607074972, guid: a84fe886d586b6b498abac32133c6c85,
         type: 3}
       propertyPath: m_Name

@@ -1,6 +1,7 @@
 ﻿using System.Linq;
 using Game.Scripts.Core.DataPack;
 using Game.Scripts.Core.DataPack.Components;
+using Game.Scripts.Gameplay.Player;
 using Game.Scripts.Gameplay.Player.Character;
 using Game.Scripts.UI.Base;
 using UnityEngine;
@@ -35,13 +36,15 @@ namespace Game.Scripts.UI.CharacterSelectorUI
         #region PRIVATE FIELDS
         private EventSystem _eventSystem;
         private CharacterComponent _character;
-        private CharacterSpawner _characterSpawner;
+        private PlayerSpawner _playerSpawner;
+        private PlayerBehaviour _player;
         #endregion
 
         protected override void OnAwake()
         {
             _eventSystem = FindObjectOfType<EventSystem>();
-            _characterSpawner = FindObjectOfType<CharacterSpawner>();
+            _playerSpawner = FindObjectOfType<PlayerSpawner>();
+            _player = FindObjectOfType<PlayerBehaviour>();
         }
 
         protected override void OnBeforeMenuOpened()
@@ -79,7 +82,15 @@ namespace Game.Scripts.UI.CharacterSelectorUI
 
         public void SpawnSelectedCharacter()
         {
-            _characterSpawner.Spawn(_character);
+            if (_player != null)
+            {
+                _player.ChangeCharacter(_character);
+                return;
+            }
+            
+            _playerSpawner.SpawnPlayer();
+            _player = FindObjectOfType<PlayerBehaviour>();
+            _player.ChangeCharacter(_character);
         }
 
         private void InstantiateCharacterCards()

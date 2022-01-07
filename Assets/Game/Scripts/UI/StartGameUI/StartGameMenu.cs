@@ -14,7 +14,7 @@ namespace Game.Scripts.UI.StartGameUI
 
         private void Update()
         {
-            if (destroy) Destroy();
+            if (destroy) Destroy(gameObject);
             
             if (blockInput || !Input.anyKey) return;
             
@@ -25,11 +25,6 @@ namespace Game.Scripts.UI.StartGameUI
         {
             GetComponent<Animator>().SetTrigger(Started);
             OnGameStart?.Invoke();
-        }
-
-        private void Destroy()
-        {
-            Destroy(gameObject);
         }
     }
 }

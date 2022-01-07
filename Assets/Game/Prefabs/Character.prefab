@@ -155,6 +155,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa406e094e624d6890c676b6fab81a8f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _nearestObjects: []
 --- !u!1 &8609207829895993733
 GameObject:
   m_ObjectHideFlags: 0
@@ -246,7 +247,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Actions: {fileID: -944628639613478452, guid: 12bb2794b27ce104e931e5c20d337d64,
     type: 3}
-  m_NotificationBehavior: 2
+  m_NotificationBehavior: 3
   m_UIInputModule: {fileID: 0}
   m_DeviceLostEvent:
     m_PersistentCalls:

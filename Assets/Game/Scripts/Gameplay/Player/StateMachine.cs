@@ -18,5 +18,10 @@ namespace Game.Scripts.Gameplay.Player
             CurrentState = newState;
             CurrentState.Enter();
         }
+
+        internal void Destroy()
+        {
+            CurrentState.Exit();
+        }
     }
 }
