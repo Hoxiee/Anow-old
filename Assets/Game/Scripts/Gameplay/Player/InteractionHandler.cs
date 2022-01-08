@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using Game.Scripts.Gameplay.Entity;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Game.Scripts.Gameplay.Player
 {
@@ -16,8 +17,10 @@ namespace Game.Scripts.Gameplay.Player
 
         internal GameObject NearestObject => nearestObject;
 
+        private float _nearestObjectColliderHeight;
         private GameObject _tooltip;
         private RectTransform _rect;
+        private Text _text;
         private UnityEngine.Camera _camera;
         private Canvas _canvas;
 
@@ -28,8 +31,9 @@ namespace Game.Scripts.Gameplay.Player
             
             _tooltip = Instantiate(tooltipPrefab, Vector3.zero, Quaternion.identity, _canvas.transform);
             _tooltip.transform.SetAsFirstSibling();
-            
+
             _rect = _tooltip.GetComponent<RectTransform>();
+            _text = _tooltip.GetComponentInChildren<Text>();
         }
 
         private void OnDestroy()
@@ -55,9 +59,22 @@ namespace Game.Scripts.Gameplay.Player
 
         private void Update()
         {
+            var lastNearestObject = nearestObject;
+            
             GetNearestObject();
 
-            TooltipVisualization();
+            if (nearestObject is null)
+            {
+                _tooltip.gameObject.SetActive(false);
+                
+                _text.text = string.Empty;
+            }
+            else
+            {
+                _tooltip.gameObject.SetActive(true);
+
+                TooltipVisualization(nearestObject != lastNearestObject);
+            }
         }
 
         internal void InteractWithNearestObject()
@@ -83,20 +100,17 @@ namespace Game.Scripts.Gameplay.Player
             nearestObject = nearest;
         }
 
-        private void TooltipVisualization()
+        private void TooltipVisualization(bool objectChanged)
         {
-            if (nearestObject is null)
+            if (objectChanged)
             {
-                _tooltip.gameObject.SetActive(false);
+                _text.text = nearestObject.GetComponent<IInteractable>().VisibleName();
+                _nearestObjectColliderHeight = nearestObject.GetComponent<Collider2D>().bounds.size.y;
             }
-            else
-            {
-                _tooltip.gameObject.SetActive(true);
 
-                var objectPosition = _camera.WorldToScreenPoint((Vector2)nearestObject.transform.position + tooltipOffset);
-                
-                _rect.anchoredPosition = objectPosition;
-            }
+            _rect.anchoredPosition = _camera.WorldToScreenPoint(new Vector2(
+                nearestObject.transform.position.x,
+                nearestObject.transform.position.y + _nearestObjectColliderHeight / 1.8f));
         }
     }
 }

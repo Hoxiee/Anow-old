@@ -11,5 +11,10 @@ namespace Game.Scripts.UI.CharacterSelectorUI
         {
             _characterSelectorMenu.OpenMenu();
         }
+
+        public string VisibleName()
+        {
+            return "Character selection altar";
+        }
     }
 }

@@ -11,5 +11,10 @@ namespace Game.Scripts.UI.DataPackUI
         {
             _dataPackMenu.OpenMenu();
         }
+
+        public string VisibleName()
+        {
+            return "DataPacks statue";
+        }
     }
 }

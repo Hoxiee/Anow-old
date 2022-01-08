@@ -6,7 +6,12 @@ namespace Game.Scripts.Gameplay.Entity.Items
     {
         public void Interact()
         {
-            Debug.LogWarning(name);
+            Debug.Log(name);
+        }
+
+        public string VisibleName()
+        {
+            return $"Item: {name}";
         }
     }
 }
