@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Game.Scripts.Gameplay.Entity;
 using UnityEngine;
 
@@ -26,8 +27,14 @@ namespace Game.Scripts.Gameplay.Player
             _camera = UnityEngine.Camera.main;
             
             _tooltip = Instantiate(tooltipPrefab, Vector3.zero, Quaternion.identity, _canvas.transform);
+            _tooltip.transform.SetAsFirstSibling();
             
             _rect = _tooltip.GetComponent<RectTransform>();
+        }
+
+        private void OnDestroy()
+        {
+            Destroy(_tooltip);
         }
 
         private void OnTriggerEnter2D(Collider2D col)

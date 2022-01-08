@@ -64,6 +64,9 @@ TagManager:
   - name: Player
     uniqueID: 917416901
     locked: 0
+  - name: Tooltip
+    uniqueID: 1202600967
+    locked: 0
   - name: UI
     uniqueID: 80238899
     locked: 0
