@@ -325,15 +325,20 @@ MonoBehaviour:
   character:
     Id: 
     <Icon>k__BackingField: {fileID: 0}
+    Framerate: 5
     IconPath: 
-    AnimationsFolderPath: 
     Data:
       Hp: 100
       Def: 4
-      Weapon: 
       Speed: 1
+      DashType: 0
       DashCount: 2
-      DashPower: 1
+      DashLength: 4
+    Attack:
+      Weapon: 0
+      Damage: 5
+      Chain: 3
+      ChainCooldown: 1
     Obtaining:
       Method: 0
       Currency: 0
@@ -342,4 +347,7 @@ MonoBehaviour:
       Chance: 0
       Materials: []
       PortalLevel: 0
+    Visual:
+      Trail: 0
+      Color: FFFFFF
   iconImage: {fileID: 3745867257674887313}

@@ -7,42 +7,89 @@ namespace Game.Scripts.Gameplay.Player
     [RequireComponent(typeof(CircleCollider2D))]
     public class InteractionHandler : MonoBehaviour
     {
-        [SerializeField] private List<GameObject> _nearestObjects;
+        [SerializeField] private GameObject tooltipPrefab;
+        [SerializeField] private Vector2 tooltipOffset;
+        [Space]
+        [SerializeField] private List<GameObject> nearestObjects;
+        [SerializeField] private GameObject nearestObject;
+
+        internal GameObject NearestObject => nearestObject;
+
+        private GameObject _tooltip;
+        private RectTransform _rect;
+        private UnityEngine.Camera _camera;
+        private Canvas _canvas;
+
+        private void Start()
+        {
+            _canvas = GameObject.FindGameObjectWithTag("MainCanvas").GetComponent<Canvas>();
+            _camera = UnityEngine.Camera.main;
+            
+            _tooltip = Instantiate(tooltipPrefab, Vector3.zero, Quaternion.identity, _canvas.transform);
+            
+            _rect = _tooltip.GetComponent<RectTransform>();
+        }
 
         private void OnTriggerEnter2D(Collider2D col)
         {
             if (!col.TryGetComponent(typeof(IInteractable), out _)) return;
             
-            if (_nearestObjects.Contains(col.gameObject)) return;
+            if (nearestObjects.Contains(col.gameObject)) return;
                 
-            _nearestObjects.Add(col.gameObject);
-
-            col.GetComponent<IInteractable>().Interact();
+            nearestObjects.Add(col.gameObject);
         }
 
         private void OnTriggerExit2D(Collider2D col)
         {
             if (!col.TryGetComponent(typeof(IInteractable), out _)) return;
             
-            _nearestObjects.Remove(col.gameObject);
+            nearestObjects.Remove(col.gameObject);
         }
 
-        internal GameObject GetNearestObject()
+        private void Update()
+        {
+            GetNearestObject();
+
+            TooltipVisualization();
+        }
+
+        internal void InteractWithNearestObject()
+        {
+            nearestObject.GetComponent<IInteractable>().Interact();
+        }
+
+        private void GetNearestObject()
         {
             GameObject nearest = null;
             var minDistance = float.MaxValue;
-            foreach (var nearestObject in _nearestObjects)
+            foreach (var obj in nearestObjects)
             {
-                var distance = Vector3.Distance(nearestObject.transform.position, transform.position);
+                var distance = Vector3.Distance(obj.transform.position, transform.position);
 
                 if (distance < minDistance)
                 {
                     minDistance = distance;
-                    nearest = nearestObject;
+                    nearest = obj;
                 }
             }
 
-            return nearest;
+            nearestObject = nearest;
+        }
+
+        private void TooltipVisualization()
+        {
+            if (nearestObject is null)
+            {
+                _tooltip.gameObject.SetActive(false);
+            }
+            else
+            {
+                _tooltip.gameObject.SetActive(true);
+
+                var objectPosition = _camera.WorldToScreenPoint((Vector2)nearestObject.transform.position + tooltipOffset);
+                
+                _rect.anchoredPosition = objectPosition;
+            }
         }
     }
 }

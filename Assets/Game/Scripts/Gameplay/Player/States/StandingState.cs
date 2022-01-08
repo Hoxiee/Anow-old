@@ -38,14 +38,16 @@ namespace Game.Scripts.Gameplay.Player.States
             StateMachine.ChangeState(Character.AttackState);
         }
 
-        private void OnInteract(InputAction.CallbackContext context)
-        {
-            StateMachine.ChangeState(Character.InteractState);
-        }
-
         private void OnDash(InputAction.CallbackContext context)
         {
             StateMachine.ChangeState(Character.DashingState);
+        }
+
+        private void OnInteract(InputAction.CallbackContext context)
+        {
+            if (Character.Interaction.NearestObject is null) return;
+            
+            StateMachine.ChangeState(Character.InteractState);
         }
 
         private void OnWalk(InputAction.CallbackContext context)

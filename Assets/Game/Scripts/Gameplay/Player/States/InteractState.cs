@@ -12,14 +12,18 @@ namespace Game.Scripts.Gameplay.Player.States
         {
             base.Enter();
             
+            Character.StartAnimation("interaction");
+
+            Character.Interaction.InteractWithNearestObject();
             
+            StateMachine.ChangeState(StateMachine.PreviousState);
         }
 
         internal override void Exit() 
         {
             base.Exit();
             
-            
+            Character.StopAnimation();
         }
     }
 }

@@ -64,6 +64,8 @@ namespace Game.Scripts.Gameplay.Player.States
 
         private void OnInteract(InputAction.CallbackContext context)
         {
+            if (Character.Interaction.NearestObject is null) return;
+            
             StateMachine.ChangeState(Character.InteractState);
         }
     }

@@ -6,6 +6,8 @@ namespace Game.Scripts.Gameplay.Entity.Items
     {
         public GameObject Interact()
         {
+            Debug.LogWarning(name);
+            
             return gameObject;
         }
     }

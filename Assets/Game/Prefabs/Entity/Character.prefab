@@ -155,7 +155,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa406e094e624d6890c676b6fab81a8f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _nearestObjects: []
+  tooltipPrefab: {fileID: 3971609380063904591, guid: f95318ec60e4dcc49ba612a4708641ce,
+    type: 3}
+  tooltipOffset: {x: -0.5, y: 0.6}
+  nearestObjects: []
+  nearestObject: {fileID: 0}
 --- !u!1 &8609207829895993733
 GameObject:
   m_ObjectHideFlags: 0

@@ -19,6 +19,7 @@ namespace Game.Scripts.Gameplay.Player.Character
 
         internal CharacterComponent Stats => character;
 
+        internal InteractionHandler Interaction { get; private set; }
         internal CapsuleCollider2D Collider { get; private set; }
         internal Rigidbody2D Rigidbody { get; private set; }
         internal PlayerInput Input { get; private set; }
@@ -38,6 +39,7 @@ namespace Game.Scripts.Gameplay.Player.Character
             _pixelAnimator = GetComponentInChildren<PixelAnimator>();
             _trail = GetComponent<TrailRenderer>();
 
+            Interaction = GetComponentInChildren<InteractionHandler>();
             Collider = GetComponent<CapsuleCollider2D>();
             Rigidbody = GetComponent<Rigidbody2D>();
         }
