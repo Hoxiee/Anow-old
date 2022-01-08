@@ -4,11 +4,9 @@ namespace Game.Scripts.Gameplay.Entity.Items
 {
     public class ItemBehaviour : MonoBehaviour, IInteractable
     {
-        public GameObject Interact()
+        public void Interact()
         {
             Debug.LogWarning(name);
-            
-            return gameObject;
         }
     }
 }

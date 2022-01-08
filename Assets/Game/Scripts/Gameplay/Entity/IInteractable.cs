@@ -1,9 +1,7 @@
-﻿using UnityEngine;
-
-namespace Game.Scripts.Gameplay.Entity
+﻿namespace Game.Scripts.Gameplay.Entity
 {
     public interface IInteractable
     {
-        public GameObject Interact();
+        public void Interact();
     }
 }
