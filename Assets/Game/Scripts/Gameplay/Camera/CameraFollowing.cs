@@ -18,6 +18,8 @@ namespace Game.Scripts.Gameplay.Camera
         private void Start()
         {
             _camera = GetComponent<UnityEngine.Camera>();
+            
+            ChangeZoom(zoom);
         }
 
         private void LateUpdate()
