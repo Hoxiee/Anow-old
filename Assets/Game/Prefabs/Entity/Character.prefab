@@ -157,7 +157,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   tooltipPrefab: {fileID: 3971609380063904591, guid: f95318ec60e4dcc49ba612a4708641ce,
     type: 3}
-  tooltipOffset: {x: -0.5, y: 0.6}
+  tooltipOffset: {x: 0.4, y: 0.4}
   nearestObjects: []
   nearestObject: {fileID: 0}
 --- !u!1 &8609207829895993733
