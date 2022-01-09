@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Game.Scripts.Gameplay.Entity;
 using UnityEngine;
 using UnityEngine.UI;
@@ -10,7 +9,6 @@ namespace Game.Scripts.Gameplay.Player
     public class InteractionHandler : MonoBehaviour
     {
         [SerializeField] private GameObject tooltipPrefab;
-        [SerializeField] private Vector2 tooltipOffset;
         [Space]
         [SerializeField] private List<GameObject> nearestObjects;
         [SerializeField] private GameObject nearestObject;
