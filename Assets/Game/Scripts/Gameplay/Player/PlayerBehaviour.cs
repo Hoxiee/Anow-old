@@ -1,3 +1,4 @@
+using System;
 using Game.Scripts.Core.DataPack;
 using Game.Scripts.Core.DataPack.Components;
 using Game.Scripts.Gameplay.Camera;
@@ -14,6 +15,7 @@ namespace Game.Scripts.Gameplay.Player
         [SerializeField] private CharacterBehaviour characterPrefab;
         [SerializeField] private new CameraFollowing camera;
 
+        internal Action OnCharacterChanged;
         internal CharacterBehaviour CurrentCharacter { get; private set; }
 
         public void Init(CameraFollowing cameraFollowing)
@@ -37,6 +39,8 @@ namespace Game.Scripts.Gameplay.Player
             CurrentCharacter.Init(characterComponent, GetComponent<PlayerInput>());
 
             camera.ChangeTarget(CurrentCharacter.transform);
+            
+            OnCharacterChanged?.Invoke();
         }
     }
 }

@@ -457,6 +457,18 @@ MonoBehaviour:
     BackgroundTexture: {fileID: 0}
     IsBackgroundRecursive: 0
     IsHidden: 0
+  - Type: 0
+    Name: 
+    GameObject: {fileID: 0}
+    Ordinal: 17
+    Priority: 0
+    IconType: 220
+    IconTexture: {fileID: 0}
+    IsIconRecursive: 0
+    BackgroundType: 220
+    BackgroundTexture: {fileID: 0}
+    IsBackgroundRecursive: 0
+    IsHidden: 0
 --- !u!1 &171586220
 GameObject:
   m_ObjectHideFlags: 0
@@ -489,8 +501,8 @@ RectTransform:
   m_Father: {fileID: 362080925}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 1}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 32, y: -32}
   m_SizeDelta: {x: -64, y: -64}
   m_Pivot: {x: 0, y: 1}
@@ -521,7 +533,7 @@ MonoBehaviour:
     m_BestFit: 0
     m_MinSize: 5
     m_MaxSize: 68
-    m_Alignment: 0
+    m_Alignment: 2
     m_AlignByGeometry: 1
     m_RichText: 1
     m_HorizontalOverflow: 0
@@ -2625,6 +2637,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   playerPrefab: {fileID: 1408337285036391424, guid: ce6cace3409ef874096b11171249a200,
     type: 3}
+  hudPrefab: {fileID: 6680416980935969573, guid: 98920db520ea9824f89071f4738b449d,
+    type: 3}
   camera: {fileID: 519420030}
 --- !u!1 &1843215822
 GameObject:
@@ -3109,6 +3123,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Menu_Start
       objectReference: {fileID: 0}
+    - target: {fileID: 4314884184607074972, guid: a84fe886d586b6b498abac32133c6c85,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4314884184607074973, guid: a84fe886d586b6b498abac32133c6c85,
         type: 3}
       propertyPath: m_Pivot.x
@@ -3122,7 +3141,7 @@ PrefabInstance:
     - target: {fileID: 4314884184607074973, guid: a84fe886d586b6b498abac32133c6c85,
         type: 3}
       propertyPath: m_RootOrder
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4314884184607074973, guid: a84fe886d586b6b498abac32133c6c85,
         type: 3}
@@ -3261,7 +3280,7 @@ PrefabInstance:
     - target: {fileID: 5412306791692749853, guid: faf0b531d73a2704a80e4223b529b0ea,
         type: 3}
       propertyPath: m_RootOrder
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 5412306791692749853, guid: faf0b531d73a2704a80e4223b529b0ea,
         type: 3}
@@ -3530,7 +3549,7 @@ PrefabInstance:
     - target: {fileID: 9171388523239148228, guid: b2669a38d552458439dc140c20e6de00,
         type: 3}
       propertyPath: m_RootOrder
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9171388523239148228, guid: b2669a38d552458439dc140c20e6de00,
         type: 3}

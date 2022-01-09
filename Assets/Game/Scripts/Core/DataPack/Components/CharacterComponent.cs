@@ -1,7 +1,6 @@
 ﻿using System.Collections.Generic;
 using Game.Scripts.Core.Animator;
 using Game.Scripts.Gameplay;
-using UnityEngine;
 
 namespace Game.Scripts.Core.DataPack.Components
 {

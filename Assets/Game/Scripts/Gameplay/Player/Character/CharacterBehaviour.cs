@@ -17,13 +17,23 @@ namespace Game.Scripts.Gameplay.Player.Character
         private PixelAnimator _pixelAnimator;
         private TrailRenderer _trail;
 
-        internal CharacterComponent Stats => character;
+        internal Action OnStatsChanged;
 
+        internal CharacterComponent Stats => character;
+        
         internal InteractionHandler Interaction { get; private set; }
         internal CapsuleCollider2D Collider { get; private set; }
         internal Rigidbody2D Rigidbody { get; private set; }
         internal PlayerInput Input { get; private set; }
         internal CharacterDirection Direction { get; private set; } = CharacterDirection.Right;
+
+        #region STATS
+        internal float Hp { get; private set; }
+        internal float Def { get; private set; }
+        internal float DashCount { get; private set; }
+        internal float DashCooldown { get; private set; }
+        internal float ChainCooldown { get; private set; }
+        #endregion
 
         #region STATES
         internal State StandingState { get; private set; }
@@ -54,6 +64,8 @@ namespace Game.Scripts.Gameplay.Player.Character
 
             _pixelAnimator.Init(character.Animations, character.Framerate);
             _stateMachine.Init(StandingState);
+            
+            OnStatsChanged?.Invoke();
         }
 
         private void Update()
@@ -75,6 +87,10 @@ namespace Game.Scripts.Gameplay.Player.Character
         {
             character = component;
             Input = input;
+
+            Hp = character.Data.Hp;
+            Def = character.Data.Def;
+            DashCount = character.Data.DashCount;
         }
 
         public State CurrentState()
