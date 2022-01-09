@@ -23,14 +23,14 @@ namespace Game.Scripts.UI.Base
         public void OpenMenu()
         {
             if (gameObject.activeSelf) return;
-            
+
             gameObject.SetActive(true);
             StartCoroutine(OpenMenuWithAnimation());
         }
 
         public void CloseMenu()
         {
-            if (!gameObject.activeSelf) return;
+            if (gameObject.activeSelf == false) return;
             
             StartCoroutine(CloseMenuWithAnimation());
         }
