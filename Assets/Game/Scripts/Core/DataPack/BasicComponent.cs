@@ -36,10 +36,10 @@ namespace Game.Scripts.Core.DataPack
             }
         }
 
-        internal string GetLocalizedString(string key) 
+        internal string GetLocalizedString(string key)
         {
             return Localization.ContainsKey(GameConfig.Language)
-                   && Localization[GameConfig.Language].ContainsKey(key) 
+                   && Localization[GameConfig.Language].ContainsKey(key)
                 ? Localization[GameConfig.Language][key]
                 : Localization.ContainsKey(GameConfig.DefaultLanguage)
                   && Localization[GameConfig.DefaultLanguage].ContainsKey(key)
