@@ -106,24 +106,40 @@ namespace Game.Scripts.Gameplay.Player.Character
         {
             if (Hp <= 0) return;
 
-            if (Def >= 0)
+            var remainingDamage = 0f;
+
+            if (Def > 0)
             {
-                if (Def > 0)
+                var diff = Def - damage;
+                Debug.LogWarning(diff);
+
+                if (diff >= 0)
                 {
                     Def -= damage;
+                    
+                    OnStatsChanged?.Invoke();
+                    return;
                 }
-                else
+                
+                if (diff < 0)
                 {
-                    if (Def <= 0 && Hp > 0)
-                    {
-                        Hp -= damage;
+                    Def = 0;
+                    remainingDamage = Math.Abs(diff);
+                }
+            }
 
-                        if (Hp <= 0)
-                        {
-                            Hp = 0;
-                            OnDeath?.Invoke();
-                        }
-                    }
+            Debug.Log(remainingDamage);
+            if (Def == 0)
+            {
+
+                Hp -= remainingDamage > 0
+                    ? remainingDamage
+                    : damage;
+                
+                if (Hp <= 0)
+                {
+                    Hp = 0;
+                    OnDeath?.Invoke();
                 }
             }
 
