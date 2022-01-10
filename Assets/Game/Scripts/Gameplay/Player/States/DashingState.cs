@@ -24,9 +24,6 @@ namespace Game.Scripts.Gameplay.Player.States
                 ? Character.Rigidbody.velocity.normalized
                 : new Vector2((int)Character.Direction, 0);
             _direction *= Character.Stats.Data.DashLength;
-
-            // Character.Rigidbody.velocity = 
-            // direction * GameConfig.DefaultSpeedModifier * (Character.Character.Data.Speed * 3f);
         }
 
         internal override void Exit()

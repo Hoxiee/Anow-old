@@ -111,7 +111,6 @@ namespace Game.Scripts.Gameplay.Player.Character
             if (Def > 0)
             {
                 var diff = Def - damage;
-                Debug.LogWarning(diff);
 
                 if (diff >= 0)
                 {
@@ -128,10 +127,8 @@ namespace Game.Scripts.Gameplay.Player.Character
                 }
             }
 
-            Debug.Log(remainingDamage);
             if (Def == 0)
             {
-
                 Hp -= remainingDamage > 0
                     ? remainingDamage
                     : damage;
