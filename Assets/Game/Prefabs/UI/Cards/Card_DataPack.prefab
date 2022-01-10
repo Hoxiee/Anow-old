@@ -294,7 +294,7 @@ GameObject:
   - component: {fileID: 4432194034427062326}
   - component: {fileID: 634434137810666838}
   m_Layer: 5
-  m_Name: DataPackCard
+  m_Name: Card_DataPack
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
