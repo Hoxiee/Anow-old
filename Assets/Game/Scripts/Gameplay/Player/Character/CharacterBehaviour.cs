@@ -103,7 +103,6 @@ namespace Game.Scripts.Gameplay.Player.Character
                 {
                     DashCooldown = Stats.Data.DashCooldown;
                     DashCount++;
-                    Debug.Log(DashCount);
                     OnStatsChanged?.Invoke();
                 }
             }
