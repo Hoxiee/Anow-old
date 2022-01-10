@@ -18,7 +18,7 @@ namespace Game.Scripts.UI.HUD
         [SerializeField] private GameObject dashBarPrefab;
 
         private PlayerBehaviour _player;
-        [SerializeField] private List<Image> _imagePool = new List<Image>();
+        private readonly List<Image> _imagePool = new List<Image>();
 
         private void Start()
         {
