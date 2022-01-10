@@ -194,6 +194,7 @@ GameObject:
   - component: {fileID: 6680416980827863117}
   - component: {fileID: 6680416980827863119}
   - component: {fileID: 6680416980827863116}
+  - component: {fileID: 6804325778620433897}
   m_Layer: 5
   m_Name: Text_Hp
   m_TagString: Untagged
@@ -262,6 +263,21 @@ MonoBehaviour:
     m_VerticalOverflow: 0
     m_LineSpacing: 1
   m_Text: 5/5
+--- !u!114 &6804325778620433897
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6680416980827863114}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 1}
+  m_EffectDistance: {x: 0.5, y: 0.5}
+  m_UseGraphicAlpha: 1
 --- !u!1 &6680416980834214999
 GameObject:
   m_ObjectHideFlags: 0
@@ -273,6 +289,7 @@ GameObject:
   - component: {fileID: 6680416980834214998}
   - component: {fileID: 6680416980834214952}
   - component: {fileID: 6680416980834214953}
+  - component: {fileID: 1146318067655883384}
   m_Layer: 5
   m_Name: Text_Def
   m_TagString: Untagged
@@ -341,6 +358,21 @@ MonoBehaviour:
     m_VerticalOverflow: 0
     m_LineSpacing: 1
   m_Text: 5/5
+--- !u!114 &1146318067655883384
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6680416980834214999}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 1}
+  m_EffectDistance: {x: 0.5, y: 0.5}
+  m_UseGraphicAlpha: 1
 --- !u!1 &6680416980935969571
 GameObject:
   m_ObjectHideFlags: 0
