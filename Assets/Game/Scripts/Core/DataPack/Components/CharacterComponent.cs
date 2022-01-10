@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Game.Scripts.Core.Animator;
+using Game.Scripts.Core.Settings;
 using Game.Scripts.Gameplay;
 
 namespace Game.Scripts.Core.DataPack.Components
@@ -17,6 +18,7 @@ namespace Game.Scripts.Core.DataPack.Components
         {
             public int Hp = 5;
             public int Def = 5;
+            public float DefRegen;
             public float Speed = 1.0f;
             public CharacterDashType DashType = CharacterDashType.None;
             public int DashCount = 2;

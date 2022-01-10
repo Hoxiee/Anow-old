@@ -39,6 +39,7 @@ namespace Game.Scripts.Gameplay.Player.Character
         #region DATA
         internal float Hp { get; private set; }
         internal float Def { get; private set; }
+        internal float DefRegenCooldown { get; private set; }
         internal float DashCount { get; private set; }
         internal float DashCooldown { get; private set; }
         internal float ChainCooldown { get; private set; }
@@ -97,6 +98,17 @@ namespace Game.Scripts.Gameplay.Player.Character
         {
             _stateMachine.CurrentState.FixedUpdate();
 
+            if (Def < Stats.Data.Def)
+            {
+                Debug.LogWarning(DefRegenCooldown);
+                if ((DefRegenCooldown -= Time.fixedDeltaTime) <= 0)
+                {
+                    DefRegenCooldown = Stats.Data.DefRegen <= 0 ? GameConfig.DefaultDefRegen : Stats.Data.DefRegen;
+                    Def++;
+                    OnStatsChanged?.Invoke();
+                }
+            }
+            
             if (DashCount < Stats.Data.DashCount)
             {
                 if ((DashCooldown -= Time.fixedDeltaTime) <= 0)
@@ -123,13 +135,17 @@ namespace Game.Scripts.Gameplay.Player.Character
 
             Hp = character.Data.Hp;
             Def = character.Data.Def;
+            DefRegenCooldown = Stats.Data.DefRegen <= 0 ? GameConfig.DefaultDefRegen : Stats.Data.DefRegen;
             DashCount = character.Data.DashCount;
         }
 
         public void ApplyDamage(float damage)
         {
             if (Hp <= 0) return;
-
+            
+            DefRegenCooldown = Stats.Data.DefRegen <= 0 ? GameConfig.DefaultDefRegen : Stats.Data.DefRegen;
+            DefRegenCooldown *= 1.25f;
+            
             var remainingDamage = 0f;
 
             if (Def > 0)
