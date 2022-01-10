@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 namespace Game.Scripts._DEBUG_
 {
-    public class DebugUISwitcher : MonoBehaviour
+    public class DebugInputBehaviour : MonoBehaviour
     {
         public CharacterSelectorMenu _menuSelector;
         public DataPackMenu _menuDataPack;
@@ -28,6 +28,9 @@ namespace Game.Scripts._DEBUG_
                 _menuDataPack.OpenMenu();
             else if (Input.GetKeyDown(KeyCode.O))
                 _menuDataPack.CloseMenu();
+            
+            if (Input.GetKeyDown(KeyCode.R))
+                _character.ApplyDamage(1);
             
             if (_startRender && _character.CurrentState() != null)
             {
