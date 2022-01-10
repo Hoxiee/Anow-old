@@ -17,7 +17,7 @@ data:
     dash_type: Dash         # [Dash, DashWithDamage]
     dash_count: 15           # [0-30] {2}
     dash_length: 10          # [1-8] {4}
-    dash_cooldown: 5        # [1-100] {3}
+    dash_cooldown: 0.75        # [0.1-100] {3}
 
 # Each attack duration depends on animation frames count
 attack:
