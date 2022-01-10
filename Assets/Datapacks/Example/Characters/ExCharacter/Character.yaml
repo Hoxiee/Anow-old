@@ -6,24 +6,25 @@
 #   range - [min-max]
 #   default - {value}
 
-id: Example_Character # [2-48] # Unique identifier for character
+id: Example_Character # [3-48] # Unique identifier for character
 icon: icon.png # Relative path to png image, must be square [width=height] [can be null]
 
 # All basic stats and data in character
 data:
     hp: 10                  # [1-100] {5}
     def: 3                  # [1-100] {5}
+    def_regen: 3            # [0.1-100] {3}
     speed: 1.0              # [0.1-5.0] {1.0}
-    dash_type: Dash         # [Dash, DashWithDamage]
-    dash_count: 5           # [0-30] {2}
-    dash_length: 6          # [1-8] {6}
-    dash_cooldown: 3        # [1-100] {3}
+    dash_type: Dash         # [None, Dash, DashWithDamage] {None}
+    dash_count: 5           # [0-30] {0}
+    dash_length: 6          # [1-12] {6}
+    dash_cooldown: 3        # [0.1-100] {0}
 
 # Each attack duration depends on animation frames count
 attack:
-    weapon: Staff           # [Gauntlet, Sword, Spear, Staff] {Gauntlet}
+    weapon: Staff           # [Gauntlet, Sword, Spear, Staff]
     damage: 10              # [1-100] {5} # Attack power
-    chain: 4                # [1-8] {3} # Max attack chain
+    chain: 4                # [1-8] # Max attack chain
     chain_cooldown: 1.0     # [0.1-2.0] {1.0} # Cooldown with attack chains
 
 # OBTAINING TYPE: Free for start
@@ -52,7 +53,7 @@ attack:
 # Character visual config
 visual:
     trail: Color   # [None, Color, Shadows] {None - no trail} # Trail type
-    color: FFFFFF  # [hex] Trail color in hex
+    color: FFFFFF  # [hex] {FFFFFF} Trail color in hex
 
 # Player collider size - x:1, y:2 units.
 framerate: 5                    # {5}
