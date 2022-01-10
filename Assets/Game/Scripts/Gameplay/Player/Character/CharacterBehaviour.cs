@@ -107,24 +107,27 @@ namespace Game.Scripts.Gameplay.Player.Character
         {
             if (Hp <= 0) return;
 
-            if (Def > 0)
+            if (Def >= 0)
             {
-                Def -= damage;
-
-                if (Def < 0) Def = 0;
-            }
-
-            if (Def <= 0 && Hp > 0)
-            {
-                Hp -= damage;
-
-                if (Hp < 0)
+                if (Def > 0)
                 {
-                    Hp = 0;
-                    OnDeath?.Invoke();
-                };
+                    Def -= damage;
+                }
+                else
+                {
+                    if (Def <= 0 && Hp > 0)
+                    {
+                        Hp -= damage;
+
+                        if (Hp <= 0)
+                        {
+                            Hp = 0;
+                            OnDeath?.Invoke();
+                        }
+                    }
+                }
             }
-            
+
             OnStatsChanged?.Invoke();
         }
 
