@@ -167,6 +167,13 @@ namespace Game.Scripts.Gameplay.Player.Character
             OnStatsChanged?.Invoke();
         }
 
+        public bool CanDash()
+        {
+            return Stats.Data.DashType != CharacterDashType.None &&
+                   DashCount > 0 &&
+                   _cooldownBetweenDash <= 0;
+        }
+
         public void Dash()
         {
             DashCount -= 1;
@@ -174,11 +181,6 @@ namespace Game.Scripts.Gameplay.Player.Character
             _cooldownBetweenDash = GameConfig.DefaultCooldownDash;
             
             OnStatsChanged?.Invoke();
-        }
-
-        public bool DashCooldownIsOver()
-        {
-            return _cooldownBetweenDash <= 0;
         }
 
         public State CurrentState()

@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
+using Game.Scripts.Gameplay;
 using Game.Scripts.Gameplay.Player;
 using UnityEngine;
 using UnityEngine.UI;
@@ -30,7 +32,12 @@ namespace Game.Scripts.UI.HUD
         private void OnDestroy()
         {
             _player.OnCharacterChanged -= OnCharacterChanged;
-            _player.CurrentCharacter.OnStatsChanged -= OnUpdateUI;
+            _player.CurrentCharacter.OnStatsChanged -= OnUpdateDataUI;
+        }
+
+        private void Update()
+        {
+            
         }
 
         internal void Init(PlayerBehaviour playerBehaviour)
@@ -40,14 +47,17 @@ namespace Game.Scripts.UI.HUD
 
         private void OnCharacterChanged()
         {
-            if (_player.CurrentCharacter.Stats.Data.DashCount > 0)
+            foreach (var image in _imagePool)
             {
-                foreach (var image in _imagePool)
-                {
-                    Destroy(image.transform.parent.gameObject);
-                }
+                Destroy(image.transform.parent.gameObject);
+            }
 
-                _imagePool.Clear();
+            _imagePool.Clear();
+            
+            if (_player.CurrentCharacter.Stats.Data.DashType != CharacterDashType.None &&
+                _player.CurrentCharacter.Stats.Data.DashCount > 0)
+            {
+                dashContent.transform.parent.gameObject.SetActive(true);
 
                 for (var i = 0; i < _player.CurrentCharacter.DashCount; i++)
                 {
@@ -55,21 +65,30 @@ namespace Game.Scripts.UI.HUD
 
                     _imagePool.Add(image.GetComponentInChildren<Image>());
                 }
+
+                _player.CurrentCharacter.OnStatsChanged += OnUpdateDashBarUI;
+            }
+            else
+            {
+                dashContent.transform.parent.gameObject.SetActive(false);
             }
 
-            _player.CurrentCharacter.OnStatsChanged += OnUpdateUI;
-            
-            OnUpdateUI();
+            _player.CurrentCharacter.OnStatsChanged += OnUpdateDataUI;
+
+            OnUpdateDataUI();
         }
 
-        private void OnUpdateUI()
+        private void OnUpdateDataUI()
         {
             hpSlider.value = 1 / (_player.CurrentCharacter.Stats.Data.Hp / _player.CurrentCharacter.Hp);
             defSlider.value = 1 / (_player.CurrentCharacter.Stats.Data.Def / _player.CurrentCharacter.Def);
 
             hpText.text = $"{_player.CurrentCharacter.Hp}/{_player.CurrentCharacter.Stats.Data.Hp}";
             defText.text = $"{_player.CurrentCharacter.Def}/{_player.CurrentCharacter.Stats.Data.Def}";
-            
+        }
+
+        private void OnUpdateDashBarUI()
+        {
             if (_player.CurrentCharacter.Stats.Data.DashCount <= 0 && _imagePool.Count == 0) return;
 
             for (var i = _imagePool.Count - 1; i >= 0; i--)

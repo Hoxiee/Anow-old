@@ -52,6 +52,7 @@
 
     public enum CharacterDashType
     {
+        None,
         Dash,
         DashWithDamage,
     }
