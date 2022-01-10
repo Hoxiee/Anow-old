@@ -14,7 +14,7 @@ namespace Game.Scripts.Core.Settings
         internal static string DataPackFolder { get; private set; } = DefaultDataPackFolder;
         #endregion
         
-        #region LOCAL CONFIG
+        #region GAME CONFIG
         internal static List<string> AllLanguages => new List<string> { "en", "ru" };
         internal static string DefaultLanguage => "en";
         internal static string DefaultDataPackFolder => Path.Combine(Application.dataPath, "Datapacks");
@@ -22,6 +22,7 @@ namespace Game.Scripts.Core.Settings
         internal static float DefaultSpeedModifier => 10f;
         internal static float DefaultDashingTime => .2f;
         internal static float DefaultCooldownDash => .5f;
+        internal static float DefaultCooldownDefenceRegeneration => 3f;
         #endregion
 
         internal static void SetLanguage(string lang)
