@@ -102,7 +102,6 @@ namespace Game.Scripts.Gameplay.Player.Character
             DashCount = character.Data.DashCount;
         }
 
-        // Not verified
         public void ApplyDamage(float damage)
         {
             if (Hp <= 0) return;
