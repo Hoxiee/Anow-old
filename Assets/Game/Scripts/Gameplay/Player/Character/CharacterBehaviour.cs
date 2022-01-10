@@ -68,6 +68,13 @@ namespace Game.Scripts.Gameplay.Player.Character
             _stateMachine.Init(StandingState);
             
             OnStatsChanged?.Invoke();
+
+            OnDeath += Log;
+        }
+
+        private void Log()
+        {
+            Debug.LogWarning("Death");   
         }
 
         private void Update()
@@ -98,10 +105,25 @@ namespace Game.Scripts.Gameplay.Player.Character
         // Not verified
         public void ApplyDamage(float damage)
         {
-            Hp -= damage;
-            
-            if (Hp <= 0)
-                OnDeath?.Invoke();
+            if (Hp <= 0) return;
+
+            if (Def > 0)
+            {
+                Def -= damage;
+
+                if (Def < 0) Def = 0;
+            }
+
+            if (Def <= 0 && Hp > 0)
+            {
+                Hp -= damage;
+
+                if (Hp < 0)
+                {
+                    Hp = 0;
+                    OnDeath?.Invoke();
+                };
+            }
             
             OnStatsChanged?.Invoke();
         }
