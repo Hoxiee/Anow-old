@@ -1,6 +1,7 @@
 using System;
 using Game.Scripts.Core.Animator;
 using Game.Scripts.Core.DataPack.Components;
+using Game.Scripts.Gameplay.Entity;
 using Game.Scripts.Gameplay.Player.States;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -8,7 +9,7 @@ using UnityEngine.InputSystem;
 namespace Game.Scripts.Gameplay.Player.Character
 {
     [RequireComponent(typeof(Rigidbody2D), typeof(CapsuleCollider2D))]
-    public class CharacterBehaviour : MonoBehaviour 
+    public class CharacterBehaviour : MonoBehaviour, IDamageable
     {
         [SerializeField] private CharacterComponent character;
         
@@ -18,6 +19,7 @@ namespace Game.Scripts.Gameplay.Player.Character
         private TrailRenderer _trail;
 
         internal Action OnStatsChanged;
+        internal Action OnDeath;
 
         internal CharacterComponent Stats => character;
         
@@ -93,6 +95,17 @@ namespace Game.Scripts.Gameplay.Player.Character
             DashCount = character.Data.DashCount;
         }
 
+        // Not verified
+        public void ApplyDamage(float damage)
+        {
+            Hp -= damage;
+            
+            if (Hp <= 0)
+                OnDeath?.Invoke();
+            
+            OnStatsChanged?.Invoke();
+        }
+
         public State CurrentState()
         {
             return _stateMachine.CurrentState;
@@ -119,7 +132,7 @@ namespace Game.Scripts.Gameplay.Player.Character
             Direction = CharacterDirection.Left;
             _spriteRenderer.flipX = true;
         }
- 
+
         internal void FlipRight()
         {
             Direction = CharacterDirection.Right;
