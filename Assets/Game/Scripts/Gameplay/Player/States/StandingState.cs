@@ -40,7 +40,8 @@ namespace Game.Scripts.Gameplay.Player.States
 
         private void OnDash(InputAction.CallbackContext context)
         {
-            StateMachine.ChangeState(Character.DashingState);
+            if (Character.DashCount > 0 && Character.DashCooldownIsOver())
+                StateMachine.ChangeState(Character.DashingState);
         }
 
         private void OnInteract(InputAction.CallbackContext context)

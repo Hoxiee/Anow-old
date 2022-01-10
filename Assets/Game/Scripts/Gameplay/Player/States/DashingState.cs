@@ -32,6 +32,8 @@ namespace Game.Scripts.Gameplay.Player.States
 
             Character.StopTrail();
             Character.StopAnimation();
+
+            Character.Dash();
         }
 
         internal override void FixedUpdate()

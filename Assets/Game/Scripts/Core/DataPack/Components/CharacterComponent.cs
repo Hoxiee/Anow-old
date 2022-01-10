@@ -21,6 +21,7 @@ namespace Game.Scripts.Core.DataPack.Components
             public CharacterDashType DashType = CharacterDashType.Dash;
             public int DashCount = 2;
             public float DashLength = 4f;
+            public float DashCooldown = 5f;
         }
 
         [System.Serializable]

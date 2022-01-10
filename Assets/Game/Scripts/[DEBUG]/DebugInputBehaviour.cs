@@ -31,7 +31,9 @@ namespace Game.Scripts._DEBUG_
             
             if (Input.GetKeyDown(KeyCode.R))
                 _character.ApplyDamage(1);
-            
+            if (Input.GetKeyDown(KeyCode.T))
+                _character.ApplyDamage(2);
+
             if (_startRender && _character.CurrentState() != null)
             {
                 var dbt = $"State: {_character.CurrentState().GetType().Name}\n";

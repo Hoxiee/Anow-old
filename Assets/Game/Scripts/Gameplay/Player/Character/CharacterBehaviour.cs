@@ -1,6 +1,7 @@
 using System;
 using Game.Scripts.Core.Animator;
 using Game.Scripts.Core.DataPack.Components;
+using Game.Scripts.Core.Settings;
 using Game.Scripts.Gameplay.Entity;
 using Game.Scripts.Gameplay.Player.States;
 using UnityEngine;
@@ -13,14 +14,19 @@ namespace Game.Scripts.Gameplay.Player.Character
     {
         [SerializeField] private CharacterComponent character;
         
+        #region PRIVATE COMPONENTS
         private readonly StateMachine _stateMachine = new StateMachine();
         private SpriteRenderer _spriteRenderer;
         private PixelAnimator _pixelAnimator;
         private TrailRenderer _trail;
+        #endregion
 
+        #region ACTIONS
         internal Action OnStatsChanged;
         internal Action OnDeath;
+        #endregion
 
+        #region INTERNAL COMPONENTS
         internal CharacterComponent Stats => character;
         
         internal InteractionHandler Interaction { get; private set; }
@@ -28,8 +34,9 @@ namespace Game.Scripts.Gameplay.Player.Character
         internal Rigidbody2D Rigidbody { get; private set; }
         internal PlayerInput Input { get; private set; }
         internal CharacterDirection Direction { get; private set; } = CharacterDirection.Right;
+        #endregion
 
-        #region STATS
+        #region DATA
         internal float Hp { get; private set; }
         internal float Def { get; private set; }
         internal float DashCount { get; private set; }
@@ -43,6 +50,10 @@ namespace Game.Scripts.Gameplay.Player.Character
         internal State DashingState { get; private set; }
         internal State InteractState { get; private set; }
         internal State WalkingState { get; private set; }
+        #endregion
+        
+        #region PRIVATE FIELDS
+        private float _cooldownBetweenDash;
         #endregion
         
         private void Awake()
@@ -69,10 +80,10 @@ namespace Game.Scripts.Gameplay.Player.Character
             
             OnStatsChanged?.Invoke();
 
-            OnDeath += Log;
+            OnDeath += Test;
         }
 
-        private void Log()
+        private void Test()
         {
             Debug.LogWarning("Death");   
         }
@@ -85,6 +96,20 @@ namespace Game.Scripts.Gameplay.Player.Character
         private void FixedUpdate()
         {
             _stateMachine.CurrentState.FixedUpdate();
+
+            if (DashCount < Stats.Data.DashCount)
+            {
+                if ((DashCooldown -= Time.fixedDeltaTime) <= 0)
+                {
+                    DashCooldown = Stats.Data.DashCooldown;
+                    DashCount++;
+                    Debug.Log(DashCount);
+                    OnStatsChanged?.Invoke();
+                }
+            }
+            
+            if (_cooldownBetweenDash > 0)
+                _cooldownBetweenDash -= Time.fixedDeltaTime;
         }
 
         private void OnDestroy()
@@ -141,6 +166,20 @@ namespace Game.Scripts.Gameplay.Player.Character
             }
 
             OnStatsChanged?.Invoke();
+        }
+
+        public void Dash()
+        {
+            DashCount -= 1;
+            DashCooldown = Stats.Data.DashCooldown;
+            _cooldownBetweenDash = GameConfig.DefaultCooldownDash;
+            
+            OnStatsChanged?.Invoke();
+        }
+
+        public bool DashCooldownIsOver()
+        {
+            return _cooldownBetweenDash <= 0;
         }
 
         public State CurrentState()
