@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.ComponentModel;
 using Game.Scripts.Core.Animator;
 using Game.Scripts.Gameplay;
 using UnityEngine;
@@ -8,7 +9,7 @@ namespace Game.Scripts.Core.DataPack.Components
     [System.Serializable]
     public class CharacterComponent : BasicComponent
     {
-        public CharacterData Data = new CharacterData();
+        public CharacterData Data;
         public CharacterAttack Attack;
         public CharacterObtaining Obtaining = new CharacterObtaining();
         public CharacterVisual Visual = new CharacterVisual();
@@ -16,10 +17,10 @@ namespace Game.Scripts.Core.DataPack.Components
         [System.Serializable]
         public class CharacterData
         {
-            public int Hp;
+            public int Hp = 5;
             public int Def;
             public float DefRegen = 3f;
-            public float Speed = 1.0f;
+            public float Speed = 1f;
             public CharacterDash Dash = new CharacterDash();
         }
 
@@ -27,9 +28,9 @@ namespace Game.Scripts.Core.DataPack.Components
         public class CharacterAttack
         {
             public WeaponType Weapon;
-            public float Damage = 5;
+            public float Damage = 5f;
             public int Chain = 3;
-            public float ChainCooldown = 1.0f;
+            public float ChainCooldown = 1f;
         }
 
         [System.Serializable]

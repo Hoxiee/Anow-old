@@ -38,8 +38,6 @@ namespace Game.Scripts.Core.DataPack
 
         internal string GetLocalizedString(string key)
         {
-            if (Localization.Count == 0) return string.Empty;
-            
             return Localization.ContainsKey(GameConfig.Language)
                    && Localization[GameConfig.Language].ContainsKey(key)
                 ? Localization[GameConfig.Language][key]

@@ -16,15 +16,28 @@ namespace Game.Scripts.UI.HUD
         [SerializeField] private Slider defSlider;
         [SerializeField] private Text defText;
         [Header("Dash")]
+        [SerializeField] private GameObject dashBar;
         [SerializeField] private GameObject dashContent;
         [SerializeField] private GameObject dashBarPrefab;
         [SerializeField] private Text regenTimerText;
 
         private PlayerBehaviour _player;
-        private readonly List<Image> _imagePool = new List<Image>();
+        private float _defaultDashBarPositionY;
+        private float _defaultDefSliderPositionY;
+        private float _defaultDashBarSizeX;
+        private float _defaultDefSliderSizeX;
+        private readonly List<Image> _dashBarImagePool = new List<Image>();
 
         private void Start()
         {
+            var dashBarRect = dashBar.GetComponent<RectTransform>();
+            var defSliderRect = defSlider.GetComponent<RectTransform>();
+            
+            _defaultDashBarPositionY = dashBarRect.anchoredPosition.y;
+            _defaultDefSliderPositionY = defSliderRect.anchoredPosition.y;
+            _defaultDashBarSizeX = dashBarRect.sizeDelta.x;
+            _defaultDefSliderSizeX = defSliderRect.sizeDelta.x;
+
             _player.OnCharacterChanged += OnCharacterChanged;
 
             OnCharacterChanged();
@@ -54,12 +67,64 @@ namespace Game.Scripts.UI.HUD
 
         private void OnCharacterChanged()
         {
-            foreach (var image in _imagePool)
+            AdjustDashAndDefBarsIfExists();
+            FillDashBarsIfExists();
+
+            _player.CurrentCharacter.OnStatsChanged += OnUpdateDataUI;
+
+            OnUpdateDataUI();
+        }
+
+        private void OnUpdateDataUI()
+        {
+            hpSlider.value = 1 / (_player.CurrentCharacter.Stats.Data.Hp / _player.CurrentCharacter.Hp);
+            hpText.text = $"{_player.CurrentCharacter.Hp}/{_player.CurrentCharacter.Stats.Data.Hp}";
+
+            if (_player.CurrentCharacter.Stats.Data.Def > 0)
+            {
+                defSlider.value = 1 / (_player.CurrentCharacter.Stats.Data.Def / _player.CurrentCharacter.Def);
+                defText.text = $"{_player.CurrentCharacter.Def}/{_player.CurrentCharacter.Stats.Data.Def}";
+            }
+        }
+
+        private void OnUpdateDashBarUI()
+        {
+            if (_player.CurrentCharacter.Stats.Data.Dash.Count <= 0 && _dashBarImagePool.Count == 0) return;
+
+            for (var i = _dashBarImagePool.Count - 1; i >= 0; i--)
+            {
+                _dashBarImagePool[i].gameObject.SetActive(i < _player.CurrentCharacter.DashCount);
+            }
+        }
+
+        #region ON CHARACTER CHANGED METHODS
+        private void AdjustDashAndDefBarsIfExists()
+        {
+            var bar = dashBar.GetComponent<RectTransform>();
+            
+            if (_player.CurrentCharacter.Stats.Data.Def > 0)
+            {
+                bar.anchoredPosition = new Vector2(bar.anchoredPosition.x, _defaultDashBarPositionY);
+                bar.sizeDelta = new Vector2(_defaultDashBarSizeX, bar.sizeDelta.y);
+                
+                defSlider.gameObject.SetActive(true);
+            }
+            else
+            {
+                bar.anchoredPosition = new Vector2(bar.anchoredPosition.x, _defaultDefSliderPositionY);
+                bar.sizeDelta = new Vector2(_defaultDefSliderSizeX, bar.sizeDelta.y);
+
+                defSlider.gameObject.SetActive(false);
+            }
+        }
+
+        private void FillDashBarsIfExists()
+        {
+            foreach (var image in _dashBarImagePool)
             {
                 Destroy(image.transform.parent.gameObject);
             }
-
-            _imagePool.Clear();
+            _dashBarImagePool.Clear();
             
             if (_player.CurrentCharacter.Stats.Data.Dash.Type != CharacterDashType.None &&
                 _player.CurrentCharacter.Stats.Data.Dash.Count > 0)
@@ -70,7 +135,7 @@ namespace Game.Scripts.UI.HUD
                 {
                     var image = Instantiate(dashBarPrefab, Vector3.zero, Quaternion.identity, dashContent.transform);
 
-                    _imagePool.Add(image.GetComponentInChildren<Image>());
+                    _dashBarImagePool.Add(image.GetComponentInChildren<Image>());
                 }
 
                 _player.CurrentCharacter.OnStatsChanged += OnUpdateDashBarUI;
@@ -79,29 +144,7 @@ namespace Game.Scripts.UI.HUD
             {
                 dashContent.transform.parent.gameObject.SetActive(false);
             }
-
-            _player.CurrentCharacter.OnStatsChanged += OnUpdateDataUI;
-
-            OnUpdateDataUI();
         }
-
-        private void OnUpdateDataUI()
-        {
-            hpSlider.value = 1 / (_player.CurrentCharacter.Stats.Data.Hp / _player.CurrentCharacter.Hp);
-            defSlider.value = 1 / (_player.CurrentCharacter.Stats.Data.Def / _player.CurrentCharacter.Def);
-
-            hpText.text = $"{_player.CurrentCharacter.Hp}/{_player.CurrentCharacter.Stats.Data.Hp}";
-            defText.text = $"{_player.CurrentCharacter.Def}/{_player.CurrentCharacter.Stats.Data.Def}";
-        }
-
-        private void OnUpdateDashBarUI()
-        {
-            if (_player.CurrentCharacter.Stats.Data.Dash.Count <= 0 && _imagePool.Count == 0) return;
-
-            for (var i = _imagePool.Count - 1; i >= 0; i--)
-            {
-                _imagePool[i].gameObject.SetActive(i < _player.CurrentCharacter.DashCount);
-            }
-        }
+        #endregion
     }
 }

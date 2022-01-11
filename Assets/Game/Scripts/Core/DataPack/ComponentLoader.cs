@@ -45,6 +45,12 @@ namespace Game.Scripts.Core.DataPack
                     continue;
                 }
 
+                if (deserialized.Id.Length < 3 && deserialized.Id.Length > 48)
+                {
+                    _notLoaded.Add(componentPath);
+                    continue;
+                }
+
                 deserialized.Init(Path.Combine(
                     GameConfig.DataPackFolder,
                     _dataPackPath,

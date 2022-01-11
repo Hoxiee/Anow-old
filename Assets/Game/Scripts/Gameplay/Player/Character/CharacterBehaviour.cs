@@ -41,7 +41,7 @@ namespace Game.Scripts.Gameplay.Player.Character
         internal float DashCount { get; private set; }
         internal float DashRegenCooldown { get; private set; }
         internal float DefRegenCooldown { get; private set; }
-        internal float ChainCooldown { get; private set; }
+        internal float AttackChainCooldown { get; private set; }
         #endregion
 
         #region STATES
@@ -79,13 +79,11 @@ namespace Game.Scripts.Gameplay.Player.Character
             _stateMachine.Init(StandingState);
             
             OnStatsChanged?.Invoke();
-
-            OnDeath += Test;
         }
 
-        private void Test()
+        private void OnDestroy()
         {
-            Debug.LogWarning("Death");   
+            _stateMachine.Destroy();
         }
 
         private void Update()
@@ -97,7 +95,7 @@ namespace Game.Scripts.Gameplay.Player.Character
         {
             _stateMachine.CurrentState.FixedUpdate();
 
-            if (Def < Stats.Data.Def)
+            if (Stats.Data.Def > 0 && Def < Stats.Data.Def)
             {
                 if ((DefRegenCooldown -= Time.fixedDeltaTime) <= 0)
                 {
@@ -107,7 +105,7 @@ namespace Game.Scripts.Gameplay.Player.Character
                 }
             }
             
-            if (DashCount < Stats.Data.Dash.Count)
+            if (Stats.Data.Dash.Count > 0 && DashCount < Stats.Data.Dash.Count)
             {
                 if ((DashRegenCooldown -= Time.fixedDeltaTime) <= 0)
                 {
@@ -119,11 +117,6 @@ namespace Game.Scripts.Gameplay.Player.Character
             
             if (_cooldownBetweenDash > 0)
                 _cooldownBetweenDash -= Time.fixedDeltaTime;
-        }
-
-        private void OnDestroy()
-        {
-            _stateMachine.Destroy();
         }
 
         public void Init(CharacterComponent component, PlayerInput input = null)

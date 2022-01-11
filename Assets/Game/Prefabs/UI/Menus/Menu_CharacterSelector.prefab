@@ -906,7 +906,7 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: 2df88ce797d8ab449bbc1bdb08b473e3, type: 3}
-    m_FontSize: 36
+    m_FontSize: 30
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 3
@@ -919,12 +919,26 @@ MonoBehaviour:
     m_LineSpacing: 1
   m_Text: 'hp: <color=red>null</color>
 
+    ----------------------
+
     def: <color=grey>null</color>
 
-    speed:
-    <color=cyan>null</color>
+    def
+    regen: <color=orange>null</color>s
 
-    dash count: <color=cyan>null</color>'
+    ----------------------
+
+    speed: <color=lime>null</color>
+
+    ----------------------
+
+    dash
+    count: <color=cyan>null</color>
+
+    dash regen: <color=orange>null</color>s
+
+    dash
+    cooldown: <color=orange>null</color>s'
 --- !u!114 &1198322870665585883
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1499,7 +1513,7 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: 2df88ce797d8ab449bbc1bdb08b473e3, type: 3}
-    m_FontSize: 36
+    m_FontSize: 30
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 3

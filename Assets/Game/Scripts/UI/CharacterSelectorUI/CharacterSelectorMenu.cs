@@ -133,16 +133,22 @@ namespace Game.Scripts.UI.CharacterSelectorUI
             #endregion
 
             #region Data
-            var characterData =
-                $"hp: <color=red>{_character.Data.Hp}</color>\n" +
-                $"def: <color=grey>{_character.Data.Def}</color>\n" +
-                $"speed: <color=lime>{_character.Data.Speed:F1}</color>";
+            var characterData = $"hp: <color=red>{_character.Data.Hp}</color>";
+            
+            if (_character.Data.Def > 0)
+                characterData += $"\n----------------------\n" +
+                                 $"def: <color=grey>{_character.Data.Def}</color>\n" +
+                                 $"def regen: <color=orange>{_character.Data.DefRegen:F1}</color>s";
+            
+            characterData += $"\n----------------------\n" +
+                             $"speed: <color=lime>{_character.Data.Speed:F1}</color>";
+            
             if (_character.Data.Dash.Type != CharacterDashType.None)
                 characterData += 
-                    $"\n" +
-                    $"dash count: <color=lime>{_character.Data.Dash.Count}</color>\n" +
-                    $"dash regen: <color=lime>{_character.Data.Dash.Regen:F1}</color>s\n" +
-                    $"dash cooldown: <color=lime>{_character.Data.Dash.Cooldown:F1}</color>s";
+                    $"\n----------------------\n" +
+                    $"dash count: <color=cyan>{_character.Data.Dash.Count}</color>\n" +
+                    $"dash regen: <color=orange>{_character.Data.Dash.Regen:F1}</color>s\n" +
+                    $"dash cooldown: <color=orange>{_character.Data.Dash.Cooldown:F1}</color>s";
             characterDataText.text = characterData;
 
             characterWeaponDataText.text =
