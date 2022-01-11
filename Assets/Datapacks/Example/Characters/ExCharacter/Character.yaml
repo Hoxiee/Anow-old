@@ -15,10 +15,12 @@ data:
     def: 3                  # [1-100] {5}
     def_regen: 3            # [0.1-100] {3}
     speed: 1.0              # [0.1-5.0] {1.0}
-    dash_type: Dash         # [None, Dash, DashWithDamage] {None}
-    dash_count: 5           # [0-30] {0}
-    dash_length: 6          # [1-12] {6}
-    dash_cooldown: 3        # [0.1-100] {0}
+    dash:
+        type: Dash          # [None, Dash, DashWithDamage] {None}
+        count: 5            # [0-30] {3} # Maximal count dash
+        length: 6           # [1-12] {6} # Dash length (in units)
+        cooldown: 0.5       # [0.1-100] {0.5} # Cooldown between dash
+        regen: 3            # [0.1-100] {5} # Dash count regeneration (in seconds)
 
 # Each attack duration depends on animation frames count
 attack:

@@ -45,6 +45,7 @@
 
     public enum CharacterObtainingType
     {
+        FreeForStart,
         Recruitment,
         Salvation,
         Summon

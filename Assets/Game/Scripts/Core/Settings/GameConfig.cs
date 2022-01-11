@@ -21,8 +21,6 @@ namespace Game.Scripts.Core.Settings
         internal static float DefaultFramerate => 5f;
         internal static float DefaultSpeedModifier => 10f;
         internal static float DefaultDashingTime => .2f;
-        internal static float DefaultCooldownDash => .5f;
-        internal static float DefaultDefRegen => 3f;
         #endregion
 
         internal static void SetLanguage(string lang)

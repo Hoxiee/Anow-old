@@ -54,8 +54,8 @@ namespace Game.Scripts.UI.HUD
 
             _imagePool.Clear();
             
-            if (_player.CurrentCharacter.Stats.Data.DashType != CharacterDashType.None &&
-                _player.CurrentCharacter.Stats.Data.DashCount > 0)
+            if (_player.CurrentCharacter.Stats.Data.Dash.Type != CharacterDashType.None &&
+                _player.CurrentCharacter.Stats.Data.Dash.Count > 0)
             {
                 dashContent.transform.parent.gameObject.SetActive(true);
 
@@ -89,7 +89,7 @@ namespace Game.Scripts.UI.HUD
 
         private void OnUpdateDashBarUI()
         {
-            if (_player.CurrentCharacter.Stats.Data.DashCount <= 0 && _imagePool.Count == 0) return;
+            if (_player.CurrentCharacter.Stats.Data.Dash.Count <= 0 && _imagePool.Count == 0) return;
 
             for (var i = _imagePool.Count - 1; i >= 0; i--)
             {

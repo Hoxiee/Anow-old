@@ -1,7 +1,6 @@
 using System;
 using Game.Scripts.Core.Animator;
 using Game.Scripts.Core.DataPack.Components;
-using Game.Scripts.Core.Settings;
 using Game.Scripts.Gameplay.Entity;
 using Game.Scripts.Gameplay.Player.States;
 using UnityEngine;
@@ -41,7 +40,7 @@ namespace Game.Scripts.Gameplay.Player.Character
         internal float Def { get; private set; }
         internal float DefRegenCooldown { get; private set; }
         internal float DashCount { get; private set; }
-        internal float DashCooldown { get; private set; }
+        internal float DashRegenCooldown { get; private set; }
         internal float ChainCooldown { get; private set; }
         #endregion
 
@@ -100,20 +99,19 @@ namespace Game.Scripts.Gameplay.Player.Character
 
             if (Def < Stats.Data.Def)
             {
-                Debug.LogWarning(DefRegenCooldown);
                 if ((DefRegenCooldown -= Time.fixedDeltaTime) <= 0)
                 {
-                    DefRegenCooldown = Stats.Data.DefRegen <= 0 ? GameConfig.DefaultDefRegen : Stats.Data.DefRegen;
+                    DefRegenCooldown = Stats.Data.DefRegen;
                     Def++;
                     OnStatsChanged?.Invoke();
                 }
             }
             
-            if (DashCount < Stats.Data.DashCount)
+            if (DashCount < Stats.Data.Dash.Count)
             {
-                if ((DashCooldown -= Time.fixedDeltaTime) <= 0)
+                if ((DashRegenCooldown -= Time.fixedDeltaTime) <= 0)
                 {
-                    DashCooldown = Stats.Data.DashCooldown;
+                    DashRegenCooldown = Stats.Data.Dash.Regen;
                     DashCount++;
                     OnStatsChanged?.Invoke();
                 }
@@ -135,15 +133,15 @@ namespace Game.Scripts.Gameplay.Player.Character
 
             Hp = character.Data.Hp;
             Def = character.Data.Def;
-            DefRegenCooldown = Stats.Data.DefRegen <= 0 ? GameConfig.DefaultDefRegen : Stats.Data.DefRegen;
-            DashCount = character.Data.DashCount;
+            DefRegenCooldown = Stats.Data.DefRegen;
+            DashCount = character.Data.Dash.Count;
         }
 
         public void ApplyDamage(float damage)
         {
             if (Hp <= 0) return;
             
-            DefRegenCooldown = Stats.Data.DefRegen <= 0 ? GameConfig.DefaultDefRegen : Stats.Data.DefRegen;
+            DefRegenCooldown = Stats.Data.DefRegen;
             DefRegenCooldown *= 1.25f;
             
             var remainingDamage = 0f;
@@ -185,7 +183,7 @@ namespace Game.Scripts.Gameplay.Player.Character
 
         public bool CanDash()
         {
-            return Stats.Data.DashType != CharacterDashType.None &&
+            return Stats.Data.Dash.Type != CharacterDashType.None &&
                    DashCount > 0 &&
                    _cooldownBetweenDash <= 0;
         }
@@ -193,8 +191,8 @@ namespace Game.Scripts.Gameplay.Player.Character
         public void Dash()
         {
             DashCount -= 1;
-            DashCooldown = Stats.Data.DashCooldown;
-            _cooldownBetweenDash = GameConfig.DefaultCooldownDash;
+            DashRegenCooldown = Stats.Data.Dash.Regen;
+            _cooldownBetweenDash = Stats.Data.Dash.Cooldown;
             
             OnStatsChanged?.Invoke();
         }

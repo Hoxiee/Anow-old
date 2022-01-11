@@ -1,6 +1,7 @@
 ﻿using System.Linq;
 using Game.Scripts.Core.DataPack;
 using Game.Scripts.Core.DataPack.Components;
+using Game.Scripts.Gameplay;
 using Game.Scripts.Gameplay.Player;
 using Game.Scripts.Gameplay.Player.Character;
 using Game.Scripts.UI.Base;
@@ -132,17 +133,23 @@ namespace Game.Scripts.UI.CharacterSelectorUI
             #endregion
 
             #region Data
-            characterDataText.text =
+            var characterData =
                 $"hp: <color=red>{_character.Data.Hp}</color>\n" +
                 $"def: <color=grey>{_character.Data.Def}</color>\n" +
-                $"speed: <color=lime>{_character.Data.Speed:F1}</color>\n" +
-                $"dash count: <color=lime>{_character.Data.DashCount}</color>";
+                $"speed: <color=lime>{_character.Data.Speed:F1}</color>";
+            if (_character.Data.Dash.Type != CharacterDashType.None)
+                characterData += 
+                    $"\n" +
+                    $"dash count: <color=lime>{_character.Data.Dash.Count}</color>\n" +
+                    $"dash regen: <color=lime>{_character.Data.Dash.Regen:F1}</color>s\n" +
+                    $"dash cooldown: <color=lime>{_character.Data.Dash.Cooldown:F1}</color>s";
+            characterDataText.text = characterData;
 
             characterWeaponDataText.text =
                 $"weapon: <color=red>{_character.Attack.Weapon}</color>\n" +
                 $"damage: <color=lime>{_character.Attack.Damage}</color>\n" +
                 $"attack chain: <color=orange>{_character.Attack.Chain}</color>\n" +
-                $"chain cooldown: <color=orange>{_character.Attack.ChainCooldown}</color>";
+                $"chain cooldown: <color=orange>{_character.Attack.ChainCooldown:F1}</color>s";
             #endregion
         }
     }

@@ -23,7 +23,7 @@ namespace Game.Scripts.Gameplay.Player.States
             _direction = Character.Rigidbody.velocity.normalized.magnitude > 0
                 ? Character.Rigidbody.velocity.normalized
                 : new Vector2((int)Character.Direction, 0);
-            _direction *= Character.Stats.Data.DashLength;
+            _direction *= Character.Stats.Data.Dash.Length;
         }
 
         internal override void Exit()
@@ -40,7 +40,7 @@ namespace Game.Scripts.Gameplay.Player.States
         {
             base.FixedUpdate();
 
-            switch (Character.Stats.Data.DashType)
+            switch (Character.Stats.Data.Dash.Type)
             {
                 case CharacterDashType.Dash:
                 {
@@ -53,7 +53,7 @@ namespace Game.Scripts.Gameplay.Player.States
                 }
                 default:
                 {
-                    Debug.LogWarning(Character.Stats.Data.DashType);
+                    Debug.LogWarning(Character.Stats.Data.Dash.Type);
                     break;
                 }
             }

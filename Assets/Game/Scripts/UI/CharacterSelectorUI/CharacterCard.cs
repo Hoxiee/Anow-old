@@ -15,15 +15,11 @@ namespace Game.Scripts.UI.CharacterSelectorUI
 
         protected override void OnStart()
         {
-            base.OnStart();
-            
             _menu = FindObjectOfType<CharacterSelectorMenu>();
         }
-        
-        public override void OnUpdateSelected()
+
+        protected override void OnUpdateSelected()
         {
-            base.OnUpdateSelected();
-            
             _menu.SetCharacter(character);
         }
 

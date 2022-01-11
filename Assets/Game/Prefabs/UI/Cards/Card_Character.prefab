@@ -278,9 +278,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 8608506378201845088}
-        m_TargetAssemblyTypeName: Game.Scripts.UI.CharactersUI.CharacterSelectorCardBehaviour,
-          Assembly-CSharp
-        m_MethodName: OnUpdateSelected
+        m_TargetAssemblyTypeName: Game.Scripts.UI.Base.AbstractToggleCard, Assembly-CSharp
+        m_MethodName: UpdateSelected
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -330,10 +329,14 @@ MonoBehaviour:
     Data:
       Hp: 100
       Def: 4
+      DefRegen: 3
       Speed: 1
-      DashType: 0
-      DashCount: 2
-      DashLength: 4
+      Dash:
+        Type: 0
+        Count: 3
+        Length: 6
+        Cooldown: 0.5
+        Regen: 3
     Attack:
       Weapon: 0
       Damage: 5

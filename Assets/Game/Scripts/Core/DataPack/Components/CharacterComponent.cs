@@ -1,6 +1,5 @@
 ﻿using System.Collections.Generic;
 using Game.Scripts.Core.Animator;
-using Game.Scripts.Core.Settings;
 using Game.Scripts.Gameplay;
 
 namespace Game.Scripts.Core.DataPack.Components
@@ -11,19 +10,16 @@ namespace Game.Scripts.Core.DataPack.Components
         public CharacterData Data;
         public CharacterAttack Attack;
         public CharacterObtaining Obtaining;
-        public CharacterVisual Visual;
+        public CharacterVisual Visual = new CharacterVisual();
 
         [System.Serializable]
         public class CharacterData
         {
             public int Hp = 5;
             public int Def = 5;
-            public float DefRegen;
+            public float DefRegen = 3f;
             public float Speed = 1.0f;
-            public CharacterDashType DashType = CharacterDashType.None;
-            public int DashCount = 2;
-            public float DashLength = 4f;
-            public float DashCooldown = 5f;
+            public CharacterDash Dash = new CharacterDash();
         }
 
         [System.Serializable]
@@ -36,20 +32,30 @@ namespace Game.Scripts.Core.DataPack.Components
         }
 
         [System.Serializable]
+        public class CharacterDash
+        {
+            public CharacterDashType Type = CharacterDashType.None;
+            public int Count = 3;
+            public float Length = 6f;
+            public float Cooldown = 0.5f;
+            public float Regen = 3f;
+        }
+
+        [System.Serializable]
         public class CharacterObtaining
         {
-            public CharacterObtainingType Method;
+            public CharacterObtainingType Method = CharacterObtainingType.FreeForStart;
             
             // recruitment
-            public CurrencyType Currency;
-            public int Cost;
+            public CurrencyType Currency = CurrencyType.Gold;
+            public int Cost = int.MaxValue;
             
             // salvation
             public Rare Rare = Rare.Common;
             public float Chance = 0.5f;
             
             // summon
-            public List<Material> Materials;
+            public List<Material> Materials = new List<Material>();
             public int PortalLevel = 1;
         }
 

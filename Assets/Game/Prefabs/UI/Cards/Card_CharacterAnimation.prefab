@@ -223,9 +223,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 8600937590954818021}
-        m_TargetAssemblyTypeName: Game.Scripts.UI.CharactersUI.CharacterSelectorAnimationCardBehaviour,
-          Assembly-CSharp
-        m_MethodName: OnUpdateSelected
+        m_TargetAssemblyTypeName: Game.Scripts.UI.Base.AbstractToggleCard, Assembly-CSharp
+        m_MethodName: UpdateSelected
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

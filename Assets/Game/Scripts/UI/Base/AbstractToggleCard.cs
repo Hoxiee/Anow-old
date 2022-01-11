@@ -15,6 +15,12 @@ namespace Game.Scripts.UI.Base
 
         private void Start()
         {
+            _contentToggleGroup = GetComponentInParent<ToggleGroup>();
+            _toggle = GetComponent<Toggle>();
+            _animator = GetComponent<Animator>();
+
+            _toggle.group = _contentToggleGroup;
+
             OnStart();
         }
 
@@ -23,20 +29,15 @@ namespace Game.Scripts.UI.Base
             _toggle.isOn = true;
         }
 
-        protected virtual void OnStart()
-        {
-            _contentToggleGroup = GetComponentInParent<ToggleGroup>();
-            _toggle = GetComponent<Toggle>();
-            _animator = GetComponent<Animator>();
-
-            _toggle.group = _contentToggleGroup;
-        }
-
-        public virtual void OnUpdateSelected()
+        public void UpdateSelected()
         {
             _animator.SetBool(IsOn, _toggle.isOn);
             
-            if (!_toggle.isOn) return;
+            if (_toggle.isOn)
+                OnUpdateSelected();
         }
+
+        protected virtual void OnStart() {}
+        protected virtual void OnUpdateSelected() {}
     }
 }

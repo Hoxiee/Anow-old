@@ -18,15 +18,11 @@ namespace Game.Scripts.UI.DataPackUI
 
         protected override void OnStart()
         {
-            base.OnStart();
-            
             _menu = FindObjectOfType<DataPackMenu>();
         }
 
-        public override void OnUpdateSelected()
+        protected override void OnUpdateSelected()
         {
-            base.OnUpdateSelected();
-            
             _menu.UpdateDataPackInfoUI(packInfo);
         }
 
