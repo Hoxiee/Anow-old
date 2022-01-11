@@ -97,6 +97,8 @@ namespace Game.Scripts.Core.Animator
 
         private void Animate()
         {
+            if (_animations.Count == 0) return;
+
             SpriteAnimate();
 
             _currentFrameIndex = _currentFrameIndex >= _animations[CurrentState].Frames.Count - 1
