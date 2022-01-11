@@ -1,22 +1,23 @@
 ﻿using System.Collections.Generic;
 using Game.Scripts.Core.Animator;
 using Game.Scripts.Gameplay;
+using UnityEngine;
 
 namespace Game.Scripts.Core.DataPack.Components
 {
     [System.Serializable]
     public class CharacterComponent : BasicComponent
     {
-        public CharacterData Data;
+        public CharacterData Data = new CharacterData();
         public CharacterAttack Attack;
-        public CharacterObtaining Obtaining;
+        public CharacterObtaining Obtaining = new CharacterObtaining();
         public CharacterVisual Visual = new CharacterVisual();
 
         [System.Serializable]
         public class CharacterData
         {
-            public int Hp = 5;
-            public int Def = 5;
+            public int Hp;
+            public int Def;
             public float DefRegen = 3f;
             public float Speed = 1.0f;
             public CharacterDash Dash = new CharacterDash();
@@ -65,7 +66,7 @@ namespace Game.Scripts.Core.DataPack.Components
             public TrailType Trail = TrailType.None;
             
             // color
-            public string Color = "FFFFFF";
+            public Color Color = Color.white;
         }
 
         [System.Serializable]

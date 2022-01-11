@@ -15,8 +15,8 @@ namespace Game.Scripts.Core.DataPack
         [field: SerializeField] [YamlIgnore] public Sprite Icon { get; private set; }
         [field: SerializeField] public float Framerate = 5;
         
-        public Dictionary<string, AnimationInfo> Animations = default;
-        public Dictionary<string, Dictionary<string, string>> Localization = default;
+        public Dictionary<string, AnimationInfo> Animations = new Dictionary<string, AnimationInfo>();
+        public Dictionary<string, Dictionary<string, string>> Localization = new Dictionary<string, Dictionary<string, string>>();
 
         [field: SerializeField] [YamlMember(Alias = "icon")]
         public string IconPath;
@@ -38,6 +38,8 @@ namespace Game.Scripts.Core.DataPack
 
         internal string GetLocalizedString(string key)
         {
+            if (Localization.Count == 0) return string.Empty;
+            
             return Localization.ContainsKey(GameConfig.Language)
                    && Localization[GameConfig.Language].ContainsKey(key)
                 ? Localization[GameConfig.Language][key]

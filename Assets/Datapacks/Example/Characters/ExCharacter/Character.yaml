@@ -3,19 +3,20 @@
 # Hints:
 #   If values out of range or not declared, default values will be used.
 #   All fields with default value may be not declared.
-#   range - [min-max]
-#   default - {value}
+#   [min-max] - range
+#   {value} - default
+#   ! - must declare
 
 id: Example_Character # [3-48] # Unique identifier for character
 icon: icon.png # Relative path to png image, must be square [width=height] [can be null]
 
 # All basic stats and data in character
 data:
-    hp: 10                  # [1-100] {5}
-    def: 3                  # [1-100] {5}
-    def_regen: 3            # [0.1-100] {3}
-    speed: 1.0              # [0.1-5.0] {1.0}
-    dash:
+    hp: 10                  # [1-100]
+    def: 3                  # [0-100]
+    def_regen: 3            # [0-100] {3} # 0 - Not regen
+    speed: 1.0              # [0.1-5.0] {1.0} # Character movement speed (in units per second)
+    dash:                   # Remove if does't have a dash
         type: Dash          # [None, Dash, DashWithDamage] {None}
         count: 5            # [0-30] {3} # Maximal count dash
         length: 6           # [1-12] {6} # Dash length (in units)
@@ -24,7 +25,7 @@ data:
 
 # Each attack duration depends on animation frames count
 attack:
-    weapon: Staff           # [Gauntlet, Sword, Spear, Staff]
+    weapon: Staff           # [Gauntlet, Sword, Spear, Staff]!
     damage: 10              # [1-100] {5} # Attack power
     chain: 4                # [1-8] # Max attack chain
     chain_cooldown: 1.0     # [0.1-2.0] {1.0} # Cooldown with attack chains
@@ -54,8 +55,8 @@ attack:
 
 # Character visual config
 visual:
-    trail: Color   # [None, Color, Shadows] {None - no trail} # Trail type
-    color: FFFFFF  # [hex] {FFFFFF} Trail color in hex
+    trail: Color    # [None, Color, Shadows] {None - no trail} # Trail type
+    color: {r: 255, g: 255, b: 255, a: 128}    # Trail color (in RGBA)
 
 # Player collider size - x:1, y:2 units.
 framerate: 5                    # {5}
