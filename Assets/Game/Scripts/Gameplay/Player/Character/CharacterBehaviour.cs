@@ -38,9 +38,9 @@ namespace Game.Scripts.Gameplay.Player.Character
         #region DATA
         internal float Hp { get; private set; }
         internal float Def { get; private set; }
-        internal float DefRegenCooldown { get; private set; }
         internal float DashCount { get; private set; }
         internal float DashRegenCooldown { get; private set; }
+        internal float DefRegenCooldown { get; private set; }
         internal float ChainCooldown { get; private set; }
         #endregion
 
@@ -133,9 +133,9 @@ namespace Game.Scripts.Gameplay.Player.Character
 
             Hp = character.Data.Hp;
             Def = character.Data.Def;
-            DefRegenCooldown = Stats.Data.DefRegen;
             DashCount = character.Data.Dash.Count;
             DashRegenCooldown = Stats.Data.Dash.Regen;
+            DefRegenCooldown = Stats.Data.DefRegen;
         }
 
         public void ApplyDamage(float damage)
