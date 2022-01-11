@@ -135,6 +135,7 @@ namespace Game.Scripts.Gameplay.Player.Character
             Def = character.Data.Def;
             DefRegenCooldown = Stats.Data.DefRegen;
             DashCount = character.Data.Dash.Count;
+            DashRegenCooldown = Stats.Data.Dash.Regen;
         }
 
         public void ApplyDamage(float damage)

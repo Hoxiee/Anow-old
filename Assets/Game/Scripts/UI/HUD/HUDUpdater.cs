@@ -18,6 +18,7 @@ namespace Game.Scripts.UI.HUD
         [Header("Dash")]
         [SerializeField] private GameObject dashContent;
         [SerializeField] private GameObject dashBarPrefab;
+        [SerializeField] private Text regenTimerText;
 
         private PlayerBehaviour _player;
         private readonly List<Image> _imagePool = new List<Image>();
@@ -37,7 +38,13 @@ namespace Game.Scripts.UI.HUD
 
         private void Update()
         {
-            
+            if (_player != null && _player.CurrentCharacter.Stats.Data.Dash.Type != CharacterDashType.None)
+            {
+                if (_player.CurrentCharacter.DashRegenCooldown >= _player.CurrentCharacter.Stats.Data.Dash.Regen)
+                    regenTimerText.text = string.Empty;
+                else
+                    regenTimerText.text = $"{_player.CurrentCharacter.DashRegenCooldown:F2}";
+            }
         }
 
         internal void Init(PlayerBehaviour playerBehaviour)
