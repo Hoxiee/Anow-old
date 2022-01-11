@@ -41,7 +41,6 @@ namespace Game.Scripts.Core.DataPack
                 // ! ERROR HANDLING (deserialization error)
                 if (deserialized == null)
                 {
-                    Debug.Log($"{yamlFilePath}: deserialization error"); // TODO: Remove after debugging
                     _notLoaded.Add(componentPath);
                     continue;
                 }
