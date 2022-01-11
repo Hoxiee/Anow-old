@@ -1,0 +1,27 @@
+id: Example_HD_Character_Without_Dash
+icon: icon.png
+
+data:
+    hp: 228
+    def: 337
+    def_regen: 0.5
+    speed: 2.0
+
+attack:
+    weapon: Sword
+    damage: 10
+    chain: 4
+    chain_cooldown: 1.0
+
+obtaining:
+    method: Summon
+    materials:
+        - id: ExampleItem
+          count: 1
+    portal_level: 1
+
+animations:
+   idle:
+       folder: Idle
+       size: {x: 1.4, y: 2}
+       offset: {x: 0, y: 0}

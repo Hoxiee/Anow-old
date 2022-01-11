@@ -1,11 +1,17 @@
 id: Example_HD_Character
 icon: icon.png
 
-#data:
-#    hp: 228
-#    def: 337
-#    def_regen: 0.5
-#    speed: 2.0
+data:
+    hp: 228
+    # def: 337
+    # def_regen: 0.5
+    speed: 2.0
+    dash:
+        type: Dash
+        count: 5
+        length: 6
+        cooldown: 0.5
+        regen: 3
 
 attack:
     weapon: Sword
@@ -13,29 +19,21 @@ attack:
     chain: 4
     chain_cooldown: 1.0
 
-#obtaining:
-#    method: Summon
-#    materials:
-#        - id: ExampleItem
-#          count: 1
-#    portal_level: 1
-#
-#visual:
-#    trail: Color
-#    color: {r: 128, g: 128, b: 128, a: 256}
-#
-#framerate: 5
-#animations:
-#    idle:
-#        folder: Idle
-#        size: {x: 1.4, y: 2}
-#        offset: {x: 0, y: 0}
-#
-#localization:
-#    en:
-#        name: Example character
-#        description: Example character.
-#    ru:
-#        name: Пример персонажа
-#        description: Пример персонажа.
-#
+visual:
+    trail: Color
+    color: {r: 128, g: 128, b: 128, a: 256}
+
+framerate: 5
+animations:
+   idle:
+       folder: Idle
+       size: {x: 1.4, y: 2}
+       offset: {x: 0, y: 0}
+
+localization:
+    en:
+        name: Example character
+        description: Example character.
+    ru:
+        name: Пример персонажа
+        description: Пример персонажа.

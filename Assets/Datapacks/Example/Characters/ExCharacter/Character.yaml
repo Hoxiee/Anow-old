@@ -11,6 +11,7 @@ id: Example_Character # [3-48] # Unique identifier for character
 icon: icon.png # Relative path to png image, must be square [width=height] [can be null]
 
 # All basic stats and data in character
+# Important for declaration
 data:
     hp: 10                  # [1-100]
     def: 3                  # [0-100]
@@ -24,6 +25,7 @@ data:
         regen: 3            # [0.1-100] {5} # Dash count regeneration (in seconds)
 
 # Each attack duration depends on animation frames count
+# Important for declaration
 attack:
     weapon: Staff           # [Gauntlet, Sword, Spear, Staff]!
     damage: 10              # [1-100] {5} # Attack power
@@ -31,35 +33,36 @@ attack:
     chain_cooldown: 1.0     # [0.1-2.0] {1.0} # Cooldown with attack chains
 
 # OBTAINING TYPE: Free for start
-# obtaining: null
+# obtaining:
+#     method: FreeForStart  # [FreeForStart, Recruitment, Salvation, Summon] {FreeForStart}
 
 # OBTAINING TYPE: Recruitment
 # obtaining:
-#     method: Recruitment # [Recruitment, Salvation, Summon] {null}
-#     currency: Gold      # [Gold] # Currency 
-#     cost: 100           # [10-2147483647]
+#     method: Recruitment   # [FreeForStart, Recruitment, Salvation, Summon] {FreeForStart}
+#     currency: Gold        # [Gold] # Currency 
+#     cost: 100             # [10-2147483647]
 
 # OBTAINING TYPE: Salvation
 # obtaining:
-#     method: Salvation # [Recruitment, Salvation, Summon] {null}
-#     rare: Epic        # [Common, Rare, Epic, Legendary] {Common}
-#     chance: 0.5       # [0.1-1.0] {0.5}
+#     method: Salvation     # [FreeForStart, Recruitment, Salvation, Summon] {FreeForStart}
+#     rare: Epic            # [Common, Rare, Epic, Legendary] {Common}
+#     chance: 0.5           # [0.1-1.0] {0.5}
 
 # OBTAINING TYPE: Summon
 # obtaining:
-#     method: Summon  # [Recruitment, Salvation, Summon] {null}
-#     materials:
+#     method: Summon        # [FreeForStart, Recruitment, Salvation, Summon] {FreeForStart}
+#     materials:            # If not declared, then doesn't require materials for summon
 #         - id: ExampleItem
 #           count: 1
-#     portal_level: 1 # [1-3] {1}
+#     portal_level: 1       # [1-3] {1}
 
 # Character visual config
 visual:
     trail: Color    # [None, Color, Shadows] {None - no trail} # Trail type
-    color: {r: 255, g: 255, b: 255, a: 128}    # Trail color (in RGBA)
+    color: {r: 128, g: 37, b: 128, a: 255}    # Trail color (in RGBA)
 
 # Player collider size - x:1, y:2 units.
-framerate: 5                    # {5}
+framerate: 5                    # [5-30] {5}
 animations:
     idle:
         folder: Idle            # Relative path to folder with animation frames from Animations folder
@@ -84,6 +87,9 @@ animations:
 
 # If doesn't exist localization for current selected languge,
 # then will be used english localization.
+#
+# If doent't exist englis localization, then will be used component id.
+#
 # English [en] localization is required
 localization: #[en, ru]
     en:
