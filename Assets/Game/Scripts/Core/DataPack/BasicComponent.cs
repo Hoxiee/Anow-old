@@ -46,7 +46,7 @@ namespace Game.Scripts.Core.DataPack
                 : Localization.ContainsKey(GameConfig.DefaultLanguage)
                   && Localization[GameConfig.DefaultLanguage].ContainsKey(key)
                 ? Localization[GameConfig.DefaultLanguage][key]
-                : "null";
+                : Id;
         }
     }
 }
