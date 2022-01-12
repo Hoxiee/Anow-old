@@ -95,7 +95,7 @@ namespace Game.Scripts.Gameplay.Player.Character
         {
             _stateMachine.CurrentState.FixedUpdate();
 
-            if (Stats.Data.Def > 0 && Def < Stats.Data.Def)
+            if (Stats.Data.DefRegen > 0 && Stats.Data.Def > 0 && Def < Stats.Data.Def)
             {
                 if ((DefRegenCooldown -= Time.fixedDeltaTime) <= 0)
                 {
@@ -105,7 +105,8 @@ namespace Game.Scripts.Gameplay.Player.Character
                 }
             }
             
-            if (Stats.Data.Dash.Count > 0 && DashCount < Stats.Data.Dash.Count)
+            // ! ! ! 
+            if (Stats.Data.Dash.Regen > 0 && Stats.Data.Dash.Count > 0 && DashCount < Stats.Data.Dash.Count)
             {
                 if ((DashRegenCooldown -= Time.fixedDeltaTime) <= 0)
                 {

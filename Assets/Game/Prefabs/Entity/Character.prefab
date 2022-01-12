@@ -157,7 +157,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   tooltipPrefab: {fileID: 3971609380063904591, guid: f95318ec60e4dcc49ba612a4708641ce,
     type: 3}
-  tooltipOffset: {x: 0.4, y: 0.4}
   nearestObjects: []
   nearestObject: {fileID: 0}
 --- !u!1 &8609207829895993733
@@ -217,10 +216,14 @@ MonoBehaviour:
     Data:
       Hp: 5
       Def: 5
+      DefRegen: 3
       Speed: 1
-      DashType: 0
-      DashCount: 2
-      DashLength: 4
+      Dash:
+        Type: 0
+        Count: 3
+        Length: 6
+        Cooldown: 0.5
+        Regen: 3
     Attack:
       Weapon: 0
       Damage: 0
@@ -236,7 +239,8 @@ MonoBehaviour:
       PortalLevel: 1
     Visual:
       Trail: 0
-      Color: FFFFFF
+      Color: {r: 1, g: 1, b: 1, a: 1}
+    CharacterHeight: 0
 --- !u!114 &-6626513726612968173
 MonoBehaviour:
   m_ObjectHideFlags: 0

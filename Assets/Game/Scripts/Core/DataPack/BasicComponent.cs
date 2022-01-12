@@ -12,7 +12,7 @@ namespace Game.Scripts.Core.DataPack
     public abstract class BasicComponent
     {
         [field: SerializeField] public string Id;
-        [field: SerializeField] [YamlIgnore] public Sprite Icon { get; private set; }
+        [field: SerializeField] [YamlIgnore] public Sprite Icon { get; protected set; }
         [field: SerializeField] public float Framerate = 5;
         
         public Dictionary<string, AnimationInfo> Animations = new Dictionary<string, AnimationInfo>();

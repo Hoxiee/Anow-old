@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using System.ComponentModel;
 using Game.Scripts.Core.Animator;
 using Game.Scripts.Gameplay;
 using UnityEngine;
@@ -14,13 +13,44 @@ namespace Game.Scripts.Core.DataPack.Components
         public CharacterObtaining Obtaining = new CharacterObtaining();
         public CharacterVisual Visual = new CharacterVisual();
 
+        public float CharacterHeight;
+
+        internal override void Init(string componentPath)
+        {
+            base.Init(componentPath);
+
+            Data.Hp = Data.Hp < 1 || Data.Hp > 100 ? 5 : Data.Hp;
+            Data.Def = Data.Def < 1 || Data.Def > 100 ? 0 : Data.Def;
+            Data.DefRegen = Data.Def == 0 || Data.DefRegen < 0 || Data.DefRegen > 100 ? 0 : Data.DefRegen;
+            Data.Speed = Data.Speed < 0.1f || Data.Speed > 5.0f ? 1.0f : Data.Speed;
+
+            if (Data.Dash.Type != CharacterDashType.None)
+            {
+                Data.Dash.Count = Data.Dash.Count < 1 || Data.Dash.Count > 30 ? 3 : Data.Dash.Count;
+                Data.Dash.Length = Data.Dash.Length < 1 || Data.Dash.Length > 12 ? 6 : Data.Dash.Length;
+                Data.Dash.Cooldown = Data.Dash.Cooldown < 0.1f || Data.Dash.Cooldown > 100f ? 0.5f : Data.Dash.Cooldown;
+                Data.Dash.Regen = Data.Dash.Regen < 0f || Data.Dash.Regen > 100f ? 0f : Data.Dash.Regen;
+            }
+            else
+            {
+                Data.Dash.Count = 0;
+                Data.Dash.Length = 0;
+                Data.Dash.Cooldown = 0;
+                Data.Dash.Regen = 0;
+            }
+
+            // CharacterHeight = CharacterHeight <= 0 ? 128 : CharacterHeight;
+            // IconPath = string.Empty;
+            // Icon = null;
+        }
+
         [System.Serializable]
         public class CharacterData
         {
-            public int Hp = 5;
+            public int Hp;
             public int Def;
-            public float DefRegen = 3f;
-            public float Speed = 1f;
+            public float DefRegen;
+            public float Speed;
             public CharacterDash Dash = new CharacterDash();
         }
 
@@ -37,10 +67,10 @@ namespace Game.Scripts.Core.DataPack.Components
         public class CharacterDash
         {
             public CharacterDashType Type = CharacterDashType.None;
-            public int Count = 3;
-            public float Length = 6f;
-            public float Cooldown = 0.5f;
-            public float Regen = 3f;
+            public int Count;
+            public float Length;
+            public float Cooldown;
+            public float Regen;
         }
 
         [System.Serializable]

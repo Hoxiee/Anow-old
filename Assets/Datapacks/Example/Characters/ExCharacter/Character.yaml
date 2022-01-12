@@ -14,15 +14,15 @@ icon: icon.png # Relative path to png image, must be square [width=height] [can 
 # Important for declaration
 data:
     hp: 10                  # [1-100]
-    def: 3                  # [0-100]
-    def_regen: 3            # [0-100] {3} # 0 - Not regen
-    speed: 1.0              # [0.1-5.0] {1.0} # Character movement speed (in units per second)
+    def: 0                  # [0-100] {0}
+    def_regen: 3            # [0-100] {0} # 0 - Not regen
+    speed: 1.1              # [0.1-5.0] {1.0} # Character movement speed (in units per second)
     dash:                   # Remove if does't have a dash
-        type: Dash          # [None, Dash, DashWithDamage] {None}
-        count: 5            # [0-30] {3} # Maximal count dash
-        length: 6           # [1-12] {6} # Dash length (in units)
-        cooldown: 0.5       # [0.1-100] {0.5} # Cooldown between dash
-        regen: 3            # [0.1-100] {5} # Dash count regeneration (in seconds)
+        type: None          # [None, Dash, DashWithDamage] {None}
+        count: 5            # [1-30] {3} # Maximal count dash
+        length: 7           # [1-12] {6} # Dash length (in units)
+        cooldown: 0.3       # [0.1-100] {0.5} # Cooldown between dash
+        regen: 3            # [0.1-100] {0} # Dash count regeneration (in seconds)
 
 # Each attack duration depends on animation frames count
 # Important for declaration
@@ -63,6 +63,7 @@ visual:
 
 # Player collider size - x:1, y:2 units.
 framerate: 5                    # [5-30] {5}
+character_height: 48            # Size in pixels (will be used for collider size)
 animations:
     idle:
         folder: Idle            # Relative path to folder with animation frames from Animations folder
