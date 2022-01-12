@@ -47,6 +47,15 @@ namespace Game.Scripts.Core.DataPack.Components
                 Data.Dash.Cooldown = 0;
                 Data.Dash.Regen = 0;
             }
+
+            Obtaining.Cost = Obtaining.Method != CharacterObtainingType.Recruitment || 
+                Obtaining.Cost < 10 ? 10 : Obtaining.Cost;
+            
+            Obtaining.Chance = Obtaining.Method != CharacterObtainingType.Salvation || 
+                Obtaining.Chance < 0.1f || Obtaining.Chance > 0.9f ? 0.1f : Obtaining.Chance;
+            
+            Obtaining.PortalLevel = Obtaining.Method != CharacterObtainingType.Salvation || 
+                Obtaining.PortalLevel < 1 || Obtaining.PortalLevel > 3 ? 1 : Obtaining.PortalLevel;
             
             // CharacterHeight = CharacterHeight <= 0 ? 128 : CharacterHeight;
             // IconPath = string.Empty;
@@ -88,16 +97,16 @@ namespace Game.Scripts.Core.DataPack.Components
             public CharacterObtainingType Method = CharacterObtainingType.None;
             
             // recruitment
-            public CurrencyType Currency = CurrencyType.Gold;
-            public int Cost = int.MaxValue;
+            public CurrencyType Currency = CurrencyType.Coin;
+            public int Cost;
             
             // salvation
             public Rare Rare = Rare.Common;
-            public float Chance = 0.5f;
+            public float Chance;
             
             // summon
             public List<Material> Materials = new List<Material>();
-            public int PortalLevel = 1;
+            public int PortalLevel;
         }
 
         [System.Serializable]

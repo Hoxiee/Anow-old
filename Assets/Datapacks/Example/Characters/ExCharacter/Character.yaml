@@ -14,11 +14,11 @@ icon: icon.png # Relative path to png image, must be square [width=height] [can 
 # Important for declaration
 data:
     hp: 10                  # [1-100]
-    def: 0                  # [0-100] {0}
+    def: 5                  # [0-100] {0}
     def_regen: 3            # [0-100] {0} # 0 - Not regen
     speed: 1.1              # [0.1-5.0] {1.0} # Character movement speed (in units per second)
     dash:                   # Remove if does't have a dash
-        type: None          # [None, Dash, DashWithDamage] {None}
+        type: Dash          # [None, Dash, DashWithDamage] {None}
         count: 5            # [1-30] {3} # Maximal count dash
         length: 7           # [1-12] {6} # Dash length (in units)
         cooldown: 0.3       # [0.1-100] {0.5} # Cooldown between dash
@@ -46,7 +46,7 @@ obtaining:
 # obtaining:
 #     method: Salvation     # [None, FreeForStart, Recruitment, Salvation, Summon] {None}
 #     rare: Epic            # [Common, Rare, Epic, Legendary] {Common}
-#     chance: 0.5           # [0.1-1.0] {0.5}
+#     chance: 0.5           # [0.1-0.9] {0.1}
 
 # OBTAINING TYPE: Summon
 # obtaining:
