@@ -33,24 +33,24 @@ attack:
     chain_cooldown: 1.0     # [0.1-2.0] {1.0} # Cooldown with attack chains
 
 # OBTAINING TYPE: Free for start
-# obtaining:
-#     method: FreeForStart  # [FreeForStart, Recruitment, Salvation, Summon] {FreeForStart}
+obtaining:
+    method: FreeForStart  # [None, FreeForStart, Recruitment, Salvation, Summon] {None}
 
 # OBTAINING TYPE: Recruitment
 # obtaining:
-#     method: Recruitment   # [FreeForStart, Recruitment, Salvation, Summon] {FreeForStart}
-#     currency: Gold        # [Gold] # Currency 
+#     method: Recruitment   # [None, FreeForStart, Recruitment, Salvation, Summon] {None}
+#     currency: Gold        # [Coin, Gold] # Currency 
 #     cost: 100             # [10-2147483647]
 
 # OBTAINING TYPE: Salvation
 # obtaining:
-#     method: Salvation     # [FreeForStart, Recruitment, Salvation, Summon] {FreeForStart}
+#     method: Salvation     # [None, FreeForStart, Recruitment, Salvation, Summon] {None}
 #     rare: Epic            # [Common, Rare, Epic, Legendary] {Common}
 #     chance: 0.5           # [0.1-1.0] {0.5}
 
 # OBTAINING TYPE: Summon
 # obtaining:
-#     method: Summon        # [FreeForStart, Recruitment, Salvation, Summon] {FreeForStart}
+#     method: Summon        # [None, FreeForStart, Recruitment, Salvation, Summon] {None}
 #     materials:            # If not declared, then doesn't require materials for summon
 #         - id: ExampleItem
 #           count: 1

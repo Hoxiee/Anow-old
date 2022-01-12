@@ -8,8 +8,8 @@ namespace Game.Scripts.Core.DataPack.Components
     [System.Serializable]
     public class CharacterComponent : BasicComponent
     {
-        public CharacterData Data;
-        public CharacterAttack Attack;
+        public CharacterData Data = new CharacterData();
+        public CharacterAttack Attack = new CharacterAttack();
         public CharacterObtaining Obtaining = new CharacterObtaining();
         public CharacterVisual Visual = new CharacterVisual();
 
@@ -19,6 +19,15 @@ namespace Game.Scripts.Core.DataPack.Components
         {
             base.Init(componentPath);
 
+            if (Data is null || Attack is null)
+            {
+                NotLoaded();
+                return;
+            }
+
+            Obtaining ??= new CharacterObtaining();
+            Visual ??= new CharacterVisual();
+            
             Data.Hp = Data.Hp < 1 || Data.Hp > 100 ? 5 : Data.Hp;
             Data.Def = Data.Def < 1 || Data.Def > 100 ? 0 : Data.Def;
             Data.DefRegen = Data.Def == 0 || Data.DefRegen < 0 || Data.DefRegen > 100 ? 0 : Data.DefRegen;
@@ -38,7 +47,7 @@ namespace Game.Scripts.Core.DataPack.Components
                 Data.Dash.Cooldown = 0;
                 Data.Dash.Regen = 0;
             }
-
+            
             // CharacterHeight = CharacterHeight <= 0 ? 128 : CharacterHeight;
             // IconPath = string.Empty;
             // Icon = null;
@@ -57,10 +66,10 @@ namespace Game.Scripts.Core.DataPack.Components
         [System.Serializable]
         public class CharacterAttack
         {
-            public WeaponType Weapon;
-            public float Damage = 5f;
-            public int Chain = 3;
-            public float ChainCooldown = 1f;
+            public WeaponType Weapon = WeaponType.None;
+            public float Damage;
+            public int Chain;
+            public float ChainCooldown;
         }
 
         [System.Serializable]
@@ -76,7 +85,7 @@ namespace Game.Scripts.Core.DataPack.Components
         [System.Serializable]
         public class CharacterObtaining
         {
-            public CharacterObtainingType Method = CharacterObtainingType.FreeForStart;
+            public CharacterObtainingType Method = CharacterObtainingType.None;
             
             // recruitment
             public CurrencyType Currency = CurrencyType.Gold;

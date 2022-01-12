@@ -11,6 +11,7 @@
 
     public enum CurrencyType
     {
+        Coin,
         Gold,
     }
 
@@ -24,6 +25,7 @@
 
     public enum WeaponType
     {
+        None,
         Gauntlet,
         Sword,
         Spear,
@@ -45,6 +47,7 @@
 
     public enum CharacterObtainingType
     {
+        None,
         FreeForStart,
         Recruitment,
         Salvation,

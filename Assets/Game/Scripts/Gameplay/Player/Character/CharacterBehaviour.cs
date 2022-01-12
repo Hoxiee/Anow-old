@@ -105,7 +105,6 @@ namespace Game.Scripts.Gameplay.Player.Character
                 }
             }
             
-            // ! ! ! 
             if (Stats.Data.Dash.Regen > 0 && Stats.Data.Dash.Count > 0 && DashCount < Stats.Data.Dash.Count)
             {
                 if ((DashRegenCooldown -= Time.fixedDeltaTime) <= 0)

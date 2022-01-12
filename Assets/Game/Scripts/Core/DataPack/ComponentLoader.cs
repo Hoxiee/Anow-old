@@ -2,7 +2,6 @@
 using System.IO;
 using Game.Scripts.Core.Settings;
 using Game.Scripts.Core.Tools;
-using UnityEngine;
 
 namespace Game.Scripts.Core.DataPack
 {
@@ -55,6 +54,12 @@ namespace Game.Scripts.Core.DataPack
                     GameConfig.DataPackFolder,
                     _dataPackPath,
                     Path.GetDirectoryName(componentPath) ?? string.Empty));
+                
+                if (deserialized.IsLoaded == false)
+                {
+                    _notLoaded.Add(componentPath);
+                    continue;
+                }
 
                 components.Add(deserialized);
             }

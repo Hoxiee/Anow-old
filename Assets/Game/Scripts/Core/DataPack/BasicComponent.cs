@@ -13,7 +13,7 @@ namespace Game.Scripts.Core.DataPack
     {
         [field: SerializeField] public string Id;
         [field: SerializeField] [YamlIgnore] public Sprite Icon { get; protected set; }
-        [field: SerializeField] public float Framerate = 5;
+        [field: SerializeField] public float Framerate;
         
         public Dictionary<string, AnimationInfo> Animations = new Dictionary<string, AnimationInfo>();
         public Dictionary<string, Dictionary<string, string>> Localization = new Dictionary<string, Dictionary<string, string>>();
@@ -21,19 +21,32 @@ namespace Game.Scripts.Core.DataPack
         [field: SerializeField] [YamlMember(Alias = "icon")]
         public string IconPath;
 
+        internal bool IsLoaded = true;
+
         internal virtual void Init(string componentPath)
         {
-            if (componentPath != null && IconPath != null)
-                Icon = SpriteLoader.TryLoadSprite(Path.Combine(componentPath, IconPath));
+            if (Id.Length < 3 && Id.Length > 48) return;
 
-            if (Animations is null) return;
-            
-            foreach (var keyValuePair in Animations)
+            if (componentPath != null && IconPath != null)
             {
-                if (string.IsNullOrEmpty(componentPath)) return;
-            
-                keyValuePair.Value.Init(keyValuePair.Key, componentPath);
+                Icon = SpriteLoader.TryLoadSprite(Path.Combine(componentPath, IconPath));
             }
+
+            Framerate = Framerate < 5 || Framerate > 30 ? 5f : Framerate;
+
+            if (Animations != null)
+            {
+                foreach (var keyValuePair in Animations)
+                {
+                    if (!string.IsNullOrEmpty(componentPath))
+                        keyValuePair.Value.Init(keyValuePair.Key, componentPath);
+                }
+            }
+        }
+
+        internal void NotLoaded()
+        {
+            IsLoaded = false;
         }
 
         internal string GetLocalizedString(string key)
