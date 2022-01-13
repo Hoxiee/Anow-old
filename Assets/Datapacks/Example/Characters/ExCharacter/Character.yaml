@@ -61,7 +61,7 @@ visual:
     color: {r: 128, g: 37, b: 128, a: 255}    # Trail color (in RGBA)
 
 # Player collider size - x:1, y:2 units.
-framerate: 14                   # [5-30] {5}
+framerate: 5                   # [5-30] {5}
 character_height: 48            # Size in pixels (will be used for collider size)
 animations:
     idle:
