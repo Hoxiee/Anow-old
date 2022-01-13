@@ -11,7 +11,6 @@ namespace Game.Scripts.Gameplay.Player
     [RequireComponent(typeof(PlayerInput))]
     public class PlayerBehaviour : MonoBehaviour
     {
-        [SerializeField] private DataPackStorageSO packStorage; // TODO: Change to opened characters
         [SerializeField] private CharacterBehaviour characterPrefab;
         [SerializeField] private new CameraFollowing camera;
 

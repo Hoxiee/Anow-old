@@ -11,8 +11,6 @@ namespace Game.Scripts.UI.DataPackUI
     public class DataPackMenu : AbstractMenu
     {
         #region SERIALIZED FIELDS
-        [SerializeField] private DataPackStorageSO packStorageSO;
-        
         [Header("DataPack list")]
         [SerializeField] private GameObject contentGroup;
         [SerializeField] private GameObject cardPrefab;
@@ -23,11 +21,13 @@ namespace Game.Scripts.UI.DataPackUI
         #endregion
 
         #region PRIVATE FIELD
+        private DataPackStorageSO _dataPackStorage;
         private EventSystem _eventSystem;
         #endregion
 
         protected override void OnAwake()
         {
+            _dataPackStorage = FindObjectOfType<DataPackLoader>().DataPackStorage;
             _eventSystem = FindObjectOfType<EventSystem>();
         }
         
@@ -49,9 +49,9 @@ namespace Game.Scripts.UI.DataPackUI
 
         private void InstantiateDataPackCards()
         {
-            if (packStorageSO.DataPacks.Count == 0) return;
+            if (_dataPackStorage.DataPacks.Count == 0) return;
 
-            foreach (var dataPackCard in packStorageSO.DataPacks.OrderBy(pack => pack.Name).ToList())
+            foreach (var dataPackCard in _dataPackStorage.DataPacks.OrderBy(pack => pack.Name).ToList())
                 Instantiate(cardPrefab, contentGroup.transform)
                     .GetComponent<DataPackCard>()
                     .Init(dataPackCard);

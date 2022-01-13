@@ -3,7 +3,6 @@ using Game.Scripts.Core.DataPack;
 using Game.Scripts.Core.DataPack.Components;
 using Game.Scripts.Gameplay;
 using Game.Scripts.Gameplay.Player;
-using Game.Scripts.Gameplay.Player.Character;
 using Game.Scripts.UI.Base;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -15,8 +14,6 @@ namespace Game.Scripts.UI.CharacterSelectorUI
     public class CharacterSelectorMenu : AbstractMenu
     {
         #region SERIALIZED FIELDS
-        [SerializeField] private DataPackStorageSO packStorageSO;
-
         [Header("General")]
         [SerializeField] private CharacterVisualization characterVisualizer;
 
@@ -35,6 +32,7 @@ namespace Game.Scripts.UI.CharacterSelectorUI
         #endregion
 
         #region PRIVATE FIELDS
+        private DataPackStorageSO _dataPackStorage;
         private EventSystem _eventSystem;
         private CharacterComponent _character;
         private PlayerSpawner _playerSpawner;
@@ -43,6 +41,7 @@ namespace Game.Scripts.UI.CharacterSelectorUI
 
         protected override void OnAwake()
         {
+            _dataPackStorage = FindObjectOfType<DataPackLoader>().DataPackStorage;
             _eventSystem = FindObjectOfType<EventSystem>();
             _playerSpawner = FindObjectOfType<PlayerSpawner>();
             _player = FindObjectOfType<PlayerBehaviour>();
@@ -96,9 +95,9 @@ namespace Game.Scripts.UI.CharacterSelectorUI
 
         private void InstantiateCharacterCards()
         {
-            if (packStorageSO.AllCharacters.Count == 0) return;
+            if (_dataPackStorage.AllCharacters.Count == 0) return;
 
-            foreach (var character in packStorageSO.AllCharacters.OrderBy(ch => ch.Id))
+            foreach (var character in _dataPackStorage.AllCharacters.OrderBy(ch => ch.Id))
                 Instantiate(characterCardPrefab, characterContentGroup.transform)
                     .GetComponent<CharacterCard>()
                     .Init(character);
