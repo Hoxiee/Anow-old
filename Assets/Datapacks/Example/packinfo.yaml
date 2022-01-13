@@ -1,17 +1,15 @@
-id: Example                     # Id (only A-Z and _)
+id: Example                     # Id (only a-zA-Z and _)
 name: Example Datapack          # Visible datapack name
-version: "1.0.0"                # Current datapack version
-game_version: "0.0.1"           # Game compatible datapack version
+version: 1.0.0                  # Current datapack version (1.23.45)
+game_version: 0.0.1             # Game compatible datapack version (1.23.45)
 author: HoSHIZA                 # Visible author name
 author_link: コシュコデフカ#5438    # Link to author for communication
 description: Datapack example   # Visible datapack description
-icon: icon.png                  # Datapack icon, preferably square [width=height]
+icon: icon.png                  # Datapack icon, preferably square (width=height)
 
 # Connected component files in datapack (.yaml)
 components: 
     characters:
-        - Characters/ExCharacter/Character.yaml
-        - Characters/ExCharacter/Character.yaml
         - Characters/ExCharacter/Character.yaml
         - Characters/HDCHAR/Character.yaml
         - Characters/HDCHAR2/Character.yaml
