@@ -9,8 +9,7 @@ namespace Game.Scripts.Gameplay.Player
     public class InteractionHandler : MonoBehaviour
     {
         [SerializeField] private GameObject tooltipPrefab;
-        [Space]
-        [SerializeField] private List<GameObject> nearestObjects;
+        [Space] [SerializeField] private List<GameObject> nearestObjects;
         [SerializeField] private GameObject nearestObject;
 
         internal GameObject NearestObject => nearestObject;
@@ -28,7 +27,7 @@ namespace Game.Scripts.Gameplay.Player
             _canvas = GameObject.FindGameObjectWithTag("MainCanvas").GetComponent<Canvas>();
             _canvasRectTransform = _canvas.GetComponent<RectTransform>();
             _camera = UnityEngine.Camera.main;
-            
+
             _tooltip = Instantiate(tooltipPrefab, Vector3.zero, Quaternion.identity, _canvas.transform);
             _tooltip.transform.SetAsFirstSibling();
 
@@ -44,29 +43,29 @@ namespace Game.Scripts.Gameplay.Player
         private void OnTriggerEnter2D(Collider2D col)
         {
             if (!col.TryGetComponent(typeof(IInteractable), out _)) return;
-            
+
             if (nearestObjects.Contains(col.gameObject)) return;
-                
+
             nearestObjects.Add(col.gameObject);
         }
 
         private void OnTriggerExit2D(Collider2D col)
         {
             if (!col.TryGetComponent(typeof(IInteractable), out _)) return;
-            
+
             nearestObjects.Remove(col.gameObject);
         }
 
         private void Update()
         {
             var lastNearestObject = nearestObject;
-            
+
             GetNearestObject();
 
             if (nearestObject is null)
             {
                 _tooltip.gameObject.SetActive(false);
-                
+
                 _text.text = string.Empty;
             }
             else
@@ -116,4 +115,5 @@ namespace Game.Scripts.Gameplay.Player
                 screenPoint.x * (_canvasRectTransform.sizeDelta.x / Screen.width),
                 screenPoint.y * (_canvasRectTransform.sizeDelta.y / Screen.height));
         }
+    }
 }
