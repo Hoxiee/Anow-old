@@ -21,10 +21,12 @@ namespace Game.Scripts.Gameplay.Player
         private Text _text;
         private UnityEngine.Camera _camera;
         private Canvas _canvas;
+        private RectTransform _canvasRectTransform;
 
         private void Start()
         {
             _canvas = GameObject.FindGameObjectWithTag("MainCanvas").GetComponent<Canvas>();
+            _canvasRectTransform = _canvas.GetComponent<RectTransform>();
             _camera = UnityEngine.Camera.main;
             
             _tooltip = Instantiate(tooltipPrefab, Vector3.zero, Quaternion.identity, _canvas.transform);
@@ -106,9 +108,12 @@ namespace Game.Scripts.Gameplay.Player
                 _nearestObjectColliderHeight = nearestObject.GetComponent<Collider2D>().bounds.size.y;
             }
 
-            _rect.anchoredPosition = _camera.WorldToScreenPoint(new Vector2(
+            var screenPoint = _camera.WorldToScreenPoint(new Vector2(
                 nearestObject.transform.position.x,
                 nearestObject.transform.position.y + _nearestObjectColliderHeight / 1.8f));
+
+            _rect.anchoredPosition = new Vector2(
+                screenPoint.x * (_canvasRectTransform.sizeDelta.x / Screen.width),
+                screenPoint.y * (_canvasRectTransform.sizeDelta.y / Screen.height));
         }
-    }
 }
