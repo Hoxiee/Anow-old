@@ -11,12 +11,15 @@ namespace Game.Scripts.Core.DataPack
 
         public DataPackStorageSO DataPackStorage => dataPackStorage;
 
+        private void Awake()
+        {
+            DontDestroyOnLoad(this);
+        }
+
         public void InitDataPacks()
         {
-            // TODO: After make archiving system. After reload datapacks, check hash sum to check for changes and reload needed datapack.
             ClearDataPacks();
             
-            // ! Create DataPack folder if non-existence.
             if (!Directory.Exists(GameConfig.DataPackFolder))
             {
                 Directory.CreateDirectory(GameConfig.DataPackFolder);
@@ -41,13 +44,11 @@ namespace Game.Scripts.Core.DataPack
             var fullPackDir = Path.Combine(GameConfig.DataPackFolder, packDir);
             var packInfoPath = Path.Combine(fullPackDir, "packinfo.yaml");
             
-            // ! ERROR HANDLING (packinfo.yaml existence)
             if (!File.Exists(packInfoPath))
                 return;
             
             var packInfo = YamlDeserializer.TryDeserialize<DataPackInfo>(File.OpenText(packInfoPath));
 
-            // ! ERROR HANDLING (deserialization error)
             if (packInfo == null)
                 return;
 
