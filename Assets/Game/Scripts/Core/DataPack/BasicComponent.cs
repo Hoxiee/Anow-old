@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Game.Scripts.Core.Settings;
 using Game.Scripts.Core.Tools;
 using UnityEngine;
@@ -46,10 +47,25 @@ namespace Game.Scripts.Core.DataPack
 
             if (Animations != null)
             {
+                var zeroAnimationKeys = new List<string>();
+                
                 foreach (var keyValuePair in Animations)
                 {
-                    if (!string.IsNullOrEmpty(componentPath))
-                        keyValuePair.Value.Init(keyValuePair.Key, absComponentPath);
+                    if (keyValuePair.Value == null)
+                    {
+                        zeroAnimationKeys.Add(keyValuePair.Key);
+                        continue;
+                    }
+                    
+                    keyValuePair.Value.Init(keyValuePair.Key, absComponentPath);
+                    
+                    if (keyValuePair.Value.Frames.Count < 1)
+                        zeroAnimationKeys.Add(keyValuePair.Key);
+                }
+
+                foreach (var animationKey in zeroAnimationKeys)
+                {
+                    Animations.Remove(animationKey);
                 }
             }
         }

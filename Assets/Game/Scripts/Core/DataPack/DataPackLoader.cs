@@ -52,10 +52,11 @@ namespace Game.Scripts.Core.DataPack
             if (packInfo == null)
                 return;
 
-            if (string.IsNullOrEmpty(packInfo.Name) 
-                && string.IsNullOrEmpty(packInfo.Version)
-                && string.IsNullOrEmpty(packInfo.GameVersion)) 
+            if (string.IsNullOrEmpty(packInfo.Id) || string.IsNullOrEmpty(packInfo.Name) ||
+                string.IsNullOrEmpty(packInfo.Version) || string.IsNullOrEmpty(packInfo.GameVersion))
+            {
                 return;
+            }
             
             packInfo.Init(packDir);
             dataPackStorage.AddPack(packInfo);

@@ -26,6 +26,7 @@ namespace Game.Scripts.Core.DataPack.Components
                 return;
             }
 
+            Data.Dash ??= new CharacterDash();
             Obtaining ??= new CharacterObtaining();
             Visual ??= new CharacterVisual();
 
@@ -52,6 +53,8 @@ namespace Game.Scripts.Core.DataPack.Components
                 Data.Dash.Cooldown = 0;
                 Data.Dash.Regen = 0;
             }
+            
+            // Attack section
 
             Obtaining.Cost = Obtaining.Method != CharacterObtainingType.Recruitment || 
                 Obtaining.Cost < 10 ? 10 : Obtaining.Cost;
@@ -62,9 +65,9 @@ namespace Game.Scripts.Core.DataPack.Components
             Obtaining.PortalLevel = Obtaining.Method != CharacterObtainingType.Salvation || 
                 Obtaining.PortalLevel < 1 || Obtaining.PortalLevel > 3 ? 1 : Obtaining.PortalLevel;
             
-            CharacterHeight = CharacterHeight <= 0 ? 128 : CharacterHeight;
-            // IconPath = string.Empty;
-            // Icon = null;
+            CharacterHeight = Icon == null || CharacterHeight <= 0 ? 128 : CharacterHeight;
+            
+            IconPath = Icon != null ? IconPath : string.Empty;
         }
 
         [System.Serializable]

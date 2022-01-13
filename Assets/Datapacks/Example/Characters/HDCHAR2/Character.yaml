@@ -23,5 +23,4 @@ obtaining:
 animations:
    idle:
        folder: Idle
-       size: {x: 1.4, y: 2}
        offset: {x: 0, y: 0}

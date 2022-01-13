@@ -7,6 +7,8 @@ namespace Game.Scripts.Core.Animator
 {
     public class PixelAnimator : MonoBehaviour
     {
+        [SerializeField] private Sprite defaultSprite;
+        
         private Dictionary<string, AnimationInfo> _animations;
         private int _currentFrameIndex;
         private float _framerate;
@@ -86,7 +88,14 @@ namespace Game.Scripts.Core.Animator
             CurrentState = string.Empty;
             _currentFrameIndex = 0;
 
-            if (_animations?.ContainsKey(state) != true) return false;
+            if (_animations.ContainsKey(state) == false || _animations[state].Frames.Count < 1)
+            {
+                if (_useImage == false && defaultSprite != null)
+                    _spriteRenderer.sprite = defaultSprite;
+                
+                AnimationChanged?.Invoke(CurrentState);
+                return false;
+            }
 
             CurrentState = state;
             
@@ -99,19 +108,14 @@ namespace Game.Scripts.Core.Animator
         {
             if (_animations.Count == 0) return;
 
-            SpriteAnimate();
-
-            _currentFrameIndex = _currentFrameIndex >= _animations[CurrentState].Frames.Count - 1
-                ? 0
-                : _currentFrameIndex + 1;
-        }
-
-        private void SpriteAnimate()
-        {
             if (_useImage)
                 _image.sprite = _animations[CurrentState].Frames[_currentFrameIndex];
             else
                 _spriteRenderer.sprite = _animations[CurrentState].Frames[_currentFrameIndex];
+
+            _currentFrameIndex = _currentFrameIndex >= _animations[CurrentState].Frames.Count - 1
+                ? 0
+                : _currentFrameIndex + 1;
         }
     }
 }

@@ -36,7 +36,7 @@ namespace Game.Scripts.UI.CharacterSelectorUI
             _pixelAnimator.StopAnimation();
         }
 
-        public void ChangeAnimation(string state)
+        public void StartAnimation(string state)
         {
             _currentState = state;
             StartVisualization();
@@ -44,7 +44,7 @@ namespace Game.Scripts.UI.CharacterSelectorUI
 
         private void StartVisualization()
         {
-            if (_character?.Animations == null || !_character.Animations.ContainsKey(_currentState))
+            if (_character.Animations.ContainsKey(_currentState) == false)
             {
                 characterVisualizationImage.sprite = defaultSprite;
                 return;

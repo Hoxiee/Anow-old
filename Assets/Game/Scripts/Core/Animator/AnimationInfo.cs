@@ -12,8 +12,7 @@ namespace Game.Scripts.Core.Animator
     {
         public string Name { get; private set; }
         public string Folder { get; private set; }
-        public Vector2 Size { get; private set; }
-        public Vector2 Offset { get; private set; }
+        public Vector2 Offset { get; private set; } = Vector2.zero;
         public List<Sprite> Frames { get; private set; } = new List<Sprite>();
         
         public void Init(string name, string componentPath)
@@ -22,11 +21,11 @@ namespace Game.Scripts.Core.Animator
 
             var path = Path.Combine(componentPath, "Animations");
 
-            if (!string.IsNullOrEmpty(Folder))
-            {
-                path = Path.Combine(path, Folder);
-            }
+            if (!Directory.Exists(path))
+                return;
 
+            path = string.IsNullOrEmpty(Folder) ? path : Path.Combine(path, Folder);
+            
             var regex = new Regex(@"^([a-zA-Z]{2,10}[1-9]?)_([[1-9]|[1-2][\d]|3[0-2]).png$");
             var frames = new DirectoryInfo(path).GetFiles("*.png")
                 .Where(file => regex.IsMatch(file.Name))

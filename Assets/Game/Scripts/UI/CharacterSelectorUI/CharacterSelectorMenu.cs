@@ -66,11 +66,13 @@ namespace Game.Scripts.UI.CharacterSelectorUI
 
         public void SetAnimation(string newAnimation)
         {
-            characterVisualizer.ChangeAnimation(newAnimation);
+            characterVisualizer.StartAnimation(newAnimation);
         }
 
         public void SetCharacter(CharacterComponent character)
         {
+            if (_character == character) return;
+            
             _character = character;
 
             characterVisualizer.Init(_character);

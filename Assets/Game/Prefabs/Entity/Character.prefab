@@ -95,6 +95,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dc50dcb93ea14ba1be25fa2e35291288, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  defaultSprite: {fileID: 21300000, guid: c2a6584f38f207a4e811ad415f85737e, type: 3}
 --- !u!1 &4014237452634210669
 GameObject:
   m_ObjectHideFlags: 0
@@ -210,6 +211,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   character:
     Id: 
+    DataPackId: 
     <Icon>k__BackingField: {fileID: 0}
     Framerate: 5
     IconPath: 
