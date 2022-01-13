@@ -8,27 +8,32 @@ namespace Game.Scripts.Core.DataPack.Components
     [System.Serializable]
     public class CharacterComponent : BasicComponent
     {
-        public CharacterData Data = new CharacterData();
-        public CharacterAttack Attack = new CharacterAttack();
+        public CharacterData Data;
+        public CharacterAttack Attack;
         public CharacterObtaining Obtaining = new CharacterObtaining();
         public CharacterVisual Visual = new CharacterVisual();
 
         public float CharacterHeight;
 
-        internal override void Init(string componentPath)
+        internal override void Init(string dataPackId, string dataPackPath, string componentPath)
         {
-            base.Init(componentPath);
+            base.Init(dataPackId, dataPackPath, componentPath);
 
             if (Data is null || Attack is null)
             {
-                NotLoaded();
+                var value = Data is null && Attack is null ? "Data and Attack" : Data is null ? "Data" : "Attack";
+                NotLoaded(componentPath, $"Section {value} was not declared");
                 return;
             }
 
             Obtaining ??= new CharacterObtaining();
             Visual ??= new CharacterVisual();
-            
-            Data.Hp = Data.Hp < 1 || Data.Hp > 100 ? 5 : Data.Hp;
+
+            if (Data.Hp < 1 || Data.Hp > 100)
+            {
+                NotLoaded(componentPath, $"Character HP can not be less than 1 or more than 100");
+                return;
+            }
             Data.Def = Data.Def < 1 || Data.Def > 100 ? 0 : Data.Def;
             Data.DefRegen = Data.Def == 0 || Data.DefRegen < 0 || Data.DefRegen > 100 ? 0 : Data.DefRegen;
             Data.Speed = Data.Speed < 0.1f || Data.Speed > 5.0f ? 1.0f : Data.Speed;
@@ -57,7 +62,7 @@ namespace Game.Scripts.Core.DataPack.Components
             Obtaining.PortalLevel = Obtaining.Method != CharacterObtainingType.Salvation || 
                 Obtaining.PortalLevel < 1 || Obtaining.PortalLevel > 3 ? 1 : Obtaining.PortalLevel;
             
-            // CharacterHeight = CharacterHeight <= 0 ? 128 : CharacterHeight;
+            CharacterHeight = CharacterHeight <= 0 ? 128 : CharacterHeight;
             // IconPath = string.Empty;
             // Icon = null;
         }

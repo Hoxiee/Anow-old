@@ -12,6 +12,7 @@ namespace Game.Scripts.Core.DataPack
     public abstract class BasicComponent
     {
         [field: SerializeField] public string Id;
+        [field: SerializeField] public string DataPackId; 
         [field: SerializeField] [YamlIgnore] public Sprite Icon { get; protected set; }
         [field: SerializeField] public float Framerate;
         
@@ -22,31 +23,35 @@ namespace Game.Scripts.Core.DataPack
         public string IconPath;
 
         internal bool IsLoaded = true;
+        internal DataPackInfo.NotLoadedComponentInfo NotLoadedInfo;
 
-        internal virtual void Init(string componentPath)
+        internal virtual void Init(string dataPackId, string dataPackPath, string componentPath)
         {
-            if (Id.Length < 3 && Id.Length > 48) return;
-
-            if (componentPath != null && IconPath != null)
+            DataPackId = dataPackId;
+            
+            var absComponentPath = Path.Combine(GameConfig.DataPackFolder, dataPackPath, componentPath);
+            
+            if (Id.Length < 3 || Id.Length > 48)
             {
-                Icon = SpriteLoader.TryLoadSprite(Path.Combine(componentPath, IconPath));
+                NotLoaded(componentPath, $"ID out of range");
+                return;
             }
 
-            Framerate = Framerate < 5 || Framerate > 30 ? 5f : Framerate;
+            if (IconPath != null)
+            {
+                Icon = SpriteLoader.TryLoadSprite(Path.Combine(absComponentPath, IconPath));
+            }
+
+            Framerate = Framerate < 5 || Framerate > 14 ? 5f : Framerate;
 
             if (Animations != null)
             {
                 foreach (var keyValuePair in Animations)
                 {
                     if (!string.IsNullOrEmpty(componentPath))
-                        keyValuePair.Value.Init(keyValuePair.Key, componentPath);
+                        keyValuePair.Value.Init(keyValuePair.Key, absComponentPath);
                 }
             }
-        }
-
-        internal void NotLoaded()
-        {
-            IsLoaded = false;
         }
 
         internal string GetLocalizedString(string key)
@@ -57,7 +62,13 @@ namespace Game.Scripts.Core.DataPack
                 : Localization.ContainsKey(GameConfig.DefaultLanguage)
                   && Localization[GameConfig.DefaultLanguage].ContainsKey(key)
                 ? Localization[GameConfig.DefaultLanguage][key]
-                : Id;
+                : $"{DataPackId}:{Id}";
+        }
+
+        internal void NotLoaded(string path, string description)
+        {
+            IsLoaded = false;
+            NotLoadedInfo = new DataPackInfo.NotLoadedComponentInfo(path, description);
         }
     }
 }

@@ -12,6 +12,7 @@ namespace Game.Scripts.Core.DataPack
     public class DataPackInfo
     {
         #region GENERAL FIELDS
+        [field: SerializeField] internal string Id { get; private set; }
         [field: SerializeField] internal string Name { get; private set; }
         [field: SerializeField] internal string Version { get; private set; }
         [field: SerializeField] internal string GameVersion { get; private set; }
@@ -50,7 +51,7 @@ namespace Game.Scripts.Core.DataPack
         public ComponentPathsData ComponentPaths = new ComponentPathsData();
         
         [field: SerializeField]
-        public List<string> NotLoadedComponentPaths = new List<string>();
+        public List<NotLoadedComponentInfo> NotLoadedComponents = new List<NotLoadedComponentInfo>();
         #endregion
 
         internal void Init(string path)
@@ -62,13 +63,13 @@ namespace Game.Scripts.Core.DataPack
                     Path.Combine(GameConfig.DataPackFolder, DataPackFolderName, DataPackIconPath),
                     FilterMode.Bilinear);
             
-            var loader = new ComponentLoader(DataPackFolderName, ref NotLoadedComponentPaths);
+            var loader = new ComponentLoader(DataPackFolderName, ref NotLoadedComponents);
 
-            characters = loader.LoadComponents<CharacterComponent>(ComponentPaths.Characters);
-            companions = loader.LoadComponents<CompanionComponent>(ComponentPaths.Companions);
-            weaponParts = loader.LoadComponents<WeaponPartComponent>(ComponentPaths.WeaponParts);
-            enemies = loader.LoadComponents<EnemyComponent>(ComponentPaths.Enemies);
-            items = loader.LoadComponents<ItemComponent>(ComponentPaths.Items);
+            characters = loader.LoadComponents<CharacterComponent>(Id, ComponentPaths.Characters);
+            companions = loader.LoadComponents<CompanionComponent>(Id, ComponentPaths.Companions);
+            weaponParts = loader.LoadComponents<WeaponPartComponent>(Id, ComponentPaths.WeaponParts);
+            enemies = loader.LoadComponents<EnemyComponent>(Id, ComponentPaths.Enemies);
+            items = loader.LoadComponents<ItemComponent>(Id, ComponentPaths.Items);
         }
 
         [System.Serializable]
@@ -79,6 +80,19 @@ namespace Game.Scripts.Core.DataPack
             [field: SerializeField] public List<string> WeaponParts { get; private set; }
             [field: SerializeField] public List<string> Enemies { get; private set; }
             [field: SerializeField] public List<string> Items { get; private set; }
+        }
+
+        [System.Serializable]
+        public class NotLoadedComponentInfo
+        {
+            [field: SerializeField] public string Path;
+            [field: SerializeField] public string Description;
+
+            public NotLoadedComponentInfo(string path, string description)
+            {
+                Path = path;
+                Description = description;
+            }
         }
     }
 }

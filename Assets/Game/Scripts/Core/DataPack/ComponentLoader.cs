@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Game.Scripts.Core.Settings;
 using Game.Scripts.Core.Tools;
 
@@ -8,56 +9,52 @@ namespace Game.Scripts.Core.DataPack
     internal class ComponentLoader
     {
         private readonly string _dataPackPath;
-        private readonly List<string> _notLoaded;
+        private readonly List<DataPackInfo.NotLoadedComponentInfo> _notLoaded;
         
-        internal ComponentLoader(string dataPackPath, ref List<string> notLoaded)
+        internal ComponentLoader(string dataPackPath, ref List<DataPackInfo.NotLoadedComponentInfo> notLoaded)
         {
             _dataPackPath = dataPackPath;
             _notLoaded = notLoaded;
         }
         
-        internal List<T> LoadComponents<T>(IReadOnlyCollection<string> componentPathList)
+        internal List<T> LoadComponents<T>(string dataPackId, List<string> componentPathList)
             where T : BasicComponent
         {
             var components = new List<T>();
             
             if (componentPathList == null) return components;
 
+            componentPathList = componentPathList.Distinct().ToList();
+
             foreach (var componentPath in componentPathList)
             {
                 var yamlFilePath =
                     Path.Combine(GameConfig.DataPackFolder, _dataPackPath, componentPath);
 
-                // ! ERROR HANDLING (component.yaml existence)
                 if (!File.Exists(yamlFilePath))
                 {
-                    _notLoaded.Add(componentPath);
+                    _notLoaded.Add(
+                        new DataPackInfo.NotLoadedComponentInfo(
+                            componentPath, $"Not found yaml file at the specified path"));
                     continue;
                 }
 
                 var deserialized = YamlDeserializer.TryDeserialize<T>(File.OpenText(yamlFilePath));
 
-                // ! ERROR HANDLING (deserialization error)
                 if (deserialized == null)
                 {
-                    _notLoaded.Add(componentPath);
+                    _notLoaded.Add(
+                        new DataPackInfo.NotLoadedComponentInfo(
+                            componentPath, $"Deserialization error"));
                     continue;
                 }
 
-                if (deserialized.Id.Length < 3 && deserialized.Id.Length > 48)
-                {
-                    _notLoaded.Add(componentPath);
-                    continue;
-                }
-
-                deserialized.Init(Path.Combine(
-                    GameConfig.DataPackFolder,
-                    _dataPackPath,
-                    Path.GetDirectoryName(componentPath) ?? string.Empty));
+                deserialized.Init(
+                    dataPackId, _dataPackPath, Path.GetDirectoryName(componentPath) ?? string.Empty);
                 
-                if (deserialized.IsLoaded == false)
+                if (deserialized.IsLoaded == false && deserialized.NotLoadedInfo != null)
                 {
-                    _notLoaded.Add(componentPath);
+                    _notLoaded.Add(deserialized.NotLoadedInfo);
                     continue;
                 }
 

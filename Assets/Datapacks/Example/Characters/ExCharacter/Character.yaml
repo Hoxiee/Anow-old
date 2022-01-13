@@ -2,22 +2,21 @@
 #
 # Hints:
 #   If values out of range or not declared, default values will be used.
-#   All fields with default value may be not declared.
+#   If parameter doesn't have default value, then 
+#   All parameters with default value may be not declared.
 #   [min-max] - range
 #   {value} - default
-#   ! - must declare
 
 id: Example_Character # [3-48] # Unique identifier for character
 icon: icon.png # Relative path to png image, must be square [width=height] [can be null]
 
 # All basic stats and data in character
-# Important for declaration
 data:
     hp: 10                  # [1-100]
     def: 5                  # [0-100] {0}
     def_regen: 3            # [0-100] {0} # 0 - Not regen
     speed: 1.1              # [0.1-5.0] {1.0} # Character movement speed (in units per second)
-    dash:                   # Remove if does't have a dash
+    dash:                   # Remove if does't have a dash or set type to None
         type: Dash          # [None, Dash, DashWithDamage] {None}
         count: 5            # [1-30] {3} # Maximal count dash
         length: 7           # [1-12] {6} # Dash length (in units)
@@ -27,14 +26,14 @@ data:
 # Each attack duration depends on animation frames count
 # Important for declaration
 attack:
-    weapon: Staff           # [Gauntlet, Sword, Spear, Staff]!
+    weapon: Staff           # [Gauntlet, Sword, Spear, Staff]
     damage: 10              # [1-100] {5} # Attack power
     chain: 4                # [1-8] # Max attack chain
     chain_cooldown: 1.0     # [0.1-2.0] {1.0} # Cooldown with attack chains
 
 # OBTAINING TYPE: Free for start
 obtaining:
-    method: FreeForStart  # [None, FreeForStart, Recruitment, Salvation, Summon] {None}
+    method: FreeForStart    # [None, FreeForStart, Recruitment, Salvation, Summon] {None}
 
 # OBTAINING TYPE: Recruitment
 # obtaining:
@@ -62,7 +61,7 @@ visual:
     color: {r: 128, g: 37, b: 128, a: 255}    # Trail color (in RGBA)
 
 # Player collider size - x:1, y:2 units.
-framerate: 5                    # [5-30] {5}
+framerate: 14                   # [5-30] {5}
 character_height: 48            # Size in pixels (will be used for collider size)
 animations:
     idle:

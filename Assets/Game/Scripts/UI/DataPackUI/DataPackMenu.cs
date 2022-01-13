@@ -94,10 +94,11 @@ namespace Game.Scripts.UI.DataPackUI
             info += ComponentDisplay("Weapon parts", packInfo.WeaponParts);
             #endregion
 
-            if (packInfo.NotLoadedComponentPaths.Capacity > 0)
+            if (packInfo.NotLoadedComponents.Capacity > 0)
             {
-                info += $"\nNot loaded ({packInfo.NotLoadedComponentPaths.Capacity}):\n";
-                packInfo.NotLoadedComponentPaths.ForEach(x => info += $"  > <color=red>{x}</color>\n");
+                info += $"\nNot loaded ({packInfo.NotLoadedComponents.Capacity}):\n";
+                packInfo.NotLoadedComponents.ForEach(x => info += 
+                    $"  > <color=red>{x.Path}</color> <size=22>({x.Description})</size>\n");
             }
             
             headerText.text = header;
