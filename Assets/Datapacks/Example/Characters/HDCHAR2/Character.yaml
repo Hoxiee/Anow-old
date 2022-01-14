@@ -10,7 +10,6 @@ data:
 attack:
     weapon: Sword
     damage: 10
-    chain: 4
     chain_cooldown: 1.0
 
 obtaining:

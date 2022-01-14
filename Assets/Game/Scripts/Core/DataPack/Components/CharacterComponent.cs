@@ -30,6 +30,12 @@ namespace Game.Scripts.Core.DataPack.Components
             Obtaining ??= new CharacterObtaining();
             Visual ??= new CharacterVisual();
 
+            if (Animations.ContainsKey("idle") == false)
+            {
+                NotLoaded(componentPath, $"Character doesn't contain \"idle\" animation");
+                return;
+            }
+            
             if (Data.Hp < 1 || Data.Hp > 100)
             {
                 NotLoaded(componentPath, $"Character HP can not be less than 1 or more than 100");
@@ -55,6 +61,8 @@ namespace Game.Scripts.Core.DataPack.Components
             }
             
             // Attack section
+            
+            // Attack section
 
             Obtaining.Cost = Obtaining.Method != CharacterObtainingType.Recruitment || 
                 Obtaining.Cost < 10 ? 10 : Obtaining.Cost;
@@ -64,8 +72,11 @@ namespace Game.Scripts.Core.DataPack.Components
             
             Obtaining.PortalLevel = Obtaining.Method != CharacterObtainingType.Salvation || 
                 Obtaining.PortalLevel < 1 || Obtaining.PortalLevel > 3 ? 1 : Obtaining.PortalLevel;
-            
-            CharacterHeight = Icon == null || CharacterHeight <= 0 ? 128 : CharacterHeight;
+
+            var animationSizeY = Animations["idle"].Frames[0].rect.size.y;
+            CharacterHeight = CharacterHeight <= 0 || CharacterHeight > animationSizeY 
+                ? animationSizeY
+                : CharacterHeight;
             
             IconPath = Icon != null ? IconPath : string.Empty;
         }
