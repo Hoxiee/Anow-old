@@ -36,7 +36,14 @@ namespace Game.Scripts.Core.DiscordIntegration
 
         private void Update()
         {
-            _discord.RunCallbacks();
+            try
+            {
+                _discord.RunCallbacks();
+            }
+            catch
+            {
+                _discord.Dispose();
+            }
         }
 
         private void OnUpdateActivity()
