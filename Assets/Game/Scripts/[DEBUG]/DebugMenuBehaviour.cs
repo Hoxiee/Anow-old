@@ -31,12 +31,20 @@ namespace Game.Scripts._DEBUG_
         [SerializeField] private InputField inputFieldDamageCount;
 
         private CharacterBehaviour _character;
+        private bool _consoleWasOpen;
 
         private void Start()
         {
             debugMenu.SetActive(false);
             console.SetActive(false);
             ClearMenu();
+
+            Application.logMessageReceived += ConsoleLog;
+        }
+
+        private void OnDestroy()
+        {
+            Application.logMessageReceived -= ConsoleLog;
         }
 
         private void Update()
@@ -100,18 +108,26 @@ namespace Game.Scripts._DEBUG_
 
         private void ToggleConsole()
         {
+            _consoleWasOpen = console.activeSelf;
+            
             console.SetActive(!console.activeSelf);
         }
 
         private void ToggleConsole(bool enable)
         {
+            _consoleWasOpen = console.activeSelf;
+            
             console.SetActive(enable);
         }
 
         private void ToggleMenu()
         {
             debugMenu.SetActive(!debugMenu.activeSelf);
-            ToggleConsole(debugMenu.activeSelf);
+            
+            if (debugMenu.activeSelf)
+                ToggleConsole(true);
+            else
+                ToggleConsole(_consoleWasOpen);
 
             if (currentDebugState == DebugMenuStates.CharacterActive)
                 _character ??= FindObjectOfType<CharacterBehaviour>();
@@ -127,7 +143,27 @@ namespace Game.Scripts._DEBUG_
         {
             _character = null;
             sectionStateCharacterActive.SetActive(false);
-            consoleText.transform.parent.gameObject.SetActive(false);
+            sectionCharacterStatesLogger.SetActive(false);
+        }
+
+        private void ConsoleLog(string condition, string trace, LogType type)
+        {
+            var logTypeColor = "white";
+
+            switch (type)
+            {
+                case LogType.Error:
+                    logTypeColor = "ff1700";
+                    break;
+                case LogType.Warning:
+                    logTypeColor = "ff8e00";
+                    break;
+                case LogType.Exception:
+                    logTypeColor = "f05454";
+                    break;
+            }
+            
+            consoleText.text += $"\n[{type.ToString()}] <color={logTypeColor}>{condition}</color>"; 
         }
 
         public void ChangeStateToNone()
