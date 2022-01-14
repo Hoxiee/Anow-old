@@ -60,7 +60,7 @@ namespace Game.Scripts.Core.DataPack
             
             if (!string.IsNullOrEmpty(DataPackIconPath))
                 Icon = SpriteLoader.TryLoadSprite(
-                    Path.Combine(GameConfig.DataPackFolder, DataPackFolderName, DataPackIconPath),
+                    Path.Combine(GameConfig.Settings.DataPackFolder, DataPackFolderName, DataPackIconPath),
                     FilterMode.Bilinear);
             
             var loader = new ComponentLoader(DataPackFolderName, ref NotLoadedComponents);

@@ -7,7 +7,7 @@
 #   [min-max] - range
 #   {value} - default
 
-id: Example_Character # [3-48] # Unique identifier for character
+id: Character_Example # [3-48] # Unique identifier for character
 icon: icon.png # Relative path to png image, must be square [width=height] [can be null]
 
 # All basic stats and data in character
@@ -88,7 +88,7 @@ animations:
 # English [en] localization is required
 localization: #[en, ru]
     en:
-        name: Example character # [2-48]
+        name: <color=#f8d210>Example character</color> # [2-48]
         description: Example character.
     ru:
         name: Пример персонажа # [2-48]

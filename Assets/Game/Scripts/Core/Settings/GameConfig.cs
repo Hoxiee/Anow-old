@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Text.RegularExpressions;
 using UnityEngine;
@@ -7,12 +8,7 @@ namespace Game.Scripts.Core.Settings
 {
     public static class GameConfig
     {
-        #region GAME SETTINGS
-        // Language
-        internal static string Language { get; private set; } = DefaultLanguage;
-        // DataPacks 
-        internal static string DataPackFolder { get; private set; } = DefaultDataPackFolder;
-        #endregion
+        internal static Action SettingLanguageUpdated, SettingDataPackFolderUpdated;
         
         #region GAME CONFIG
         internal static List<string> AllLanguages => new List<string> { "en", "ru" };
@@ -22,24 +18,40 @@ namespace Game.Scripts.Core.Settings
         internal static float DefaultDashingTime => .2f;
         #endregion
 
-        internal static void SetLanguage(string lang)
+        internal static class Settings
         {
-            Language = AllLanguages.Contains(lang)
-                ? lang
-                : DefaultLanguage;
-        }
-
-        internal static void SetDataPackFolder(string path)
-        {
-            // TODO: Add auto-selection relative to absolute path.
-            var regex = new Regex(@"^(([a-zA-Z]{1}:[\\/]{1,2})?[\\/\w\s]*?)\s*$");
-            var matched = regex.Match(path);
+            internal static string Language { get; private set; } = DefaultLanguage;
+            internal static string DataPackFolder { get; private set; } = DefaultDataPackFolder;
+            internal static bool EnableDiscordRichPresence { get; private set; } = true;
             
-            DataPackFolder = !matched.Success 
-                ? DefaultDataPackFolder
-                : matched.Groups[2].Success
-                    ? matched.Value
-                    : Path.Combine(Application.dataPath, matched.Value);
+            internal static void SetLanguage(string lang)
+            {
+                Language = AllLanguages.Contains(lang)
+                    ? lang
+                    : DefaultLanguage;
+            
+                SettingLanguageUpdated?.Invoke();
+            }
+
+            internal static void SetDataPackFolder(string path)
+            {
+                // TODO: Add auto-selection relative or absolute path.
+                var regex = new Regex(@"^(([a-zA-Z]{1}:[\\/]{1,2})?[\\/\w\s]*?)\s*$");
+                var matched = regex.Match(path);
+            
+                DataPackFolder = !matched.Success 
+                    ? DefaultDataPackFolder
+                    : matched.Groups[2].Success
+                        ? matched.Value
+                        : Path.Combine(Application.dataPath, matched.Value);
+            
+                SettingDataPackFolderUpdated?.Invoke();
+            }
+
+            internal static void SetDiscordRichPresence(bool enable)
+            {
+                EnableDiscordRichPresence = enable;
+            }
         }
     }
 }

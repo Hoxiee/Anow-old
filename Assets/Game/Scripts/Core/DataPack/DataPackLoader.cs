@@ -20,13 +20,13 @@ namespace Game.Scripts.Core.DataPack
         {
             ClearDataPacks();
             
-            if (!Directory.Exists(GameConfig.DataPackFolder))
+            if (!Directory.Exists(GameConfig.Settings.DataPackFolder))
             {
-                Directory.CreateDirectory(GameConfig.DataPackFolder);
+                Directory.CreateDirectory(GameConfig.Settings.DataPackFolder);
                 return;
             }
             
-            var dataPackDirectories = new DirectoryInfo(GameConfig.DataPackFolder).GetDirectories();
+            var dataPackDirectories = new DirectoryInfo(GameConfig.Settings.DataPackFolder).GetDirectories();
 
             foreach (var dir in dataPackDirectories)
             {
@@ -41,7 +41,7 @@ namespace Game.Scripts.Core.DataPack
 
         private void TryLoadDataPack(string packDir)
         {
-            var fullPackDir = Path.Combine(GameConfig.DataPackFolder, packDir);
+            var fullPackDir = Path.Combine(GameConfig.Settings.DataPackFolder, packDir);
             var packInfoPath = Path.Combine(fullPackDir, "packinfo.yaml");
             
             if (!File.Exists(packInfoPath))

@@ -11,8 +11,9 @@ icon: icon.png                  # Datapack icon, preferably square (width=height
 components: 
     characters:
         - Characters/ExCharacter/Character.yaml
-        - Characters/HDCHAR/Character.yaml
-        - Characters/HDCHAR2/Character.yaml
+        - Characters/ExCharacter2/Character.yaml
+        - Characters/ExCharacter3/Character.yaml
+        - Characters/ExCharacter4/Character.yaml
     weapon_parts:
         - Parts/Weapon/Sword_Handle_1.yaml
         - Parts/Weapon/Sword_Blade_1.yaml

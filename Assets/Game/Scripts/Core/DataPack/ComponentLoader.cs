@@ -29,7 +29,7 @@ namespace Game.Scripts.Core.DataPack
             foreach (var componentPath in componentPathList)
             {
                 var yamlFilePath =
-                    Path.Combine(GameConfig.DataPackFolder, _dataPackPath, componentPath);
+                    Path.Combine(GameConfig.Settings.DataPackFolder, _dataPackPath, componentPath);
 
                 if (!File.Exists(yamlFilePath))
                 {

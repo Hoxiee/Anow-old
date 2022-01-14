@@ -260,7 +260,7 @@ GameObject:
   - component: {fileID: 6063982121338071965}
   - component: {fileID: 88355204651739432}
   m_Layer: 5
-  m_Name: Text_Null
+  m_Name: Text_Description
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -326,7 +326,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: 
+  m_Text: Its a description for character and CUMMING
 --- !u!114 &88355204651739432
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -429,7 +429,7 @@ GameObject:
   - component: {fileID: 8887783804336658235}
   - component: {fileID: 4776381992571582265}
   m_Layer: 5
-  m_Name: Section_Null_01
+  m_Name: Section_Description
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -1,4 +1,6 @@
-﻿using Game.Scripts.Gameplay.Player.Character;
+﻿using Game.Scripts.Core.DiscordIntegration;
+using Game.Scripts.Core.Settings;
+using Game.Scripts.Gameplay.Player.Character;
 using Game.Scripts.UI.CharacterSelectorUI;
 using Game.Scripts.UI.DataPackUI;
 using UnityEngine;
@@ -11,6 +13,7 @@ namespace Game.Scripts._DEBUG_
         public CharacterSelectorMenu _menuSelector;
         public DataPackMenu _menuDataPack;
         public CharacterBehaviour _character;
+        public DiscordBehaviour _discord;
         [Header("Components")]
         public Text debugText;
 
@@ -33,6 +36,11 @@ namespace Game.Scripts._DEBUG_
                 _character.ApplyDamage(1);
             if (Input.GetKeyDown(KeyCode.T))
                 _character.ApplyDamage(2);
+            
+            if (Input.GetKeyDown(KeyCode.Minus))
+                _discord.SetState("In Game");
+            if (Input.GetKeyDown(KeyCode.Equals))
+                _discord.SetState("In Menu");
 
             if (_startRender && _character.CurrentState() != null)
             {

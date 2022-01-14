@@ -30,7 +30,7 @@ namespace Game.Scripts.Core.DataPack
         {
             DataPackId = dataPackId;
             
-            var absComponentPath = Path.Combine(GameConfig.DataPackFolder, dataPackPath, componentPath);
+            var absComponentPath = Path.Combine(GameConfig.Settings.DataPackFolder, dataPackPath, componentPath);
             
             if (Id.Length < 3 || Id.Length > 48)
             {
@@ -72,9 +72,9 @@ namespace Game.Scripts.Core.DataPack
 
         internal string GetLocalizedString(string key)
         {
-            return Localization.ContainsKey(GameConfig.Language)
-                   && Localization[GameConfig.Language].ContainsKey(key)
-                ? Localization[GameConfig.Language][key]
+            return Localization.ContainsKey(GameConfig.Settings.Language)
+                   && Localization[GameConfig.Settings.Language].ContainsKey(key)
+                ? Localization[GameConfig.Settings.Language][key]
                 : Localization.ContainsKey(GameConfig.DefaultLanguage)
                   && Localization[GameConfig.DefaultLanguage].ContainsKey(key)
                 ? Localization[GameConfig.DefaultLanguage][key]
