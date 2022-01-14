@@ -191,6 +191,32 @@ namespace Game.Scripts.Gameplay.Player.Character
             OnStatsChanged?.Invoke();
         }
 
+        public void Heal()
+        {
+            Hp = Stats.Data.Hp;
+            
+            OnStatsChanged?.Invoke();
+        }
+        
+        public void Heal(int count)
+        {
+            if (!(Hp < Stats.Data.Hp)) return;
+            
+            if (Stats.Data.Hp - Hp < count)
+                Hp += count;
+            
+            OnStatsChanged?.Invoke();
+        }
+
+        public void ResetStamina()
+        {
+            DashCount = Stats.Data.Dash.Count;
+            DashRegenCooldown = Stats.Data.Dash.Regen;
+            _cooldownBetweenDash = 0;
+
+            OnStatsChanged?.Invoke();
+        }
+
         public State CurrentState()
         {
             return _stateMachine.CurrentState;
