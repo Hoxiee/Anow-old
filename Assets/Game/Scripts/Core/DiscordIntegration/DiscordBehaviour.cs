@@ -45,7 +45,7 @@ namespace Game.Scripts.Core.DiscordIntegration
             {
                 if (res == Result.Ok)
                 {
-                    Debug.LogWarning("Activity has been cleared");
+                    
                 }
             });
             
@@ -74,9 +74,10 @@ namespace Game.Scripts.Core.DiscordIntegration
 
             activityManager.UpdateActivity(activity, res =>
             {
-                Debug.Log(res == Result.Ok
-                    ? "Discord UpdateActivity is Ok"
-                    : "Discord UpdateActivity Error");
+                if (res == Result.Ok)
+                {
+                    
+                }
             });
         }
 
