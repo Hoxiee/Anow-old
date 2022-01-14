@@ -14,7 +14,6 @@ namespace Game.Scripts.Core.DiscordIntegration
 
         private DataPackStorageSO _dataPackStorage;
         private Discord.Discord _discord;
-        private long _startTime;
 
         private void Awake()
         {
