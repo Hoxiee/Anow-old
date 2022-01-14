@@ -1554,8 +1554,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2824594f0a814aa381c971810c393e0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  state: In menu
-  details: Testing
+  state: In Menu
+  details: 
+  party: 0
+  partySize: 0
 --- !u!1 &902413729
 GameObject:
   m_ObjectHideFlags: 0

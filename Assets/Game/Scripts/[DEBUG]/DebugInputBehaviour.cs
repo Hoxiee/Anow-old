@@ -37,11 +37,6 @@ namespace Game.Scripts._DEBUG_
             if (Input.GetKeyDown(KeyCode.T))
                 _character.ApplyDamage(2);
             
-            if (Input.GetKeyDown(KeyCode.Minus))
-                _discord.SetState("In Game");
-            if (Input.GetKeyDown(KeyCode.Equals))
-                _discord.SetState("In Menu");
-
             if (_startRender && _character.CurrentState() != null)
             {
                 var dbt = $"State: {_character.CurrentState().GetType().Name}\n";

@@ -1,6 +1,6 @@
-﻿using Discord;
+﻿using System;
+using Discord;
 using Game.Scripts.Core.DataPack;
-using Game.Scripts.Core.Settings;
 using UnityEngine;
 
 namespace Game.Scripts.Core.DiscordIntegration
@@ -9,9 +9,12 @@ namespace Game.Scripts.Core.DiscordIntegration
     {
         [SerializeField] private string state = "In Menu";
         [SerializeField] private string details = string.Empty;
+        [SerializeField] private int party;
+        [SerializeField] private int partySize;
 
         private DataPackStorageSO _dataPackStorage;
         private Discord.Discord _discord;
+        private long _startTime;
 
         private void Awake()
         {
@@ -34,30 +37,15 @@ namespace Game.Scripts.Core.DiscordIntegration
 
         private void Update()
         {
-            if (GameConfig.Settings.EnableDiscordRichPresence) _discord.RunCallbacks();
+            _discord.RunCallbacks();
         }
 
         private void OnUpdateActivity()
         {
             var activityManager = _discord.GetActivityManager();
 
-            activityManager.ClearActivity(res =>
-            {
-                if (res == Result.Ok)
-                {
-                    
-                }
-            });
-            
-            if (GameConfig.Settings.EnableDiscordRichPresence == false)
-            {
-                _discord.Dispose();
-                return;
-            }
-
             var activity = new Activity
             {
-                Name = "ABobao",
                 State = state,
                 Details = details,
                 Assets =
@@ -67,23 +55,37 @@ namespace Game.Scripts.Core.DiscordIntegration
                     SmallImage = "sakurawtf",
                     SmallText = _dataPackStorage.DataPacks.Count > 0
                         ? $"Loaded mods: {_dataPackStorage.DataPacks.Count}"
-                        : $"Not loaded mods"
+                        : "Not loaded mods"
                 },
-                Instance = true,
+                Timestamps =
+                {
+                    Start = DateTimeOffset.Now.ToUnixTimeSeconds()
+                },
+                Instance = true
             };
 
             activityManager.UpdateActivity(activity, res =>
             {
-                if (res == Result.Ok)
-                {
-                    
-                }
+                if (res == Result.Ok) {}
             });
         }
 
-        internal void SetState(string newState)
+        internal void SetState(RichPresenceState newState)
         {
-            state = newState;
+            switch (newState)
+            {
+                case RichPresenceState.InMenu:
+                    state = "In Menu";
+                    break;
+                case RichPresenceState.InGame:
+                    state = "In Game";
+                    break;
+                case RichPresenceState.SelectsCharacter:
+                    state = "Selects character";
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(newState), newState, null);
+            }
             
             OnUpdateActivity();
         }
@@ -95,7 +97,7 @@ namespace Game.Scripts.Core.DiscordIntegration
             OnUpdateActivity();
         }
 
-        internal enum DiscordRichStates
+        internal enum RichPresenceState
         {
             InMenu,
             InGame,

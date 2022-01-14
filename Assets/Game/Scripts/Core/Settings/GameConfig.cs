@@ -22,7 +22,6 @@ namespace Game.Scripts.Core.Settings
         {
             internal static string Language { get; private set; } = DefaultLanguage;
             internal static string DataPackFolder { get; private set; } = DefaultDataPackFolder;
-            internal static bool EnableDiscordRichPresence { get; private set; } = true;
             
             internal static void SetLanguage(string lang)
             {
@@ -46,11 +45,6 @@ namespace Game.Scripts.Core.Settings
                         : Path.Combine(Application.dataPath, matched.Value);
             
                 SettingDataPackFolderUpdated?.Invoke();
-            }
-
-            internal static void SetDiscordRichPresence(bool enable)
-            {
-                EnableDiscordRichPresence = enable;
             }
         }
     }
