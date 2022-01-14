@@ -91,5 +91,5 @@ localization: #[en, ru]
         name: <color=#f8d210>Example character</color> # [2-48]
         description: Example character.
     ru:
-        name: Пример персонажа # [2-48]
+        name: <color=#f8d210>Пример персонажа</color> # [2-48]
         description: Пример персонажа.
