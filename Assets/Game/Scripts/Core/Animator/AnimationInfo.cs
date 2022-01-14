@@ -26,7 +26,7 @@ namespace Game.Scripts.Core.Animator
 
             path = string.IsNullOrEmpty(Folder) ? path : Path.Combine(path, Folder);
             
-            var regex = new Regex(@"^([a-zA-Z]{2,10}[1-9]?)_([[1-9]|[1-2][\d]|3[0-2]).png$");
+            var regex = new Regex(@"^([a-zA-Z]{2,10}[1-8]?)_([[1-9]|[1-2][\d]|3[0-2]).png$");
             var frames = new DirectoryInfo(path).GetFiles("*.png")
                 .Where(file => regex.IsMatch(file.Name))
                 .Where(file => regex.Match(file.Name).Groups[1].Value == name)
