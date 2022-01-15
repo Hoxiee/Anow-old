@@ -1,6 +1,5 @@
 ﻿namespace Game.Scripts.Gameplay
 {
-    // TODO: Move to another folder and files
     public enum Rare
     {
         Common,
