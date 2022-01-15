@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Game.Scripts.Gameplay.Entity;
 using UnityEngine;
 using UnityEngine.UI;
@@ -56,7 +57,7 @@ namespace Game.Scripts.Gameplay.Player
             nearestObjects.Remove(col.gameObject);
         }
 
-        private void Update()
+        private void LateUpdate()
         {
             var lastNearestObject = nearestObject;
 
