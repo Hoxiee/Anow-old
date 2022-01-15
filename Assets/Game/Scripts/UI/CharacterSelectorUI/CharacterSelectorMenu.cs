@@ -147,8 +147,8 @@ namespace Game.Scripts.UI.CharacterSelectorUI
             if (_character.Data.Dash.Type != CharacterDashType.None)
                 characterData += 
                     $"\n----------------------\n" +
-                    $"dash count: <color=cyan>{_character.Data.Dash.Count}</color>\n" +
-                    $"dash regen: <color=orange>{_character.Data.Dash.Regen:F1}</color>s\n" +
+                    $"stamina: <color=cyan>{_character.Data.Dash.Stamina}</color>\n" +
+                    $"stamina regen: <color=orange>{_character.Data.Dash.Regen:F1}</color>s\n" +
                     $"dash cooldown: <color=orange>{_character.Data.Dash.Cooldown:F1}</color>s";
             characterDataText.text = characterData;
 

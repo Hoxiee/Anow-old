@@ -18,10 +18,10 @@ data:
     speed: 1.1              # [0.1-5.0] {1.0} # Character movement speed (in units per second)
     dash:                   # Remove if doesn't have a dash or set type to None
         type: Dash          # [None, Dash, DashWithDamage] {None}
-        count: 5            # [1-30] {3} # Maximal count dash
+        stamina: 5          # [1-30] {3} # Maximal count dash
         length: 7           # [1-12] {6} # Dash length (in units)
         cooldown: 0.3       # [0.1-100] {0.5} # Cooldown between dash
-        regen: 3            # [0.1-100] {0} # Dash count regeneration (in seconds)
+        regen: 3            # [0.1-100] {0} # Stamina regeneration (in seconds)
 
 # Each attack duration depends on animation frames count
 # Important for declaration

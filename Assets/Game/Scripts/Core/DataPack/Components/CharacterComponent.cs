@@ -47,14 +47,14 @@ namespace Game.Scripts.Core.DataPack.Components
 
             if (Data.Dash.Type != CharacterDashType.None)
             {
-                Data.Dash.Count = Data.Dash.Count < 1 || Data.Dash.Count > 30 ? 3 : Data.Dash.Count;
+                Data.Dash.Stamina = Data.Dash.Stamina < 1 || Data.Dash.Stamina > 30 ? 3 : Data.Dash.Stamina;
                 Data.Dash.Length = Data.Dash.Length < 1 || Data.Dash.Length > 12 ? 6 : Data.Dash.Length;
                 Data.Dash.Cooldown = Data.Dash.Cooldown < 0.1f || Data.Dash.Cooldown > 100f ? 0.5f : Data.Dash.Cooldown;
                 Data.Dash.Regen = Data.Dash.Regen < 0f || Data.Dash.Regen > 100f ? 0f : Data.Dash.Regen;
             }
             else
             {
-                Data.Dash.Count = 0;
+                Data.Dash.Stamina = 0;
                 Data.Dash.Length = 0;
                 Data.Dash.Cooldown = 0;
                 Data.Dash.Regen = 0;
@@ -104,7 +104,7 @@ namespace Game.Scripts.Core.DataPack.Components
         public class CharacterDash
         {
             public CharacterDashType Type = CharacterDashType.None;
-            public int Count;
+            public int Stamina;
             public float Length;
             public float Cooldown;
             public float Regen;

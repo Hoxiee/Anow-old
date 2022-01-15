@@ -38,9 +38,9 @@ namespace Game.Scripts.Gameplay.Player.Character
         #region DATA
         internal float Hp { get; private set; }
         internal float Def { get; private set; }
-        internal float DashCount { get; private set; }
-        internal float DashRegenCooldown { get; private set; }
         internal float DefRegenCooldown { get; private set; }
+        internal float Stamina { get; private set; }
+        internal float StaminaRegenCooldown { get; private set; }
         internal float AttackChainCooldown { get; private set; }
         #endregion
 
@@ -105,12 +105,12 @@ namespace Game.Scripts.Gameplay.Player.Character
                 }
             }
             
-            if (Stats.Data.Dash.Regen > 0 && Stats.Data.Dash.Count > 0 && DashCount < Stats.Data.Dash.Count)
+            if (Stats.Data.Dash.Regen > 0 && Stats.Data.Dash.Stamina > 0 && Stamina < Stats.Data.Dash.Stamina)
             {
-                if ((DashRegenCooldown -= Time.fixedDeltaTime) <= 0)
+                if ((StaminaRegenCooldown -= Time.fixedDeltaTime) <= 0)
                 {
-                    DashRegenCooldown = Stats.Data.Dash.Regen;
-                    DashCount++;
+                    StaminaRegenCooldown = Stats.Data.Dash.Regen;
+                    Stamina++;
                     OnStatsChanged?.Invoke();
                 }
             }
@@ -126,8 +126,8 @@ namespace Game.Scripts.Gameplay.Player.Character
 
             Hp = character.Data.Hp;
             Def = character.Data.Def;
-            DashCount = character.Data.Dash.Count;
-            DashRegenCooldown = Stats.Data.Dash.Regen;
+            Stamina = character.Data.Dash.Stamina;
+            StaminaRegenCooldown = Stats.Data.Dash.Regen;
             DefRegenCooldown = Stats.Data.DefRegen;
         }
 
@@ -178,14 +178,14 @@ namespace Game.Scripts.Gameplay.Player.Character
         public bool CanDash()
         {
             return Stats.Data.Dash.Type != CharacterDashType.None &&
-                   DashCount > 0 &&
+                   Stamina > 0 &&
                    _cooldownBetweenDash <= 0;
         }
 
         public void Dash()
         {
-            DashCount -= 1;
-            DashRegenCooldown = Stats.Data.Dash.Regen;
+            Stamina -= 1;
+            StaminaRegenCooldown = Stats.Data.Dash.Regen;
             _cooldownBetweenDash = Stats.Data.Dash.Cooldown;
             
             OnStatsChanged?.Invoke();
@@ -210,8 +210,8 @@ namespace Game.Scripts.Gameplay.Player.Character
 
         public void ResetStamina()
         {
-            DashCount = Stats.Data.Dash.Count;
-            DashRegenCooldown = Stats.Data.Dash.Regen;
+            Stamina = Stats.Data.Dash.Stamina;
+            StaminaRegenCooldown = Stats.Data.Dash.Regen;
             _cooldownBetweenDash = 0;
 
             OnStatsChanged?.Invoke();

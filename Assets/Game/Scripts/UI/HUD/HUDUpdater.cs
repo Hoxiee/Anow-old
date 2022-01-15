@@ -53,10 +53,10 @@ namespace Game.Scripts.UI.HUD
         {
             if (_player != null && _player.CurrentCharacter.Stats.Data.Dash.Type != CharacterDashType.None)
             {
-                if (_player.CurrentCharacter.DashRegenCooldown >= _player.CurrentCharacter.Stats.Data.Dash.Regen)
+                if (_player.CurrentCharacter.StaminaRegenCooldown >= _player.CurrentCharacter.Stats.Data.Dash.Regen)
                     regenTimerText.text = string.Empty;
                 else
-                    regenTimerText.text = $"{_player.CurrentCharacter.DashRegenCooldown:F2}";
+                    regenTimerText.text = $"{_player.CurrentCharacter.StaminaRegenCooldown:F2}";
             }
         }
 
@@ -89,11 +89,11 @@ namespace Game.Scripts.UI.HUD
 
         private void OnUpdateDashBarUI()
         {
-            if (_player.CurrentCharacter.Stats.Data.Dash.Count <= 0 && _dashBarImagePool.Count == 0) return;
+            if (_player.CurrentCharacter.Stats.Data.Dash.Stamina <= 0 && _dashBarImagePool.Count == 0) return;
 
             for (var i = _dashBarImagePool.Count - 1; i >= 0; i--)
             {
-                _dashBarImagePool[i].gameObject.SetActive(i < _player.CurrentCharacter.DashCount);
+                _dashBarImagePool[i].gameObject.SetActive(i < _player.CurrentCharacter.Stamina);
             }
         }
 
@@ -127,11 +127,11 @@ namespace Game.Scripts.UI.HUD
             _dashBarImagePool.Clear();
             
             if (_player.CurrentCharacter.Stats.Data.Dash.Type != CharacterDashType.None &&
-                _player.CurrentCharacter.Stats.Data.Dash.Count > 0)
+                _player.CurrentCharacter.Stats.Data.Dash.Stamina > 0)
             {
                 dashContent.transform.parent.gameObject.SetActive(true);
 
-                for (var i = 0; i < _player.CurrentCharacter.DashCount; i++)
+                for (var i = 0; i < _player.CurrentCharacter.Stamina; i++)
                 {
                     var image = Instantiate(dashBarPrefab, Vector3.zero, Quaternion.identity, dashContent.transform);
 

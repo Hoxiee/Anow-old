@@ -196,13 +196,13 @@ namespace Game.Scripts._DEBUG_
 
         public void ResetStamina()
         {
-            if (_character.DashCount >= _character.Stats.Data.Dash.Count) return;
+            if (_character.Stamina >= _character.Stats.Data.Dash.Stamina) return;
 
             if (logging)
             {
                 Debug.Log($"The character's stamina has been restored " +
-                          $"(<color=orange>{_character.DashCount}</color> => " +
-                          $"<color=orange>{_character.Stats.Data.Dash.Count}</color>)");
+                          $"(<color=orange>{_character.Stamina}</color> => " +
+                          $"<color=orange>{_character.Stats.Data.Dash.Stamina}</color>)");
             }
 
             _character.ResetStamina();
