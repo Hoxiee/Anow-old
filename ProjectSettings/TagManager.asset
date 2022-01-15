@@ -70,6 +70,9 @@ TagManager:
   - name: UI
     uniqueID: 80238899
     locked: 0
+  - name: FpsCounter
+    uniqueID: 3735685923
+    locked: 0
   - name: DEBUG
     uniqueID: 4082528433
     locked: 0

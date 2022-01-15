@@ -8,8 +8,6 @@ namespace Game.Scripts.Core.Settings
 {
     public static class GameConfig
     {
-        internal static Action SettingLanguageUpdated, SettingDataPackFolderUpdated;
-        
         #region GAME CONFIG
         internal static List<string> AllLanguages => new List<string> { "en", "ru" };
         internal static string DefaultLanguage => "en";
@@ -20,8 +18,11 @@ namespace Game.Scripts.Core.Settings
 
         internal static class Settings
         {
+            internal static Action LanguageUpdated, DataPackFolderUpdated, FPSCounterUpdated;
+            
             internal static string Language { get; private set; } = DefaultLanguage;
             internal static string DataPackFolder { get; private set; } = DefaultDataPackFolder;
+            internal static bool FPSEnabled { get; private set; } = true;
             
             internal static void SetLanguage(string lang)
             {
@@ -29,7 +30,7 @@ namespace Game.Scripts.Core.Settings
                     ? lang
                     : DefaultLanguage;
             
-                SettingLanguageUpdated?.Invoke();
+                LanguageUpdated?.Invoke();
             }
 
             internal static void SetDataPackFolder(string path)
@@ -44,7 +45,14 @@ namespace Game.Scripts.Core.Settings
                         ? matched.Value
                         : Path.Combine(Application.dataPath, matched.Value);
             
-                SettingDataPackFolderUpdated?.Invoke();
+                DataPackFolderUpdated?.Invoke();
+            }
+
+            internal static void SetFPSCounterEnabled(bool enabled)
+            {
+                FPSEnabled = enabled;
+
+                FPSCounterUpdated?.Invoke();
             }
         }
     }
