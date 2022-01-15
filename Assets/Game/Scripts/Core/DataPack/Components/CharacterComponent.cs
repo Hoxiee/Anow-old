@@ -21,8 +21,23 @@ namespace Game.Scripts.Core.DataPack.Components
 
             if (Data is null || Attack is null)
             {
-                var value = Data is null && Attack is null ? "Data and Attack" : Data is null ? "Data" : "Attack";
+                var value = Data is null && Attack is null
+                    ? "Data and Attack"
+                    : Data is null
+                        ? "Data"
+                        : "Attack";
                 NotLoaded(componentPath, $"Section {value} was not declared");
+                return;
+            }
+            
+            if (!Animations.ContainsKey("idle") || !Animations.ContainsKey("attack1"))
+            {
+                var value = !Animations.ContainsKey("idle") && !Animations.ContainsKey("attack1")
+                    ? "\"idle\" and \"attack1\""
+                    : !Animations.ContainsKey("idle")
+                        ? "\"idle\""
+                        : "\"attack1\"";
+                NotLoaded(componentPath, $"Character doesn't contain {value} animations");
                 return;
             }
 
@@ -30,12 +45,6 @@ namespace Game.Scripts.Core.DataPack.Components
             Obtaining ??= new CharacterObtaining();
             Visual ??= new CharacterVisual();
 
-            if (Animations.ContainsKey("idle") == false)
-            {
-                NotLoaded(componentPath, $"Character doesn't contain \"idle\" animation");
-                return;
-            }
-            
             if (Data.Hp < 1 || Data.Hp > 100)
             {
                 NotLoaded(componentPath, $"Character HP can not be less than 1 or more than 100");

@@ -32,7 +32,7 @@ namespace Game.Scripts._DEBUG_
         [Space]
         [SerializeField] private Button buttonResetStamina;
         [SerializeField] private InputField inputFieldDamageCount;
-        
+
         [Header("Another components")]
         [SerializeField] private DiscordBehaviour discord;
 
@@ -156,7 +156,7 @@ namespace Game.Scripts._DEBUG_
 
             consoleText.text += $"\n[{type.ToString()}] <color={color}>{condition}</color>";
         }
-
+        
         public void ChangeStateToNone()
         {
             ChangeState(DebugMenuStates.None);
