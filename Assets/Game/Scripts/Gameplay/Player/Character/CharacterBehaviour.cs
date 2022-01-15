@@ -95,7 +95,7 @@ namespace Game.Scripts.Gameplay.Player.Character
         {
             _stateMachine.CurrentState.FixedUpdate();
 
-            if (Stats.Data.DefRegen > 0 && Stats.Data.Def > 0 && Def < Stats.Data.Def)
+            if (Hp > 0 && Stats.Data.DefRegen > 0 && Stats.Data.Def > 0 && Def < Stats.Data.Def)
             {
                 if ((DefRegenCooldown -= Time.fixedDeltaTime) <= 0)
                 {
