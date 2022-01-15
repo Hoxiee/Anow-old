@@ -68,7 +68,6 @@ namespace Game.Scripts._DEBUG_
             {
                 case DebugMenuStates.None:
                 {
-                    
                     break;
                 }
                 case DebugMenuStates.CharacterSelection:
@@ -86,8 +85,7 @@ namespace Game.Scripts._DEBUG_
 
                     if (!isCharacter)
                         break;
-
-                    // Reset stamina button
+                    
                     buttonResetStamina.gameObject.SetActive(_character.Stats.Data.Dash.Type != CharacterDashType.None);
 
                     #region Character states label
@@ -160,12 +158,12 @@ namespace Game.Scripts._DEBUG_
 
         public void ChangeStateToNone()
         {
-            ChangeState(DebugMenuStates.CharacterActive);
+            ChangeState(DebugMenuStates.None);
         }
 
         public void ChangeStateToCharacterSelection()
         {
-            ChangeState(DebugMenuStates.CharacterActive);
+            ChangeState(DebugMenuStates.CharacterSelection);
         }
 
         public void ChangeStateToCharacterActive()
