@@ -128,11 +128,7 @@ namespace Game.Scripts._DEBUG_
                 ToggleConsole(true);
             else
                 ToggleConsole(_consoleWasOpen);
-
-            if (currentDebugState == DebugMenuStates.CharacterActive)
-                _character ??= FindObjectOfType<CharacterBehaviour>();
-            else return;
-
+            
             if (_character == null) return;
             
             if (debugMenu.activeSelf) _character.Input.DeactivateInput();
@@ -185,7 +181,7 @@ namespace Game.Scripts._DEBUG_
         {
             currentDebugState = newState;
             
-            if (currentDebugState != newState) ClearMenu();
+            ClearMenu();
         }
 
         public void HealCharacter()
