@@ -11,27 +11,32 @@ namespace Game.Scripts._DEBUG_
 {
     public class DebugMenuBehaviour : MonoBehaviour
     {
+        [Header("Info")]
         [SerializeField] private DebugMenuStates currentDebugState;
-        [Header("General Menu and Console")]
+
+        [Header("General")]
+        [SerializeField] private bool logging;
+        
+        [Header("Menu and Console")]
         [SerializeField] private GameObject debugMenu;
         [SerializeField] private GameObject console;
         [SerializeField] private Text consoleText;
-        [SerializeField] private GameObject sectionCharacterStatesLogger;
-        [SerializeField] private Text characterStatesLoggerText;
-        [Header("All menu")]
+        
+        [Header("All menu manager")]
         [SerializeField] private CharacterSelectorMenu menuSelector;
         [SerializeField] private DataPackMenu menuDataPack;
-        [Header("Another")]
-        [SerializeField] private DiscordBehaviour discord;
-        [Header("Menu states")]
-        [SerializeField] private GameObject sectionStateCharacterActive;
-        [Header("Menu components")]
-        [SerializeField] private Button buttonResetStamina;
+
+        [Header("Character state")]
+        [SerializeField] private GameObject characterActiveState;
+        [SerializeField] private Text characterStatesLabel;
         [Space]
+        [SerializeField] private Button buttonResetStamina;
         [SerializeField] private InputField inputFieldDamageCount;
+        
+        [Header("Another components")]
+        [SerializeField] private DiscordBehaviour discord;
 
         private CharacterBehaviour _character;
-        private bool _consoleWasOpen;
 
         private void Start()
         {
@@ -77,27 +82,29 @@ namespace Game.Scripts._DEBUG_
                     
                     var isCharacter = _character != null;
 
-                    sectionStateCharacterActive.SetActive(isCharacter);
+                    characterActiveState.SetActive(isCharacter);
 
                     if (!isCharacter)
                         break;
 
+                    // Reset stamina button
                     buttonResetStamina.gameObject.SetActive(_character.Stats.Data.Dash.Type != CharacterDashType.None);
 
-                    sectionCharacterStatesLogger.SetActive(console.activeSelf);
-                    
-                    if (sectionCharacterStatesLogger.activeSelf)
+                    #region Character states label
+                    characterStatesLabel.transform.parent.gameObject.SetActive(console.activeSelf);
+                    if (characterStatesLabel.transform.parent.gameObject.activeSelf)
                     {
                         if (_character.CurrentState() != null)
                         {
-                            var states = $"State: {_character.CurrentState().GetType().Name}\n";
+                            var states = $"Current State: {_character.CurrentState().GetType().Name}\n";
 
                             if (_character.PreviousState() != null)
-                                states += $"Prev State: {_character.PreviousState().GetType().Name}";
+                                states += $"Previous State: {_character.PreviousState().GetType().Name}";
 
-                            characterStatesLoggerText.text = states;
+                            characterStatesLabel.text = states;
                         }
                     }
+                    #endregion
                     
                     break;
                 }
@@ -108,26 +115,18 @@ namespace Game.Scripts._DEBUG_
 
         private void ToggleConsole()
         {
-            _consoleWasOpen = console.activeSelf;
-            
             console.SetActive(!console.activeSelf);
         }
 
         private void ToggleConsole(bool enable)
         {
-            _consoleWasOpen = console.activeSelf;
-            
             console.SetActive(enable);
         }
 
         private void ToggleMenu()
         {
             debugMenu.SetActive(!debugMenu.activeSelf);
-            
-            if (debugMenu.activeSelf)
-                ToggleConsole(true);
-            else
-                ToggleConsole(_consoleWasOpen);
+            ToggleConsole(debugMenu.activeSelf);
             
             if (_character == null) return;
             
@@ -138,28 +137,25 @@ namespace Game.Scripts._DEBUG_
         private void ClearMenu()
         {
             _character = null;
-            sectionStateCharacterActive.SetActive(false);
-            sectionCharacterStatesLogger.SetActive(false);
+            characterActiveState.SetActive(false);
+            characterStatesLabel.transform.parent.gameObject.SetActive(false);
         }
 
         private void ConsoleLog(string condition, string trace, LogType type)
         {
-            var logTypeColor = "white";
-
-            switch (type)
-            {
-                case LogType.Error:
-                    logTypeColor = "ff1700";
-                    break;
-                case LogType.Warning:
-                    logTypeColor = "ff8e00";
-                    break;
-                case LogType.Exception:
-                    logTypeColor = "f05454";
-                    break;
-            }
+            if (console.activeSelf == false) ToggleConsole();
             
-            consoleText.text += $"\n[{type.ToString()}] <color={logTypeColor}>{condition}</color>"; 
+            var color = type switch
+            {
+                LogType.Error => "#ff1700",
+                LogType.Warning => "#ff8e00",
+                LogType.Exception => "#f05454",
+                LogType.Assert => "white",
+                LogType.Log => "white",
+                _ => throw new ArgumentOutOfRangeException(nameof(type), type, null)
+            };
+
+            consoleText.text += $"\n[{type.ToString()}] <color={color}>{condition}</color>";
         }
 
         public void ChangeStateToNone()
@@ -186,18 +182,43 @@ namespace Game.Scripts._DEBUG_
 
         public void HealCharacter()
         {
-            Debug.Log(_character.Hp);
+            if (_character.Hp >= _character.Stats.Data.Hp) return;
+            
+            if (logging)
+            {
+                Debug.Log($"The character was healed " +
+                          $"(<color=orange>{_character.Hp}</color> => " +
+                          $"<color=orange>{_character.Stats.Data.Hp}</color>)");
+            }
+
             _character.Heal();
         }
 
         public void ResetStamina()
         {
+            if (_character.DashCount >= _character.Stats.Data.Dash.Count) return;
+
+            if (logging)
+            {
+                Debug.Log($"The character's stamina has been restored " +
+                          $"(<color=orange>{_character.DashCount}</color> => " +
+                          $"<color=orange>{_character.Stats.Data.Dash.Count}</color>)");
+            }
+
             _character.ResetStamina();
         }
-        
+
         public void DamageCharacter()
         {
+            if (_character.Hp <= 0) return;
+            
             var damageCount = Convert.ToInt32(inputFieldDamageCount.text);
+            
+            if (logging)
+            {
+                Debug.Log($"The character has been damaged " +
+                          $"(<color=orange>{damageCount}</color>)");
+            }
             
             _character.ApplyDamage(damageCount);
         }
