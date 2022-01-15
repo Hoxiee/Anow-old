@@ -222,15 +222,14 @@ MonoBehaviour:
       Speed: 1
       Dash:
         Type: 0
-        Count: 3
+        Stamina: 0
         Length: 6
         Cooldown: 0.5
         Regen: 3
     Attack:
       Weapon: 0
       Damage: 0
-      Chain: 0
-      ChainCooldown: 1
+      Cooldown: 0
     Obtaining:
       Method: 0
       Currency: 0
@@ -354,10 +353,10 @@ Rigidbody2D:
   m_LinearDrag: 0
   m_AngularDrag: 0.05
   m_GravityScale: 0
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 6200000, guid: 716d3b0a1190fad4ca229b8a10a3e61a, type: 2}
   m_Interpolate: 1
   m_SleepingMode: 1
-  m_CollisionDetection: 1
+  m_CollisionDetection: 0
   m_Constraints: 4
 --- !u!70 &230324256940085905
 CapsuleCollider2D:
