@@ -197,13 +197,21 @@ namespace Game.Scripts.Gameplay.Player.Character
             
             OnStatsChanged?.Invoke();
         }
-        
+
         public void Heal(int count)
         {
             if (!(Hp < Stats.Data.Hp)) return;
             
             if (Stats.Data.Hp - Hp < count)
                 Hp += count;
+            
+            OnStatsChanged?.Invoke();
+        }
+
+        public void ResetDef()
+        {
+            Def = Stats.Data.Def;
+            DefRegenCooldown = Stats.Data.DefRegen;
             
             OnStatsChanged?.Invoke();
         }

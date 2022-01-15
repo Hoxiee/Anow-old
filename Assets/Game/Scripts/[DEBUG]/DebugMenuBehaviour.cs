@@ -181,15 +181,14 @@ namespace Game.Scripts._DEBUG_
 
         public void HealCharacter()
         {
-            if (_character.Hp >= _character.Stats.Data.Hp) return;
+            if (_character.Hp >= _character.Stats.Data.Hp && _character.Def >= _character.Stats.Data.Def) return;
             
             if (logging)
             {
-                Debug.Log($"The character was healed " +
-                          $"(<color=orange>{_character.Hp}</color> => " +
-                          $"<color=orange>{_character.Stats.Data.Hp}</color>)");
+                Debug.Log($"The character was <color=orange>healed</color>");
             }
 
+            _character.ResetDef();
             _character.Heal();
         }
 
@@ -199,7 +198,7 @@ namespace Game.Scripts._DEBUG_
 
             if (logging)
             {
-                Debug.Log($"The character's stamina has been restored " +
+                Debug.Log($"The character's <color=orange>stamina</color> has been restored " +
                           $"(<color=orange>{_character.Stamina}</color> => " +
                           $"<color=orange>{_character.Stats.Data.Dash.Stamina}</color>)");
             }
@@ -215,7 +214,7 @@ namespace Game.Scripts._DEBUG_
             
             if (logging)
             {
-                Debug.Log($"The character has been damaged " +
+                Debug.Log($"The character has been <color=orange>damaged</color> " +
                           $"(<color=orange>{damageCount}</color>)");
             }
             
