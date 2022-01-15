@@ -22,7 +22,7 @@ data:
 attack:
     weapon: Staff           # [Gauntlet, Sword, Spear, Staff]
     damage: 10              # [1-100] {5} # Attack power
-    chain_cooldown: 1.0     # [0.1-2.0] {1.0} # Cooldown with attack chains
+    cooldown: 1.0           # [0.1-2.0] {1.0} # Cooldown with attack chains
 
 # OBTAINING TYPE: Free for start
 obtaining:

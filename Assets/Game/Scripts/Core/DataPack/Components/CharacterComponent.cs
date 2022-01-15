@@ -103,10 +103,9 @@ namespace Game.Scripts.Core.DataPack.Components
         [System.Serializable]
         public class CharacterAttack
         {
-            public WeaponType Weapon = WeaponType.None;
+            public WeaponType Weapon;
             public float Damage;
-            public int Chain;
-            public float ChainCooldown;
+            public float Cooldown;
         }
 
         [System.Serializable]

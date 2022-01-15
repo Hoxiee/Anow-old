@@ -155,8 +155,7 @@ namespace Game.Scripts.UI.CharacterSelectorUI
             characterWeaponDataText.text =
                 $"weapon: <color=red>{_character.Attack.Weapon}</color>\n" +
                 $"damage: <color=lime>{_character.Attack.Damage}</color>\n" +
-                $"attack chain: <color=darkblue>{_character.Attack.Chain}</color>\n" +
-                $"chain cooldown: <color=orange>{_character.Attack.ChainCooldown:F1}</color>s";
+                $"cooldown: <color=orange>{_character.Attack.Cooldown:F1}</color>s";
             #endregion
         }
     }
