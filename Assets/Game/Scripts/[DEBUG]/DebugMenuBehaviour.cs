@@ -68,6 +68,7 @@ namespace Game.Scripts._DEBUG_
             {
                 case DebugMenuStates.None:
                 {
+                    ClearMenu();
                     break;
                 }
                 case DebugMenuStates.CharacterSelection:
