@@ -42,7 +42,7 @@ namespace Game.Scripts.Core.DiscordIntegration
             }
             catch
             {
-                _discord.Dispose();
+                // ignored
             }
         }
 
