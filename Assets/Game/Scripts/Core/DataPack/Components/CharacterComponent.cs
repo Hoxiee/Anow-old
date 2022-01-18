@@ -50,6 +50,7 @@ namespace Game.Scripts.Core.DataPack.Components
                 NotLoaded(componentPath, $"Character HP can not be less than 1 or more than 100");
                 return;
             }
+            
             Data.Def = Data.Def < 1 || Data.Def > 100 ? 0 : Data.Def;
             Data.DefRegen = Data.Def == 0 || Data.DefRegen < 0 || Data.DefRegen > 100 ? 0 : Data.DefRegen;
             Data.Speed = Data.Speed < 0.1f || Data.Speed > 5.0f ? 1.0f : Data.Speed;

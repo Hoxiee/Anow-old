@@ -24,14 +24,14 @@ namespace Game.Scripts.Core.DataPack
         public string IconPath;
 
         internal bool IsLoaded = true;
-        internal DataPackInfo.NotLoadedComponentInfo NotLoadedInfo;
+        internal DataPackInfo.LoadingException NotLoadedInfo;
 
         internal virtual void Init(string dataPackId, string dataPackPath, string componentPath)
         {
             DataPackId = dataPackId;
-            
+
             var absComponentPath = Path.Combine(GameConfig.Settings.DataPackFolder, dataPackPath, componentPath);
-            
+
             if (Id.Length < 3 || Id.Length > 48)
             {
                 NotLoaded(componentPath, $"ID out of range");
@@ -45,6 +45,12 @@ namespace Game.Scripts.Core.DataPack
 
             Framerate = Framerate < 5 || Framerate > 14 ? 5f : Framerate;
 
+            if (Framerate < 5 || Framerate > 14)
+            {
+                NotLoaded(componentPath, $"Framerate is incorrect, must be 5-14");
+                return;
+            }
+            
             if (Animations != null)
             {
                 var zeroAnimationKeys = new List<string>();
@@ -84,7 +90,7 @@ namespace Game.Scripts.Core.DataPack
         internal void NotLoaded(string path, string description)
         {
             IsLoaded = false;
-            NotLoadedInfo = new DataPackInfo.NotLoadedComponentInfo(path, description);
+            NotLoadedInfo = new DataPackInfo.LoadingException(path, description);
         }
     }
 }

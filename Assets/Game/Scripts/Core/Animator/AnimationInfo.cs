@@ -2,6 +2,7 @@
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
+using Game.Scripts.Core.Settings;
 using Game.Scripts.Core.Tools;
 using UnityEngine;
 
@@ -14,10 +15,12 @@ namespace Game.Scripts.Core.Animator
         public string Folder { get; private set; }
         public Vector2 Offset { get; private set; } = Vector2.zero;
         public List<Sprite> Frames { get; private set; } = new List<Sprite>();
-        
-        public void Init(string name, string componentPath)
+        public float Framerate { get; private set; } = GameConfig.DefaultFramerate;
+
+        public void Init(string name, string componentPath, float framerate = 0)
         {
             Name = name;
+            Framerate = Framerate;
 
             var path = Path.Combine(componentPath, "Animations");
 
@@ -25,7 +28,7 @@ namespace Game.Scripts.Core.Animator
                 return;
 
             path = string.IsNullOrEmpty(Folder) ? path : Path.Combine(path, Folder);
-            
+
             var regex = new Regex(@"^([a-zA-Z]{2,10}[1-8]?)_([[1-9]|[1-2][\d]|3[0-2]).png$");
             var frames = new DirectoryInfo(path).GetFiles("*.png")
                 .Where(file => regex.IsMatch(file.Name))

@@ -51,7 +51,7 @@ namespace Game.Scripts.Core.DataPack
         public ComponentPathsData ComponentPaths = new ComponentPathsData();
         
         [field: SerializeField]
-        public List<NotLoadedComponentInfo> NotLoadedComponents = new List<NotLoadedComponentInfo>();
+        public List<LoadingException> NotLoadedComponents = new List<LoadingException>();
         #endregion
 
         internal void Init(string path)
@@ -83,12 +83,12 @@ namespace Game.Scripts.Core.DataPack
         }
 
         [System.Serializable]
-        public class NotLoadedComponentInfo
+        public class LoadingException
         {
             [field: SerializeField] public string Path;
             [field: SerializeField] public string Description;
 
-            public NotLoadedComponentInfo(string path, string description)
+            public LoadingException(string path, string description)
             {
                 Path = path;
                 Description = description;

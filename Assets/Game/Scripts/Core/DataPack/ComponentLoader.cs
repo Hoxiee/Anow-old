@@ -9,9 +9,9 @@ namespace Game.Scripts.Core.DataPack
     internal class ComponentLoader
     {
         private readonly string _dataPackPath;
-        private readonly List<DataPackInfo.NotLoadedComponentInfo> _notLoaded;
+        private readonly List<DataPackInfo.LoadingException> _notLoaded;
         
-        internal ComponentLoader(string dataPackPath, ref List<DataPackInfo.NotLoadedComponentInfo> notLoaded)
+        internal ComponentLoader(string dataPackPath, ref List<DataPackInfo.LoadingException> notLoaded)
         {
             _dataPackPath = dataPackPath;
             _notLoaded = notLoaded;
@@ -34,7 +34,7 @@ namespace Game.Scripts.Core.DataPack
                 if (!File.Exists(yamlFilePath))
                 {
                     _notLoaded.Add(
-                        new DataPackInfo.NotLoadedComponentInfo(
+                        new DataPackInfo.LoadingException(
                             componentPath, $"Not found yaml file at the specified path"));
                     continue;
                 }
@@ -44,7 +44,7 @@ namespace Game.Scripts.Core.DataPack
                 if (deserialized == null)
                 {
                     _notLoaded.Add(
-                        new DataPackInfo.NotLoadedComponentInfo(
+                        new DataPackInfo.LoadingException(
                             componentPath, $"Deserialization error"));
                     continue;
                 }

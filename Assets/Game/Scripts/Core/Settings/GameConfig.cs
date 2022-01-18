@@ -14,6 +14,7 @@ namespace Game.Scripts.Core.Settings
         internal static string DefaultDataPackFolder => Path.Combine(Application.dataPath, "Datapacks");
         internal static float DefaultSpeedModifier => 10f;
         internal static float DefaultDashingTime => .2f;
+        internal static float DefaultFramerate => 5f;
         #endregion
 
         internal static class Settings
