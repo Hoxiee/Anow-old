@@ -1,7 +1,11 @@
 ﻿using System.Collections.Generic;
+using System.IO;
 using Game.Scripts.Core.Animator;
+using Game.Scripts.Core.Settings;
+using Game.Scripts.Core.Tools;
 using Game.Scripts.Gameplay;
 using UnityEngine;
+using YamlDotNet.Serialization;
 
 namespace Game.Scripts.Core.DataPack.Components
 {
@@ -13,11 +17,17 @@ namespace Game.Scripts.Core.DataPack.Components
         public CharacterObtaining Obtaining = new CharacterObtaining();
         public CharacterVisual Visual = new CharacterVisual();
 
+        [YamlIgnore] public Sprite Art;
         public float CharacterHeight;
 
+        [YamlMember(Alias = "art")]
+        public string ArtPath;
+        
         internal override void Init(string dataPackId, string dataPackPath, string componentPath)
         {
             base.Init(dataPackId, dataPackPath, componentPath);
+            
+            var absComponentPath = Path.Combine(GameConfig.Settings.DataPackFolder, dataPackPath, componentPath);
 
             if (Data is null || Attack is null)
             {
@@ -87,7 +97,11 @@ namespace Game.Scripts.Core.DataPack.Components
             CharacterHeight = CharacterHeight <= 0 || CharacterHeight > animationSizeY 
                 ? animationSizeY
                 : CharacterHeight;
-            
+
+            if (string.IsNullOrEmpty(ArtPath))
+            {
+                Art = SpriteLoader.TryLoadSprite(Path.Combine(absComponentPath, ArtPath));
+            }
             IconPath = Icon != null ? IconPath : string.Empty;
         }
 

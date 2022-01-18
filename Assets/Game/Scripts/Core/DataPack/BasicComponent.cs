@@ -1,6 +1,5 @@
 ﻿using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using Game.Scripts.Core.Settings;
 using Game.Scripts.Core.Tools;
 using UnityEngine;
@@ -12,15 +11,15 @@ namespace Game.Scripts.Core.DataPack
     [System.Serializable]
     public abstract class BasicComponent
     {
-        [field: SerializeField] public string Id;
-        [field: SerializeField] public string DataPackId; 
-        [field: SerializeField] [YamlIgnore] public Sprite Icon { get; protected set; }
-        [field: SerializeField] public float Framerate;
-        
+        public string Id;
+        public string DataPackId;
+        public float Framerate;
+        [YamlIgnore] public Sprite Icon { get; private set; }
+
         public Dictionary<string, AnimationInfo> Animations = new Dictionary<string, AnimationInfo>();
         public Dictionary<string, Dictionary<string, string>> Localization = new Dictionary<string, Dictionary<string, string>>();
 
-        [field: SerializeField] [YamlMember(Alias = "icon")]
+        [YamlMember(Alias = "icon")]
         public string IconPath;
 
         internal bool IsLoaded = true;
@@ -38,7 +37,7 @@ namespace Game.Scripts.Core.DataPack
                 return;
             }
 
-            if (IconPath != null)
+            if (string.IsNullOrEmpty(IconPath))
             {
                 Icon = SpriteLoader.TryLoadSprite(Path.Combine(absComponentPath, IconPath));
             }
