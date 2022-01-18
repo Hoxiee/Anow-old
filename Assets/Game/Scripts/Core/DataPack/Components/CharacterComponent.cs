@@ -98,7 +98,7 @@ namespace Game.Scripts.Core.DataPack.Components
                 ? animationSizeY
                 : CharacterHeight;
 
-            if (string.IsNullOrEmpty(ArtPath))
+            if (string.IsNullOrEmpty(ArtPath) == false)
             {
                 Art = SpriteLoader.TryLoadSprite(Path.Combine(absComponentPath, ArtPath));
             }

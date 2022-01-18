@@ -37,7 +37,7 @@ namespace Game.Scripts.Core.DataPack
                 return;
             }
 
-            if (string.IsNullOrEmpty(IconPath))
+            if (string.IsNullOrEmpty(IconPath) == false)
             {
                 Icon = SpriteLoader.TryLoadSprite(Path.Combine(absComponentPath, IconPath));
             }
