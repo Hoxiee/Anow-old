@@ -5436,6 +5436,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Menu_Main
       objectReference: {fileID: 0}
+    - target: {fileID: 1450366179146067034, guid: d32e900cbf6ea174d9eb05d2f0235929,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1450366179146067035, guid: d32e900cbf6ea174d9eb05d2f0235929,
         type: 3}
       propertyPath: m_Pivot.x
