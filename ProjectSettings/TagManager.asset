@@ -49,9 +49,6 @@ TagManager:
   - name: Floor
     uniqueID: 3131993583
     locked: 0
-  - name: Wall
-    uniqueID: 1702043111
-    locked: 0
   - name: Items
     uniqueID: 1861650685
     locked: 0
@@ -63,6 +60,9 @@ TagManager:
     locked: 0
   - name: Player
     uniqueID: 917416901
+    locked: 0
+  - name: Wall
+    uniqueID: 1702043111
     locked: 0
   - name: Tooltip
     uniqueID: 1202600967

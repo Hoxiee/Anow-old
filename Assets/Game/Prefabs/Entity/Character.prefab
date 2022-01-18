@@ -212,7 +212,6 @@ MonoBehaviour:
   character:
     Id: 
     DataPackId: 
-    <Icon>k__BackingField: {fileID: 0}
     Framerate: 5
     IconPath: 
     Data:
@@ -241,7 +240,9 @@ MonoBehaviour:
     Visual:
       Trail: 0
       Color: {r: 1, g: 1, b: 1, a: 1}
+    Art: {fileID: 0}
     CharacterHeight: 0
+    ArtPath: 
 --- !u!114 &-6626513726612968173
 MonoBehaviour:
   m_ObjectHideFlags: 0

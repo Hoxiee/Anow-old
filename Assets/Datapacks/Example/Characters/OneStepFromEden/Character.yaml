@@ -1,0 +1,55 @@
+id: Selicy
+art: art.png
+icon: icon.png
+
+data:
+    hp: 10
+    def: 5
+    def_regen: 3
+    speed: 1.1
+    dash:
+        type: Dash
+        stamina: 5
+        length: 7
+        cooldown: 0.3
+        regen: 3
+
+attack:
+    weapon: Staff
+    damage: 10
+    cooldown: 1.0
+
+obtaining:
+    method: Summon
+    materials:
+        - id: ExampleItem
+          count: 1
+    portal_level: 1
+
+visual:
+    trail: Color
+    color: {r: 128, g: 37, b: 128, a: 255}
+
+framerate: 14
+character_height: 50
+animations:
+    idle:
+        folder: Idle            
+        offset: {x: 0, y: 0}
+    #walk:
+    #    folder: Movement
+    #    offset: {x: 0, y: 0}
+    dash:
+        folder: Movement
+        offset: {x: 0, y: 0}
+    attack1:
+        folder: Attack
+        offset: {x: 0, y: 0}
+    #attack2:
+    #    folder: Attack
+    #    offset: {x: 0, y: 0}
+
+localization:
+    en:
+        name: Selicy
+        description: Selicy from "One Step From Eden".
