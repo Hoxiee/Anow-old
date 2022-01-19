@@ -376,7 +376,7 @@
                 },
                 {
                     "name": "MiddleClick",
-                    "type": "Button",
+                    "type": "PassThrough",
                     "id": "c7016e5a-7e43-4f59-873e-0f10dd6562c1",
                     "expectedControlType": "Button",
                     "processors": "",
