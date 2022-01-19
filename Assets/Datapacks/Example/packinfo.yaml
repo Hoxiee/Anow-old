@@ -1,5 +1,5 @@
-id: Example                     # Id (only a-zA-Z and _)
-name: Example Datapack          # Visible datapack name
+id: Example                     # [3-32] Id (only a-zA-Z and _)
+name: Example Datapack          # [3-48] Visible datapack name
 version: 1.0.0                  # Current datapack version (1.23.45)
 game_version: 0.0.1             # Game compatible datapack version (1.23.45)
 author: HoSHIZA                 # Visible author name
