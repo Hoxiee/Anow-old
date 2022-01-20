@@ -13,6 +13,7 @@ namespace Game.Scripts.UI.Base
         private Toggle _toggle;
         private Animator _animator;
 
+
         private void Start()
         {
             _contentToggleGroup = GetComponentInParent<ToggleGroup>();
@@ -28,7 +29,7 @@ namespace Game.Scripts.UI.Base
         {
             _toggle.isOn = true;
         }
-
+        
         public void UpdateSelected()
         {
             _animator.SetBool(IsOn, _toggle.isOn);
