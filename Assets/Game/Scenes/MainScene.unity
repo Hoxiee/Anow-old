@@ -5362,6 +5362,16 @@ PrefabInstance:
       propertyPath: _dataPackMenu
       value: 
       objectReference: {fileID: 1671626218}
+    - target: {fileID: 489138377477608033, guid: 1c4dbf6376789474d8b6a636c1aee2e8,
+        type: 3}
+      propertyPath: m_SortingLayer
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 489138377477608033, guid: 1c4dbf6376789474d8b6a636c1aee2e8,
+        type: 3}
+      propertyPath: m_SortingLayerID
+      value: 1861650685
+      objectReference: {fileID: 0}
     - target: {fileID: 489138377477608035, guid: 1c4dbf6376789474d8b6a636c1aee2e8,
         type: 3}
       propertyPath: m_RootOrder
@@ -5873,6 +5883,16 @@ PrefabInstance:
       propertyPath: _characterSelectorMenu
       value: 
       objectReference: {fileID: 757977820}
+    - target: {fileID: 6773654079224056165, guid: 56ed715edb9e6314e9243be95ea4f383,
+        type: 3}
+      propertyPath: m_SortingLayer
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6773654079224056165, guid: 56ed715edb9e6314e9243be95ea4f383,
+        type: 3}
+      propertyPath: m_SortingLayerID
+      value: 1861650685
+      objectReference: {fileID: 0}
     - target: {fileID: 6773654079224056184, guid: 56ed715edb9e6314e9243be95ea4f383,
         type: 3}
       propertyPath: m_Name
