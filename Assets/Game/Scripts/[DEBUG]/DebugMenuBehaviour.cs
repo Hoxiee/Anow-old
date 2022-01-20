@@ -7,7 +7,7 @@ using Game.Scripts.UI.DataPackUI;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Game.Scripts._DEBUG_
+namespace Game.Scripts
 {
     public class DebugMenuBehaviour : MonoBehaviour
     {
