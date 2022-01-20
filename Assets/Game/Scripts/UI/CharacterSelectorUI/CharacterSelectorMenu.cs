@@ -61,7 +61,6 @@ namespace Game.Scripts.UI.CharacterSelectorUI
         protected override void OnAfterMenuClosed()
         {
             DestroyCharacterCards();
-            DestroyAnimationCards();
         }
 
         public void SetAnimation(string newAnimation)
@@ -77,9 +76,7 @@ namespace Game.Scripts.UI.CharacterSelectorUI
 
             characterVisualizer.Init(_character);
 
-            DestroyAnimationCards();
             UpdateCharacterInfoUI();
-            InstantiateAnimationCards();
         }
 
         public void SpawnSelectedCharacter()
@@ -105,26 +102,10 @@ namespace Game.Scripts.UI.CharacterSelectorUI
                     .Init(character);
         }
 
-        private void InstantiateAnimationCards()
-        {
-            if (_character.Animations.Count == 0) return;
-            
-            foreach (var animationCardPair in _character.Animations)
-                Instantiate(animationCardPrefab, animationContentGroup.transform)
-                    .GetComponent<AnimationCard>()
-                    .Init(animationCardPair.Value);
-        }
-
         private void DestroyCharacterCards()
         {
             foreach (var characterCard in characterContentGroup.GetComponentsInChildren<CharacterCard>())
                 Destroy(characterCard.gameObject);
-        }
-
-        private void DestroyAnimationCards()
-        {
-            foreach (var animationCard in animationContentGroup.GetComponentsInChildren<AnimationCard>())
-                Destroy(animationCard.gameObject);
         }
 
         private void UpdateCharacterInfoUI()
