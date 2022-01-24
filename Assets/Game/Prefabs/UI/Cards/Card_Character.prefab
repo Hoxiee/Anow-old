@@ -67,7 +67,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: 21300000, guid: c2a6584f38f207a4e811ad415f85737e, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 0
   m_FillAmount: 1
@@ -323,7 +323,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   character:
     Id: 
-    <Icon>k__BackingField: {fileID: 0}
+    DataPackId: 
     Framerate: 5
     IconPath: 
     Data:
@@ -333,15 +333,14 @@ MonoBehaviour:
       Speed: 1
       Dash:
         Type: 0
-        Count: 3
+        Stamina: 0
         Length: 6
         Cooldown: 0.5
         Regen: 3
     Attack:
       Weapon: 0
       Damage: 5
-      Chain: 3
-      ChainCooldown: 1
+      Cooldown: 0
     Obtaining:
       Method: 0
       Currency: 0
@@ -352,5 +351,9 @@ MonoBehaviour:
       PortalLevel: 0
     Visual:
       Trail: 0
-      Color: FFFFFF
+      Color: {r: 0, g: 0, b: 0, a: 0}
+    Art: {fileID: 0}
+    CharacterPixelHeight: 0
+    CharacterHeight: 0
+    ArtPath: 
   iconImage: {fileID: 3745867257674887313}

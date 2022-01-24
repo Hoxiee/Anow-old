@@ -287,13 +287,13 @@ namespace Game.Scripts.Gameplay.Player.Character
         internal void FlipLeft()
         {
             Direction = CharacterDirection.Left;
-            _spriteRenderer.flipX = true;
+            _spriteRenderer.transform.localScale = new Vector3(-1, 1, 1);
         }
 
         internal void FlipRight()
         {
             Direction = CharacterDirection.Right;
-            _spriteRenderer.flipX = false;
+            _spriteRenderer.transform.localScale = new Vector3(1, 1, 1);
         }
 
         internal void StartTrail()

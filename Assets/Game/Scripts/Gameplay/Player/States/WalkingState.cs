@@ -39,14 +39,14 @@ namespace Game.Scripts.Gameplay.Player.States
             
             var velocity = Character.Input.actions["walk"].ReadValue<Vector2>();
             
+            Character.Rigidbody.velocity =
+                velocity * (GameConfig.DefaultSpeedModifier * Character.Stats.Data.Speed);
+            
             if (velocity.x > 0)
                 Character.FlipRight();
             else if (velocity.x < 0)
                 Character.FlipLeft();
-            
-            Character.Rigidbody.velocity =
-                velocity * GameConfig.DefaultSpeedModifier * Character.Stats.Data.Speed;
-            
+
             if (velocity.magnitude > 0) return;
 
             StateMachine.ChangeState(Character.StandingState);

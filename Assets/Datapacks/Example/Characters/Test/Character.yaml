@@ -1,0 +1,60 @@
+id: KakoyToChel
+art: art.png
+icon: icon.png
+
+data:
+    hp: 15
+    def: 10
+    def_regen: 5
+    speed: 1
+    dash:
+        type: Dash
+        stamina: 9
+        length: 4
+        cooldown: 0.3
+        regen: 3
+
+attack:
+    weapon: Sword
+    damage: 100
+    cooldown: 1.0
+
+obtaining:
+    method: Summon
+    materials:
+        - id: ExampleItem
+          count: 1
+    portal_level: 1
+
+visual:
+    trail: None
+    color: {r: 128, g: 37, b: 128, a: 255}
+
+# framerate: 5
+character_pixel_height: 30
+animations:
+    idle:
+        folder: Idle
+        offset:
+            - {x: 0, y: 0.2}
+    walk:
+        folder: Movement
+        offset:
+            - {x: -0.225, y: 0.2}
+    dash:
+        folder: Movement
+        offset:
+            - {x: 0, y: 0.2}
+    attack1:
+        folder: Attack
+        offset:
+            - {x: 0, y: 0.2}
+    # attack2:
+    #     folder: Attack
+    #     offset:
+    #         - {x: 0, y: 0}
+
+localization:
+    en:
+        name: Kakoy To Chel
+        description: "..."

@@ -35,7 +35,7 @@ namespace Game.Scripts.Gameplay.Player.Character.Trail
             shadowRenderer.transform.localPosition = spriteRenderer.transform.parent.localPosition;
             shadowRenderer.sprite = spriteRenderer.sprite;
             shadowRenderer.size = spriteRenderer.size;
-            shadowRenderer.flipX = spriteRenderer.flipX;
+            shadowRenderer.transform.localScale = spriteRenderer.transform.localScale;
             shadowRenderer.color = new Color(0.5f, 0.5f, 0.5f, 0.5f);
         }
     }
