@@ -30,10 +30,10 @@ namespace Game.Scripts.Core.Animator
 
             var path = Path.Combine(componentPath, "Animations");
 
+            path = string.IsNullOrEmpty(Folder) ? path : Path.Combine(path, Folder);
+
             if (!Directory.Exists(path))
                 return;
-
-            path = string.IsNullOrEmpty(Folder) ? path : Path.Combine(path, Folder);
 
             var regex = new Regex(@"^([a-zA-Z]{2,10}[1-8]?)_([[1-9]|[1-2][\d]|3[0-2]).png$");
             var frames = new DirectoryInfo(path).GetFiles("*.png")
