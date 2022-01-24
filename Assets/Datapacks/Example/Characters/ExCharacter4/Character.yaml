@@ -57,20 +57,26 @@ framerate: 5                    # [5-30] {5}
 character_height: 50            # Size in pixels {image height} (will be used for collider size)
 animations:
     idle:
-        folder: Idle            # Relative path to folder with animation frames from Animations folder
-        offset: {x: 0, y: 0}
+        folder: Idle
+        offset:
+            - {x: 0, y: 0}
     walk:
-        folder: Movement        # Relative path to folder with animation frames from Animations folder
-        offset: {x: 0, y: 0}
+        folder: Movement
+        offset:
+            - {x: 0, y: 0}
     dash:
-        folder: Movement        # Relative path to folder with animation frames from Animations folder
-        offset: {x: 0, y: 0}
+        folder: Movement
+        offset:
+            - {x: 0, y: 0}
     attack1:
-        folder: Attack          # Relative path to folder with animation frames from Animations folder
-        offset: {x: 1, y: 0}
+        folder: Attack
+        offset:
+            - {x: 1, y: 0}
     attack2:
-        folder: Attack          # Relative path to folder with animation frames from Animations folder
-        offset: {x: 0, y: 1}
+        folder: Attack
+        offset:
+            - {x: 0, y: 1}
+
 
 # If doesn't exist localization for current selected languge,
 # then will be used english localization.

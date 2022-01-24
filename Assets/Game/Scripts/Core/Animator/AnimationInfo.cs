@@ -13,14 +13,20 @@ namespace Game.Scripts.Core.Animator
     {
         public string Name { get; private set; }
         public string Folder { get; private set; }
-        public Vector2 Offset { get; private set; } = Vector2.zero;
-        public List<Sprite> Frames { get; private set; } = new List<Sprite>();
+        public List<Vector2> Offset { get; private set; }
+        public List<Sprite> Frames { get; private set; }
         public float Framerate { get; private set; } = GameConfig.DefaultFramerate;
 
         public void Init(string name, string componentPath, float framerate = 0)
         {
             Name = name;
             Framerate = Framerate;
+            
+            Offset ??= new List<Vector2>();
+            Frames ??= new List<Sprite>();
+
+            if (Frames == null)
+                return;
 
             var path = Path.Combine(componentPath, "Animations");
 
@@ -39,6 +45,28 @@ namespace Game.Scripts.Core.Animator
             foreach (var sprite in frames.Select(frame => SpriteLoader.TryLoadSprite(frame.FullName)))
             {
                 Frames.Add(sprite);
+            }
+
+            if (Offset.Count == Frames.Count) return;
+            
+            if (Offset.Count == 0)
+            {
+                for (var i = 0; i < Frames.Count; i++)
+                {
+                    Offset.Add(Vector2.zero);
+                }
+                return;
+            }
+
+            if (Offset.Count > Frames.Count)
+            {
+                Offset = Offset.Take(Frames.Count).ToList();
+                return;
+            }
+
+            for (var index = Offset.Count; index < Frames.Count; index++)
+            {
+                Offset.Add(Offset.Last());
             }
         }
     }

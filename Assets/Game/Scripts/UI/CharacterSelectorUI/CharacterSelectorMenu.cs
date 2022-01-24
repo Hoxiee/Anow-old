@@ -63,11 +63,6 @@ namespace Game.Scripts.UI.CharacterSelectorUI
             DestroyCharacterCards();
         }
 
-        public void SetAnimation(string newAnimation)
-        {
-            characterVisualizer.StartAnimation(newAnimation);
-        }
-
         public void SetCharacter(CharacterComponent character)
         {
             if (_character == character) return;

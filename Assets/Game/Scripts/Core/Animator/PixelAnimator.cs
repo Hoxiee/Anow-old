@@ -12,7 +12,7 @@ namespace Game.Scripts.Core.Animator
         private Dictionary<string, AnimationInfo> _animations;
         private int _currentFrameIndex;
         private float _framerate;
-        private bool _useImage;
+        private bool _isImage;
 
         private SpriteRenderer _spriteRenderer;
         private Image _image;
@@ -35,8 +35,8 @@ namespace Game.Scripts.Core.Animator
             _animations = animationFrames;
             _framerate = framerate;
 
-            _useImage = TryGetComponent(out Image _);
-            if (_useImage)
+            _isImage = TryGetComponent(out Image _);
+            if (_isImage)
                 _image = GetComponent<Image>();
             else
                 _spriteRenderer = GetComponent<SpriteRenderer>();
@@ -90,7 +90,7 @@ namespace Game.Scripts.Core.Animator
 
             if (_animations.ContainsKey(state) == false || _animations[state].Frames.Count < 1)
             {
-                if (_useImage == false && defaultSprite != null)
+                if (_isImage == false && defaultSprite != null)
                     _spriteRenderer.sprite = defaultSprite;
                 
                 AnimationChanged?.Invoke(CurrentState);
@@ -108,10 +108,15 @@ namespace Game.Scripts.Core.Animator
         {
             if (_animations.Count == 0) return;
 
-            if (_useImage)
+            if (_isImage)
                 _image.sprite = _animations[CurrentState].Frames[_currentFrameIndex];
             else
+            {
                 _spriteRenderer.sprite = _animations[CurrentState].Frames[_currentFrameIndex];
+                _spriteRenderer.transform.localPosition = _animations[CurrentState].Offset[_currentFrameIndex];
+
+                Debug.Log($"x: {_animations[CurrentState].Offset[_currentFrameIndex].x}, y: {_animations[CurrentState].Offset[_currentFrameIndex].y}");
+            }
 
             _currentFrameIndex = _currentFrameIndex >= _animations[CurrentState].Frames.Count - 1
                 ? 0

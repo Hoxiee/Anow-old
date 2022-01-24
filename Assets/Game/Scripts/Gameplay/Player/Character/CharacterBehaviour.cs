@@ -241,8 +241,7 @@ namespace Game.Scripts.Gameplay.Player.Character
             
             _spriteRenderer.size = 
                 character.Animations[state].Frames[0].rect.size / character.CharacterHeight * 2;
-            _spriteRenderer.transform.localPosition = character.Animations[state].Offset;
-            
+
             _spriteRenderer.transform.localPosition = new Vector2(
                 _spriteRenderer.transform.localPosition.x * (int)Direction,
                 _spriteRenderer.transform.localPosition.y);
