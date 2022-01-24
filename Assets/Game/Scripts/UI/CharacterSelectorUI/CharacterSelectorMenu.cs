@@ -20,10 +20,6 @@ namespace Game.Scripts.UI.CharacterSelectorUI
         [Header("Selector list")]
         [SerializeField] private GameObject characterContentGroup;
         [SerializeField] private GameObject characterCardPrefab;
-
-        [Header("Animation list")]
-        [SerializeField] private GameObject animationContentGroup;
-        [SerializeField] private GameObject animationCardPrefab;
         
         [Header("Character info")]
         [SerializeField] private Text characterNameText;
