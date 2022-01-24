@@ -37,10 +37,10 @@ animations:
         folder: Idle
         offset:
             - {x: 0, y: 0}
-    # walk:
-    #     folder: Movement
-    #     offset:
-    #         - {x: 0, y: 0}
+    walk:
+        folder: Movement
+        offset:
+            - {x: 0, y: 0}
     dash:
         folder: Movement
         offset:
