@@ -238,9 +238,11 @@ namespace Game.Scripts.Gameplay.Player.Character
         internal void StartAnimation(string state)
         {
             if (!_pixelAnimator.StartAnimation(state)) return;
+
+            Collider.size = new Vector2(Collider.size.x, character.CharacterHeight / 100);
             
             _spriteRenderer.size = 
-                character.Animations[state].Frames[0].rect.size / character.CharacterHeight * 2;
+                character.Animations[state].Frames[0].rect.size / character.CharacterPixelHeight * Collider.size.y;
 
             _spriteRenderer.transform.localPosition = new Vector2(
                 _spriteRenderer.transform.localPosition.x * (int)Direction,

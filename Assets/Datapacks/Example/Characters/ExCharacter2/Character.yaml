@@ -48,11 +48,6 @@ obtaining:
 #           count: 1
 #     portal_level: 1       # [1-3] {1}
 
-# Character visual config
-visual:
-    trail: Color    # [None, Color, Shadows] {None - no trail} # Trail type
-    color: {r: 128, g: 37, b: 128, a: 255}    # Trail color (in RGBA)
-
 # Player collider size - x:1, y:2 units.
 # Animation frames must be in Animations/ folder
 framerate: 5                    # [5-30] {5}

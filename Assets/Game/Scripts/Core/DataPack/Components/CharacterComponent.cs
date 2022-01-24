@@ -18,6 +18,7 @@ namespace Game.Scripts.Core.DataPack.Components
         public CharacterVisual Visual = new CharacterVisual();
 
         [YamlIgnore] public Sprite Art;
+        public float CharacterPixelHeight;
         public float CharacterHeight;
 
         [YamlMember(Alias = "art")]
@@ -50,11 +51,12 @@ namespace Game.Scripts.Core.DataPack.Components
                 NotLoaded(componentPath, $"Character doesn't contain {value} animations");
                 return;
             }
-
+            
             Data.Dash ??= new CharacterDash();
             Obtaining ??= new CharacterObtaining();
             Visual ??= new CharacterVisual();
-
+            
+            #region DATA
             if (Data.Hp < 1 || Data.Hp > 100)
             {
                 NotLoaded(componentPath, $"Character HP can not be less than 1 or more than 100");
@@ -79,11 +81,15 @@ namespace Game.Scripts.Core.DataPack.Components
                 Data.Dash.Cooldown = 0;
                 Data.Dash.Regen = 0;
             }
-            
-            // Attack section
-            
-            // Attack section
+            #endregion
 
+            #region ATTACK
+
+            
+
+            #endregion
+
+            #region OBTAINING
             Obtaining.Cost = Obtaining.Method != CharacterObtainingType.Recruitment || 
                 Obtaining.Cost < 10 ? 10 : Obtaining.Cost;
             
@@ -92,17 +98,26 @@ namespace Game.Scripts.Core.DataPack.Components
             
             Obtaining.PortalLevel = Obtaining.Method != CharacterObtainingType.Salvation || 
                 Obtaining.PortalLevel < 1 || Obtaining.PortalLevel > 3 ? 1 : Obtaining.PortalLevel;
+            #endregion
 
+            #region CHARACTER SIZE
+            CharacterHeight = CharacterHeight < 100 || CharacterHeight > 250 ? 200 : CharacterHeight;
+            
             var animationSizeY = Animations["idle"].Frames[0].rect.size.y;
-            CharacterHeight = CharacterHeight <= 0 || CharacterHeight > animationSizeY 
+            CharacterPixelHeight = CharacterPixelHeight <= 0 || CharacterPixelHeight > animationSizeY 
                 ? animationSizeY
-                : CharacterHeight;
+                : CharacterPixelHeight;
+            #endregion
 
+            #region VISUAL
             if (string.IsNullOrEmpty(ArtPath) == false)
             {
                 Art = SpriteLoader.TryLoadSprite(Path.Combine(absComponentPath, ArtPath));
             }
             IconPath = Icon != null ? IconPath : string.Empty;
+
+            Visual.Color = Visual.Trail == TrailType.Color ? Visual.Color : Color.white; 
+            #endregion
         }
 
         [System.Serializable]

@@ -1,3 +1,4 @@
+using Game.Scripts.Core.Animator;
 using Game.Scripts.Core.Settings;
 using Game.Scripts.Gameplay.Player.Character;
 using UnityEngine;
@@ -17,7 +18,9 @@ namespace Game.Scripts.Gameplay.Player.States
         {
             base.Enter();
 
-            Character.StartTrail();
+            if (Character.Stats.Visual.Trail == TrailType.Color)
+                Character.StartTrail();
+            
             Character.StartAnimation("dash");
 
             _direction = Character.Rigidbody.velocity.normalized.magnitude > 0
@@ -30,7 +33,9 @@ namespace Game.Scripts.Gameplay.Player.States
         {
             base.Exit();
 
-            Character.StopTrail();
+            if (Character.Stats.Visual.Trail == TrailType.Color)
+                Character.StopTrail();
+            
             Character.StopAnimation();
 
             Character.Dash();

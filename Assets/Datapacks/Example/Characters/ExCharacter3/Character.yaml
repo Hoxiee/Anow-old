@@ -54,7 +54,7 @@ obtaining:
 
 # Character visual config
 visual:
-    trail: Color    # [None, Color, Shadows] {None - no trail} # Trail type
+    trail: None    # [None, Color, Shadows] {None - no trail} # Trail type
     color: {r: 128, g: 37, b: 128, a: 255}    # Trail color (in RGBA)
 
 # Player collider size - x:1, y:2 units.

@@ -51,10 +51,7 @@ namespace Game.Scripts.Core.Animator
             
             if (Offset.Count == 0)
             {
-                for (var i = 0; i < Frames.Count; i++)
-                {
-                    Offset.Add(Vector2.zero);
-                }
+                Offset = Enumerable.Repeat(Vector2.zero, Frames.Count).ToList();
                 return;
             }
 
