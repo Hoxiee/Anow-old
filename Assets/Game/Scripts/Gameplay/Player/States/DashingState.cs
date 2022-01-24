@@ -18,9 +18,7 @@ namespace Game.Scripts.Gameplay.Player.States
         {
             base.Enter();
 
-            if (Character.Stats.Visual.Trail == TrailType.Color)
-                Character.StartTrail();
-            
+            Character.StartTrail();
             Character.StartAnimation("dash");
 
             _direction = Character.Rigidbody.velocity.normalized.magnitude > 0
@@ -33,9 +31,7 @@ namespace Game.Scripts.Gameplay.Player.States
         {
             base.Exit();
 
-            if (Character.Stats.Visual.Trail == TrailType.Color)
-                Character.StopTrail();
-            
+            Character.StopTrail();
             Character.StopAnimation();
 
             Character.Dash();

@@ -116,7 +116,13 @@ namespace Game.Scripts.Core.DataPack.Components
             }
             IconPath = Icon != null ? IconPath : string.Empty;
 
-            Visual.Color = Visual.Trail == TrailType.Color ? Visual.Color : Color.white; 
+            if (Visual.Color.r < 0 || Visual.Color.g < 0 || Visual.Color.b < 0 || Visual.Color.a < 0 ||
+                Visual.Color.r > 255 || Visual.Color.g > 255 || Visual.Color.b > 255 || Visual.Color.a > 255)
+            {
+                NotLoaded(componentPath, $"Color value can not be above more than 255 and less than 0");
+            }
+
+            Visual.Color /= 255f;
             #endregion
         }
 
@@ -172,7 +178,7 @@ namespace Game.Scripts.Core.DataPack.Components
             public TrailType Trail = TrailType.None;
             
             // color
-            public Color Color = Color.white;
+            public Color Color = Color.clear;
         }
 
         [System.Serializable]

@@ -12,12 +12,14 @@ namespace Game.Scripts.Gameplay.Player.Character
     public class CharacterBehaviour : MonoBehaviour, IDamageable
     {
         [SerializeField] private CharacterComponent character;
+        [Space]
+        [SerializeField] private Material trailColorMaterial;
         
         #region PRIVATE COMPONENTS
         private readonly StateMachine _stateMachine = new StateMachine();
         private SpriteRenderer _spriteRenderer;
         private PixelAnimator _pixelAnimator;
-        private TrailRenderer _trail;
+        private TrailRenderer _trailColor;
         #endregion
 
         #region ACTIONS
@@ -60,7 +62,6 @@ namespace Game.Scripts.Gameplay.Player.Character
         {
             _spriteRenderer = GetComponentInChildren<SpriteRenderer>();
             _pixelAnimator = GetComponentInChildren<PixelAnimator>();
-            _trail = GetComponent<TrailRenderer>();
 
             Interaction = GetComponentInChildren<InteractionHandler>();
             Collider = GetComponent<CapsuleCollider2D>();
@@ -129,6 +130,26 @@ namespace Game.Scripts.Gameplay.Player.Character
             Stamina = character.Data.Dash.Stamina;
             StaminaRegenCooldown = Stats.Data.Dash.Regen;
             DefRegenCooldown = Stats.Data.DefRegen;
+
+            switch (Stats.Visual.Trail)
+            {
+                case TrailType.None:
+                    break;
+                case TrailType.Color:
+                    _trailColor = gameObject.AddComponent<TrailRenderer>();
+                    _trailColor.emitting = false;
+                    _trailColor.sortingLayerName = "Player";
+                    _trailColor.material = trailColorMaterial;
+                    _trailColor.material.SetColor($"_EmissionColor", Stats.Visual.Color);
+                    _trailColor.material.color = Stats.Visual.Color;
+                    _trailColor.time = 0.1f;
+                    break;
+                case TrailType.Shadows:
+                    // TODO: Add shadows trail component
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException();
+            }
         }
 
         public void ApplyDamage(float damage)
@@ -266,8 +287,37 @@ namespace Game.Scripts.Gameplay.Player.Character
             _spriteRenderer.flipX = false;
         }
 
-        internal void StartTrail() => _trail.emitting = true;
-        internal void StopTrail() => _trail.emitting = false;
+        internal void StartTrail()
+        {
+            switch (Stats.Visual.Trail)
+            {
+                case TrailType.None:
+                    return;
+                case TrailType.Color:
+                    _trailColor.emitting = true;
+                    break;
+                case TrailType.Shadows:
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException();
+            }
+        }
+
+        internal void StopTrail()
+        {
+            switch (Stats.Visual.Trail)
+            {
+                case TrailType.None:
+                    return;
+                case TrailType.Color:
+                    _trailColor.emitting = false;
+                    break;
+                case TrailType.Shadows:
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException();
+            }
+        }
 
         internal enum CharacterDirection
         {
