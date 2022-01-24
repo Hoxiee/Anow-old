@@ -3,6 +3,7 @@ using System.Collections;
 using Game.Scripts.Core.Animator;
 using Game.Scripts.Core.DataPack.Components;
 using Game.Scripts.Gameplay.Entity;
+using Game.Scripts.Gameplay.Player.Character.Trail;
 using Game.Scripts.Gameplay.Player.States;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -15,12 +16,14 @@ namespace Game.Scripts.Gameplay.Player.Character
         [SerializeField] private CharacterComponent character;
         [Space]
         [SerializeField] private Material trailColorMaterial;
+        [SerializeField] private GameObject trailShadowPrefab;
         
         #region PRIVATE COMPONENTS
         private readonly StateMachine _stateMachine = new StateMachine();
         private SpriteRenderer _spriteRenderer;
         private PixelAnimator _pixelAnimator;
         private TrailRenderer _trailColor;
+        private ShadowTrail _trailShadow;
         #endregion
 
         #region ACTIONS
@@ -148,7 +151,10 @@ namespace Game.Scripts.Gameplay.Player.Character
                     _trailColor.time = 0.1f;
                     break;
                 case TrailType.Shadows:
-                    // TODO: Add shadows trail component
+                    _trailShadow = gameObject.AddComponent<ShadowTrail>();
+                    _trailShadow.emitting = false;
+                    _trailShadow.spriteRenderer = _spriteRenderer;
+                    _trailShadow.shadowPrefab = trailShadowPrefab;
                     break;
                 default:
                     throw new ArgumentOutOfRangeException();
@@ -300,6 +306,7 @@ namespace Game.Scripts.Gameplay.Player.Character
                     _trailColor.emitting = true;
                     break;
                 case TrailType.Shadows:
+                    _trailShadow.emitting = true;
                     break;
                 default:
                     throw new ArgumentOutOfRangeException();
@@ -316,6 +323,7 @@ namespace Game.Scripts.Gameplay.Player.Character
                     _trailColor.emitting = false;
                     break;
                 case TrailType.Shadows:
+                    _trailShadow.emitting = false;
                     break;
                 default:
                     throw new ArgumentOutOfRangeException();

@@ -244,6 +244,8 @@ MonoBehaviour:
     CharacterHeight: 0
     ArtPath: 
   trailColorMaterial: {fileID: 2100000, guid: 3db9329223d584945b3d0ddd637789c4, type: 2}
+  trailShadowPrefab: {fileID: 8467591062516488370, guid: 72b65ecbee27b0c4c8da5a4f563a01df,
+    type: 3}
 --- !u!114 &-6626513726612968173
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -355,7 +357,7 @@ Rigidbody2D:
   m_LinearDrag: 0
   m_AngularDrag: 0.05
   m_GravityScale: 0
-  m_Material: {fileID: 6200000, guid: 716d3b0a1190fad4ca229b8a10a3e61a, type: 2}
+  m_Material: {fileID: 0}
   m_Interpolate: 1
   m_SleepingMode: 1
   m_CollisionDetection: 0

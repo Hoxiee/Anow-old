@@ -27,7 +27,7 @@ obtaining:
     portal_level: 1
 
 visual:
-    trail: Color
+    trail: Shadows
     color: {r: 128, g: 37, b: 128, a: 255}
 
 framerate: 14

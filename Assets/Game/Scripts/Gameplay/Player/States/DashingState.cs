@@ -1,4 +1,3 @@
-using Game.Scripts.Core.Animator;
 using Game.Scripts.Core.Settings;
 using Game.Scripts.Gameplay.Player.Character;
 using UnityEngine;
@@ -7,7 +6,7 @@ namespace Game.Scripts.Gameplay.Player.States
 {
     public class DashingState : State
     {
-        private float _currentDashingTime;
+        private float _currentDashingTime = GameConfig.DefaultDashingTime;
         private Vector2 _direction;
         
         public DashingState(CharacterBehaviour character, StateMachine stateMachine) : base(character, stateMachine)
@@ -18,8 +17,8 @@ namespace Game.Scripts.Gameplay.Player.States
         {
             base.Enter();
 
-            Character.StartTrail();
             Character.StartAnimation("dash");
+            Character.StartTrail();
 
             _direction = Character.Rigidbody.velocity.normalized.magnitude > 0
                 ? Character.Rigidbody.velocity.normalized
@@ -31,8 +30,8 @@ namespace Game.Scripts.Gameplay.Player.States
         {
             base.Exit();
 
-            Character.StopTrail();
             Character.StopAnimation();
+            Character.StopTrail();
 
             Character.Dash();
         }
@@ -43,6 +42,8 @@ namespace Game.Scripts.Gameplay.Player.States
 
             switch (Character.Stats.Data.Dash.Type)
             {
+                case CharacterDashType.None:
+                    return;
                 case CharacterDashType.Dash:
                 {
                     Character.Rigidbody.MovePosition(Character.Rigidbody.position + _direction * _currentDashingTime);
@@ -59,11 +60,11 @@ namespace Game.Scripts.Gameplay.Player.States
                 }
             }
 
-            if ((_currentDashingTime += Time.fixedDeltaTime) < GameConfig.DefaultDashingTime) return;
-                    
-            _currentDashingTime = 0f;
-            Character.Rigidbody.velocity = Vector2.zero;
+            if ((_currentDashingTime -= Time.fixedDeltaTime) > 0) return;
             
+            _currentDashingTime = GameConfig.DefaultDashingTime;
+            Character.Rigidbody.velocity = Vector2.zero;
+
             StateMachine.ChangeState(Character.Input.actions["walk"].ReadValue<Vector2>().magnitude > 0
                 ? Character.WalkingState
                 : Character.StandingState);
