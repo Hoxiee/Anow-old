@@ -114,8 +114,6 @@ namespace Game.Scripts.Core.Animator
             {
                 _spriteRenderer.sprite = _animations[CurrentState].Frames[_currentFrameIndex];
                 _spriteRenderer.transform.localPosition = _animations[CurrentState].Offset[_currentFrameIndex];
-
-                Debug.Log($"x: {_animations[CurrentState].Offset[_currentFrameIndex].x}, y: {_animations[CurrentState].Offset[_currentFrameIndex].y}");
             }
 
             _currentFrameIndex = _currentFrameIndex >= _animations[CurrentState].Frames.Count - 1
