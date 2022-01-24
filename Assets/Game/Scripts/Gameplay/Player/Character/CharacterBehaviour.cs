@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using Game.Scripts.Core.Animator;
 using Game.Scripts.Core.DataPack.Components;
 using Game.Scripts.Gameplay.Entity;
@@ -142,6 +143,8 @@ namespace Game.Scripts.Gameplay.Player.Character
                     _trailColor.material = trailColorMaterial;
                     _trailColor.material.SetColor($"_EmissionColor", Stats.Visual.Color);
                     _trailColor.material.color = Stats.Visual.Color;
+                    _trailColor.widthMultiplier = 0.9f;
+                    _trailColor.sortingOrder = -1;
                     _trailColor.time = 0.1f;
                     break;
                 case TrailType.Shadows:
