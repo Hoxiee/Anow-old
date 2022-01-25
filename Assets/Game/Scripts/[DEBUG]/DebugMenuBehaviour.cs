@@ -33,9 +33,6 @@ namespace Game.Scripts
         [SerializeField] private Button buttonResetStamina;
         [SerializeField] private InputField inputFieldDamageCount;
 
-        [Header("Another components")]
-        [SerializeField] private DiscordBehaviour discord;
-
         private CharacterBehaviour _character;
 
         private void Start()
