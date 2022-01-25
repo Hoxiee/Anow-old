@@ -5424,7 +5424,6 @@ MonoBehaviour:
   characterStatesLabel: {fileID: 1623434179}
   buttonResetStamina: {fileID: 1587940870}
   inputFieldDamageCount: {fileID: 476427489}
-  discord: {fileID: 788552746}
 --- !u!1 &2006982945
 GameObject:
   m_ObjectHideFlags: 0
