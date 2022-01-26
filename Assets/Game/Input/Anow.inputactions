@@ -284,7 +284,7 @@
                 {
                     "name": "",
                     "id": "e8e338d1-cca0-4cab-a349-4f0647e76b63",
-                    "path": "<Gamepad>/leftTrigger",
+                    "path": "<Gamepad>/rightShoulder",
                     "interactions": "",
                     "processors": "",
                     "groups": "Gamepad;Joystick",
