@@ -16,6 +16,7 @@ components:
         - Characters/ExCharacter4/Character.yaml
         - Characters/OneStepFromEden/Character.yaml
         - Characters/Test/Character.yaml
+        - Characters/Test2/Char.yaml
     weapon_parts:
         - Parts/Weapon/Sword_Handle_1.yaml
         - Parts/Weapon/Sword_Blade_1.yaml

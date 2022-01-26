@@ -83,6 +83,13 @@ namespace Game.Scripts.Core.Animator
             AnimationStopped?.Invoke(CurrentState);
         }
 
+        internal void UpdateFlip()
+        {
+            var offset = _animations[CurrentState].Offset[_currentFrameIndex];
+            _spriteRenderer.transform.localPosition = 
+                new Vector2(offset.x * _spriteRenderer.transform.localScale.x, offset.y);
+        }
+        
         private bool SetState(string state)
         {
             CurrentState = string.Empty;
@@ -114,9 +121,7 @@ namespace Game.Scripts.Core.Animator
             {
                 _spriteRenderer.sprite = _animations[CurrentState].Frames[_currentFrameIndex];
                 
-                var offset = _animations[CurrentState].Offset[_currentFrameIndex];
-                _spriteRenderer.transform.localPosition = 
-                    new Vector2(offset.x * _spriteRenderer.transform.localScale.x, offset.y);
+                UpdateFlip();
             }
 
             _currentFrameIndex = _currentFrameIndex >= _animations[CurrentState].Frames.Count - 1

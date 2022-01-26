@@ -59,7 +59,7 @@ namespace Game.Scripts.Core.DataPack.Components
             #region DATA
             if (Data.Hp < 1 || Data.Hp > 100)
             {
-                NotLoaded(componentPath, $"Character HP can not be less than 1 or more than 100");
+                NotLoaded(componentPath, "Character HP can not be less than 1 or more than 100");
                 return;
             }
             
@@ -119,10 +119,11 @@ namespace Game.Scripts.Core.DataPack.Components
             if (Visual.Color.r < 0 || Visual.Color.g < 0 || Visual.Color.b < 0 || Visual.Color.a < 0 ||
                 Visual.Color.r > 255 || Visual.Color.g > 255 || Visual.Color.b > 255 || Visual.Color.a > 255)
             {
-                NotLoaded(componentPath, $"Color value can not be above more than 255 and less than 0");
+                NotLoaded(componentPath, "Color value can not be above more than 255 and less than 0");
             }
 
             Visual.Color /= 255f;
+            Visual.Width = Visual.Width < 0.1f && Visual.Width > 1f ? 0.9f : Visual.Width;
             #endregion
         }
 
@@ -179,6 +180,7 @@ namespace Game.Scripts.Core.DataPack.Components
             
             // color
             public Color Color = Color.clear;
+            public float Width = 0.9f;
         }
 
         [System.Serializable]

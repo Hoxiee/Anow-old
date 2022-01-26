@@ -44,7 +44,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 30141c7f2d03192409735b72720308cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  packStorage: {fileID: 11400000, guid: 1ddd6828ed6dc5a4c82c29f11e559fec, type: 2}
   characterPrefab: {fileID: 8714713381477010690, guid: 315a7f6856826f84791dd2b4392b19a9,
     type: 3}
   camera: {fileID: 0}
@@ -139,7 +138,7 @@ MonoBehaviour:
     m_ActionId: b5550244-7448-4376-9489-344d2220af13
     m_ActionName: UI/TrackedDeviceOrientation
   m_NeverAutoSwitchControlSchemes: 0
-  m_DefaultControlScheme: 
+  m_DefaultControlScheme: Gamepad
   m_DefaultActionMap: Player
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}

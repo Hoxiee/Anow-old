@@ -17,11 +17,11 @@ namespace Game.Scripts.Core.Animator
         public List<Sprite> Frames { get; private set; }
         public float Framerate { get; private set; } = GameConfig.DefaultFramerate;
 
-        public void Init(string name, string componentPath, float framerate = 0)
+        public void Init(string name, string componentPath)
         {
             Name = name;
             Framerate = Framerate;
-            
+
             Offset ??= new List<Vector2>();
             Frames ??= new List<Sprite>();
 
@@ -47,23 +47,24 @@ namespace Game.Scripts.Core.Animator
                 Frames.Add(sprite);
             }
 
-            if (Offset.Count == Frames.Count) return;
-            
-            if (Offset.Count == 0)
+            if (Offset.Count != Frames.Count)
             {
-                Offset = Enumerable.Repeat(Vector2.zero, Frames.Count).ToList();
-                return;
-            }
+                if (Offset.Count == 0)
+                {
+                    Offset = Enumerable.Repeat(Vector2.zero, Frames.Count).ToList();
+                    return;
+                }
 
-            if (Offset.Count > Frames.Count)
-            {
-                Offset = Offset.Take(Frames.Count).ToList();
-                return;
-            }
+                if (Offset.Count > Frames.Count)
+                {
+                    Offset = Offset.Take(Frames.Count).ToList();
+                    return;
+                }
 
-            for (var index = Offset.Count; index < Frames.Count; index++)
-            {
-                Offset.Add(Offset.Last());
+                for (var index = Offset.Count; index < Frames.Count; index++)
+                {
+                    Offset.Add(Offset.Last());
+                }
             }
         }
     }

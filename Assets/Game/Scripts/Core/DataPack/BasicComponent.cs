@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Game.Scripts.Core.Settings;
 using Game.Scripts.Core.Tools;
 using UnityEngine;
@@ -33,7 +34,7 @@ namespace Game.Scripts.Core.DataPack
 
             if (Id.Length < 3 || Id.Length > 48)
             {
-                NotLoaded(componentPath, $"ID out of range");
+                NotLoaded(componentPath, "ID out of range");
                 return;
             }
 
@@ -43,10 +44,10 @@ namespace Game.Scripts.Core.DataPack
             }
 
             Framerate = Framerate < 5 || Framerate > 14 ? 5f : Framerate;
-
+            
             if (Framerate < 5 || Framerate > 14)
             {
-                NotLoaded(componentPath, $"Framerate is incorrect, must be 5-14");
+                NotLoaded(componentPath, "Framerate is incorrect, must be 5-14");
                 return;
             }
             
@@ -67,7 +68,7 @@ namespace Game.Scripts.Core.DataPack
                     if (keyValuePair.Value.Frames.Count < 1)
                         zeroAnimationKeys.Add(keyValuePair.Key);
                 }
-
+            
                 foreach (var animationKey in zeroAnimationKeys)
                 {
                     Animations.Remove(animationKey);
@@ -83,6 +84,8 @@ namespace Game.Scripts.Core.DataPack
                 : Localization.ContainsKey(GameConfig.DefaultLanguage)
                   && Localization[GameConfig.DefaultLanguage].ContainsKey(key)
                 ? Localization[GameConfig.DefaultLanguage][key]
+                : Localization.Count > 0
+                ? Localization.First().Value[key]
                 : $"{DataPackId}:{Id}";
         }
 

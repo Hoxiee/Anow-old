@@ -170,7 +170,6 @@ GameObject:
   m_Component:
   - component: {fileID: 9120471609114542928}
   - component: {fileID: 8714713381477010690}
-  - component: {fileID: -6626513726612968173}
   - component: {fileID: 7209239935458576553}
   - component: {fileID: 230324256940085905}
   m_Layer: 0
@@ -239,6 +238,7 @@ MonoBehaviour:
     Visual:
       Trail: 0
       Color: {r: 1, g: 1, b: 1, a: 1}
+      Width: 0.9
     Art: {fileID: 0}
     CharacterPixelHeight: 0
     CharacterHeight: 0
@@ -246,101 +246,6 @@ MonoBehaviour:
   trailColorMaterial: {fileID: 2100000, guid: 3db9329223d584945b3d0ddd637789c4, type: 2}
   trailShadowPrefab: {fileID: 8467591062516488370, guid: 72b65ecbee27b0c4c8da5a4f563a01df,
     type: 3}
---- !u!114 &-6626513726612968173
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8609207829895993733}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Actions: {fileID: -944628639613478452, guid: 12bb2794b27ce104e931e5c20d337d64,
-    type: 3}
-  m_NotificationBehavior: 3
-  m_UIInputModule: {fileID: 0}
-  m_DeviceLostEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_DeviceRegainedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_ControlsChangedEvent:
-    m_PersistentCalls:
-      m_Calls: []
-  m_ActionEvents:
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 7a2452a7-ece8-4a05-8e48-2088d691fd7b
-    m_ActionName: Player/Walk[/Keyboard/w,/Keyboard/upArrow,/Keyboard/s,/Keyboard/downArrow,/Keyboard/a,/Keyboard/leftArrow,/Keyboard/d,/Keyboard/rightArrow]
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: e473b3f2-b3f9-491e-9005-333e75256e7e
-    m_ActionName: Player/Look[/Mouse/delta]
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: b4160cbc-12ee-478a-a31f-a8a9d7729822
-    m_ActionName: Player/Attack[/Mouse/leftButton]
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: ff65bfeb-cd7f-4c69-b7f7-b00b69b06a2a
-    m_ActionName: Player/Dash[/Keyboard/leftShift]
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 46aecf90-e55b-4c98-9eb1-e3eb4985fb69
-    m_ActionName: Player/Use[/Keyboard/f]
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 5dd7bb2b-2757-4e74-82ef-60ad4f6deb09
-    m_ActionName: Player/Skill[/Keyboard/e]
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: bb496141-c501-4af5-b768-8084d5bef3b5
-    m_ActionName: UI/Navigate[/Keyboard/w,/Keyboard/upArrow,/Keyboard/s,/Keyboard/downArrow,/Keyboard/a,/Keyboard/leftArrow,/Keyboard/d,/Keyboard/rightArrow]
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 40fdd90c-b1d2-45b7-9b05-8d07cd4b0730
-    m_ActionName: UI/Submit[/Keyboard/enter]
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 8a224eeb-bb2a-4520-946b-20d5ad5f741d
-    m_ActionName: UI/Cancel[/Keyboard/escape]
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 4b06f7f1-afa7-4c28-820e-e92d2e9edd98
-    m_ActionName: UI/Point[/Mouse/position]
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 143ab961-c0e0-4bbd-9424-e305e5b0d610
-    m_ActionName: UI/Click[/Mouse/leftButton]
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 6919f29e-38cf-4b63-aff0-08cd2a3635a6
-    m_ActionName: UI/ScrollWheel[/Mouse/scroll]
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: c7016e5a-7e43-4f59-873e-0f10dd6562c1
-    m_ActionName: UI/MiddleClick[/Mouse/middleButton]
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: b8a94ad8-8df5-43d5-8596-9a1eb68456e2
-    m_ActionName: UI/RightClick[/Mouse/rightButton]
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: 90254316-cad2-4fec-9393-50a7cd6ef0e7
-    m_ActionName: UI/TrackedDevicePosition
-  - m_PersistentCalls:
-      m_Calls: []
-    m_ActionId: b5550244-7448-4376-9489-344d2220af13
-    m_ActionName: UI/TrackedDeviceOrientation
-  m_NeverAutoSwitchControlSchemes: 0
-  m_DefaultControlScheme: 
-  m_DefaultActionMap: Player
-  m_SplitScreenIndex: -1
-  m_Camera: {fileID: 0}
 --- !u!50 &7209239935458576553
 Rigidbody2D:
   serializedVersion: 4
@@ -360,7 +265,7 @@ Rigidbody2D:
   m_Material: {fileID: 0}
   m_Interpolate: 1
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 4
 --- !u!70 &230324256940085905
 CapsuleCollider2D:

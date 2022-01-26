@@ -27,8 +27,9 @@ obtaining:
     portal_level: 1
 
 visual:
-    trail: None
-    color: {r: 128, g: 37, b: 128, a: 255}
+    trail: Color
+    color: {r: 32, g: 32, b: 32, a: 64}
+    width: 0.75
 
 # framerate: 5
 character_pixel_height: 30

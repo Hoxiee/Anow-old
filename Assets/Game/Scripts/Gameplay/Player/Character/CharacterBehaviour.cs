@@ -146,7 +146,7 @@ namespace Game.Scripts.Gameplay.Player.Character
                     _trailColor.material = trailColorMaterial;
                     _trailColor.material.SetColor($"_EmissionColor", Stats.Visual.Color);
                     _trailColor.material.color = Stats.Visual.Color;
-                    _trailColor.widthMultiplier = 0.9f;
+                    _trailColor.widthMultiplier = Stats.Visual.Width;
                     _trailColor.sortingOrder = -1;
                     _trailColor.time = 0.1f;
                     break;
@@ -288,12 +288,14 @@ namespace Game.Scripts.Gameplay.Player.Character
         {
             Direction = CharacterDirection.Left;
             _spriteRenderer.transform.localScale = new Vector3(-1, 1, 1);
+            _pixelAnimator.UpdateFlip();
         }
 
         internal void FlipRight()
         {
             Direction = CharacterDirection.Right;
             _spriteRenderer.transform.localScale = new Vector3(1, 1, 1);
+            _pixelAnimator.UpdateFlip();
         }
 
         internal void StartTrail()
