@@ -13,7 +13,7 @@ namespace Game.Scripts.Gameplay.Player.States
             base.Enter();
             
             Character.StartAnimation("attack1");
-            
+
             StateMachine.ChangeState(StateMachine.PreviousState);
         }
 

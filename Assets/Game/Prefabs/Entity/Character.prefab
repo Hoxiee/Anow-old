@@ -243,6 +243,8 @@ MonoBehaviour:
     CharacterPixelHeight: 0
     CharacterHeight: 0
     ArtPath: 
+  triggerPrefab: {fileID: 7822862208119475568, guid: 7ae4c59bb215bf64fbdb179cf15b8455,
+    type: 3}
   trailColorMaterial: {fileID: 2100000, guid: 3db9329223d584945b3d0ddd637789c4, type: 2}
   trailShadowPrefab: {fileID: 8467591062516488370, guid: 72b65ecbee27b0c4c8da5a4f563a01df,
     type: 3}

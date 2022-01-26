@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using Game.Scripts.Core.Animator;
 using Game.Scripts.Core.DataPack.Components;
 using Game.Scripts.Gameplay.Entity;
@@ -15,11 +14,14 @@ namespace Game.Scripts.Gameplay.Player.Character
     {
         [SerializeField] private CharacterComponent character;
         [Space]
+        [SerializeField] private BoxCollider2D triggerPrefab;
+        [Space]
         [SerializeField] private Material trailColorMaterial;
         [SerializeField] private GameObject trailShadowPrefab;
         
         #region PRIVATE COMPONENTS
         private readonly StateMachine _stateMachine = new StateMachine();
+        private BoxCollider2D _attackTrigger;
         private SpriteRenderer _spriteRenderer;
         private PixelAnimator _pixelAnimator;
         private TrailRenderer _trailColor;
@@ -134,6 +136,8 @@ namespace Game.Scripts.Gameplay.Player.Character
             Stamina = character.Data.Dash.Stamina;
             StaminaRegenCooldown = Stats.Data.Dash.Regen;
             DefRegenCooldown = Stats.Data.DefRegen;
+
+            _attackTrigger = Instantiate(triggerPrefab, transform.position, Quaternion.identity, transform);
 
             switch (Stats.Visual.Trail)
             {
@@ -265,6 +269,12 @@ namespace Game.Scripts.Gameplay.Player.Character
             return _stateMachine.PreviousState;
         }
 
+        internal void UpdateAttackTrigger(Vector2 trigger, Vector2 offset)
+        {
+            _attackTrigger.size = trigger;
+            _attackTrigger.transform.localPosition = offset;
+        }
+
         internal void StartAnimation(string state)
         {
             if (!_pixelAnimator.StartAnimation(state)) return;
@@ -287,15 +297,13 @@ namespace Game.Scripts.Gameplay.Player.Character
         internal void FlipLeft()
         {
             Direction = CharacterDirection.Left;
-            _spriteRenderer.transform.localScale = new Vector3(-1, 1, 1);
-            _pixelAnimator.UpdateFlip();
+            transform.localScale = new Vector3(-1, 1, 1);
         }
 
         internal void FlipRight()
         {
             Direction = CharacterDirection.Right;
-            _spriteRenderer.transform.localScale = new Vector3(1, 1, 1);
-            _pixelAnimator.UpdateFlip();
+            transform.localScale = new Vector3(1, 1, 1);
         }
 
         internal void StartTrail()

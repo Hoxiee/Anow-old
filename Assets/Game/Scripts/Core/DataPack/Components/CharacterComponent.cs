@@ -83,12 +83,6 @@ namespace Game.Scripts.Core.DataPack.Components
             }
             #endregion
 
-            #region ATTACK
-
-            
-
-            #endregion
-
             #region OBTAINING
             Obtaining.Cost = Obtaining.Method != CharacterObtainingType.Recruitment || 
                 Obtaining.Cost < 10 ? 10 : Obtaining.Cost;
@@ -108,6 +102,30 @@ namespace Game.Scripts.Core.DataPack.Components
                 ? animationSizeY
                 : CharacterPixelHeight;
             #endregion
+            
+            #region ATTACK
+            foreach (var keyValuePair in Attack.Chain)
+            {
+                if (!Animations.ContainsKey(keyValuePair.Key.ToString().ToLower()))
+                {
+                    NotLoaded(componentPath, $"{keyValuePair.Key.ToString().ToLower()} has no animation");
+                    return;
+                }
+
+                if (keyValuePair.Value.Frame > Animations[keyValuePair.Key.ToString().ToLower()].Frames.Count ||
+                    keyValuePair.Value.Frame < 1)
+                {
+                    NotLoaded(componentPath,
+                        $"{keyValuePair.Key.ToString().ToLower()} does not contain frame number {keyValuePair.Value.Frame}");
+                }
+
+                if (keyValuePair.Value.Trigger.y == 0)
+                {
+                    Attack.Chain[keyValuePair.Key].Trigger =
+                        new Vector2(keyValuePair.Value.Trigger.x, CharacterHeight / 100);
+                }
+            }
+            #endregion
 
             #region VISUAL
             if (string.IsNullOrEmpty(ArtPath) == false)
@@ -120,6 +138,7 @@ namespace Game.Scripts.Core.DataPack.Components
                 Visual.Color.r > 255 || Visual.Color.g > 255 || Visual.Color.b > 255 || Visual.Color.a > 255)
             {
                 NotLoaded(componentPath, "Color value can not be above more than 255 and less than 0");
+                return;
             }
 
             Visual.Color /= 255f;
@@ -143,6 +162,7 @@ namespace Game.Scripts.Core.DataPack.Components
             public WeaponType Weapon;
             public float Damage;
             public float Cooldown;
+            public Dictionary<AttackNumber, AttackTrigger> Chain = new Dictionary<AttackNumber, AttackTrigger>();
         }
 
         [System.Serializable]
@@ -184,10 +204,29 @@ namespace Game.Scripts.Core.DataPack.Components
         }
 
         [System.Serializable]
+        public class AttackTrigger
+        {
+            public int Frame;
+            public Vector2 Trigger;
+            [YamlMember(Alias = "trigger_offset")]
+            public Vector2 Offset;
+        }
+
+        [System.Serializable]
         public class Material
         {
             public string Id;
             public int Count = 1;
+        }
+
+        public enum AttackNumber
+        {
+            Attack1,
+            Attack2,
+            Attack3,
+            Attack4,
+            Attack5,
+            Attack6
         }
     }
 }
