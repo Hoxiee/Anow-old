@@ -54,8 +54,3 @@ animations:
     #     folder: Attack
     #     offset:
     #         - {x: 0, y: 0}
-
-localization:
-    en:
-        name: Kakoy To Chel
-        description: "..."
