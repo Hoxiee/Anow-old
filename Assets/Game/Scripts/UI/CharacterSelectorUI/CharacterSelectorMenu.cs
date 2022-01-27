@@ -124,10 +124,19 @@ namespace Game.Scripts.UI.CharacterSelectorUI
                     $"dash cooldown: <color=orange>{_character.Data.Dash.Cooldown:F1}</color>s";
             characterDataText.text = characterData;
 
-            characterWeaponDataText.text =
+            var characterWeapon =
                 $"weapon: <color=red>{_character.Attack.Weapon}</color>\n" +
-                $"damage: <color=lime>{_character.Attack.Damage}</color>\n" +
-                $"cooldown: <color=orange>{_character.Attack.Cooldown:F1}</color>s";
+                $"cooldown: <color=orange>{_character.Attack.Cooldown:F1}</color>s\n";
+
+            characterWeapon += "damage: <color=lime>[";
+            foreach (var sequence in _character.Attack.Sequence.Values)
+            {
+                characterWeapon += $"{sequence.Damage},";
+            }
+            characterWeapon += "]</color>\n";
+
+            characterWeaponDataText.text = characterWeapon;
+
             #endregion
         }
     }

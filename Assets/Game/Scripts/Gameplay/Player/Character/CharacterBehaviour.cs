@@ -14,16 +14,14 @@ namespace Game.Scripts.Gameplay.Player.Character
     {
         [SerializeField] private CharacterComponent character;
         [Space]
-        [SerializeField] private BoxCollider2D triggerPrefab;
+        [SerializeField] private AttackBehaviour attackPrefab;
         [Space]
         [SerializeField] private Material trailColorMaterial;
         [SerializeField] private GameObject trailShadowPrefab;
-        
+
         #region PRIVATE COMPONENTS
         private readonly StateMachine _stateMachine = new StateMachine();
-        private BoxCollider2D _attackTrigger;
         private SpriteRenderer _spriteRenderer;
-        private PixelAnimator _pixelAnimator;
         private TrailRenderer _trailColor;
         private ShadowTrail _trailShadow;
         #endregion
@@ -36,7 +34,9 @@ namespace Game.Scripts.Gameplay.Player.Character
         #region INTERNAL COMPONENTS
         internal CharacterComponent Stats => character;
         
+        internal AttackBehaviour AttackBehaviour { get; private set; }
         internal InteractionHandler Interaction { get; private set; }
+        internal PixelAnimator PixelAnimator { get; private set; }
         internal CapsuleCollider2D Collider { get; private set; }
         internal Rigidbody2D Rigidbody { get; private set; }
         internal PlayerInput Input { get; private set; }
@@ -49,7 +49,6 @@ namespace Game.Scripts.Gameplay.Player.Character
         internal float DefRegenCooldown { get; private set; }
         internal float Stamina { get; private set; }
         internal float StaminaRegenCooldown { get; private set; }
-        internal float AttackChainCooldown { get; private set; }
         #endregion
 
         #region STATES
@@ -67,8 +66,9 @@ namespace Game.Scripts.Gameplay.Player.Character
         private void Awake()
         {
             _spriteRenderer = GetComponentInChildren<SpriteRenderer>();
-            _pixelAnimator = GetComponentInChildren<PixelAnimator>();
+            PixelAnimator = GetComponentInChildren<PixelAnimator>();
 
+            AttackBehaviour = GetComponentInChildren<AttackBehaviour>();
             Interaction = GetComponentInChildren<InteractionHandler>();
             Collider = GetComponent<CapsuleCollider2D>();
             Rigidbody = GetComponent<Rigidbody2D>();
@@ -82,7 +82,7 @@ namespace Game.Scripts.Gameplay.Player.Character
             StandingState = new StandingState(this, _stateMachine);
             WalkingState = new WalkingState(this, _stateMachine);
 
-            _pixelAnimator.Init(character.Animations, character.Framerate);
+            PixelAnimator.Init(character.Animations, character.Framerate);
             _stateMachine.Init(StandingState);
             
             OnStatsChanged?.Invoke();
@@ -136,8 +136,6 @@ namespace Game.Scripts.Gameplay.Player.Character
             Stamina = character.Data.Dash.Stamina;
             StaminaRegenCooldown = Stats.Data.Dash.Regen;
             DefRegenCooldown = Stats.Data.DefRegen;
-
-            _attackTrigger = Instantiate(triggerPrefab, transform.position, Quaternion.identity, transform);
 
             switch (Stats.Visual.Trail)
             {
@@ -269,15 +267,9 @@ namespace Game.Scripts.Gameplay.Player.Character
             return _stateMachine.PreviousState;
         }
 
-        internal void UpdateAttackTrigger(Vector2 trigger, Vector2 offset)
-        {
-            _attackTrigger.size = trigger;
-            _attackTrigger.transform.localPosition = offset;
-        }
-
         internal void StartAnimation(string state)
         {
-            if (!_pixelAnimator.StartAnimation(state)) return;
+            if (!PixelAnimator.StartAnimation(state)) return;
 
             Collider.size = new Vector2(Collider.size.x, character.CharacterHeight / 100);
             
@@ -291,7 +283,7 @@ namespace Game.Scripts.Gameplay.Player.Character
 
         internal void StopAnimation()
         {
-            _pixelAnimator.StopAnimation();
+            PixelAnimator.StopAnimation();
         }
 
         internal void FlipLeft()

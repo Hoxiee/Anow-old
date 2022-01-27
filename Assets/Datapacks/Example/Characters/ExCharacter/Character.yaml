@@ -28,8 +28,18 @@ data:
 # Important for declaration
 attack:
     weapon: Staff           # [Gauntlet, Sword, Spear, Staff]
-    damage: 10              # [1-100] {5} # Attack power
     cooldown: 1.0           # [0.1-2.0] {1.0} # Cooldown with attack chains
+    sequence:                  # attack[1-6] # Attacks in sequence
+        attack1:
+            damage: 10              # [1-100] {5} # Attack power
+            frame: 1                # [1-lastFrame] # Frame where the damage is done
+            trigger: {x: 2, y: 2}   # Trigger size. If y is 0, then will be used character height
+            trigger_offset: {x: 0.8, y: 0}  # Trigger offset from center
+        attack2:
+            damage: 14              # [1-100] {5} # Attack power
+            frame: 1                # [1-lastFrame] # Frame where the damage is done
+            trigger: {x: 2, y: 2}   # Trigger size. If y is 0, then will be used character height
+            trigger_offset: {x: 0.8, y: 0}  # Trigger offset from center
 
 # OBTAINING TYPE: Free for start
 obtaining:

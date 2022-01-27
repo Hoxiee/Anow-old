@@ -14,8 +14,13 @@ data:
     
 attack:
     weapon: Staff
-    damage: 100
     cooldown: 1.0
+    sequence:
+        attack1:
+            damage: 100
+            frame: 1
+            trigger: {x: 0.65, y: 0} # if y is 0, then will be used character height
+            trigger_offset: {x: 0.8, y: 0}
 
 obtaining:
     method: FreeForStart

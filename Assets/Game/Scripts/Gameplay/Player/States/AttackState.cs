@@ -1,4 +1,5 @@
-﻿using Game.Scripts.Gameplay.Player.Character;
+﻿using Game.Scripts.Core.DataPack.Components;
+using Game.Scripts.Gameplay.Player.Character;
 
 namespace Game.Scripts.Gameplay.Player.States
 {
@@ -13,15 +14,22 @@ namespace Game.Scripts.Gameplay.Player.States
             base.Enter();
             
             Character.StartAnimation("attack1");
+            
+            Character.AttackBehaviour.Attack(Character.Stats.Attack.Sequence[CharacterComponent.AttackNumber.Attack1].Damage);
 
-            StateMachine.ChangeState(StateMachine.PreviousState);
+            Character.PixelAnimator.AnimationFinished += OnAnimationFinished;
         }
 
         internal override void Exit()
         {
             base.Exit();
             
-            
+            Character.PixelAnimator.AnimationFinished -= OnAnimationFinished;
+        }
+
+        private void OnAnimationFinished()
+        {
+            StateMachine.ChangeState(Character.StandingState);
         }
     }
 }

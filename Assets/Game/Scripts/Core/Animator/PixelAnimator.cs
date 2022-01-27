@@ -17,6 +17,7 @@ namespace Game.Scripts.Core.Animator
         private SpriteRenderer _spriteRenderer;
         private Image _image;
 
+        internal Action AnimationFinished;
         internal Action<string> AnimationStarted, AnimationChanged, AnimationStopped;
         internal string CurrentState { get; private set; } = string.Empty;
 
@@ -120,6 +121,9 @@ namespace Game.Scripts.Core.Animator
             _currentFrameIndex = _currentFrameIndex >= _animations[CurrentState].Frames.Count - 1
                 ? 0
                 : _currentFrameIndex + 1;
+            
+            if (_currentFrameIndex == 0)
+                AnimationFinished?.Invoke();
         }
     }
 }

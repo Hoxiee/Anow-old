@@ -104,7 +104,7 @@ namespace Game.Scripts.Core.DataPack.Components
             #endregion
             
             #region ATTACK
-            foreach (var keyValuePair in Attack.Chain)
+            foreach (var keyValuePair in Attack.Sequence)
             {
                 if (!Animations.ContainsKey(keyValuePair.Key.ToString().ToLower()))
                 {
@@ -121,7 +121,7 @@ namespace Game.Scripts.Core.DataPack.Components
 
                 if (keyValuePair.Value.Trigger.y == 0)
                 {
-                    Attack.Chain[keyValuePair.Key].Trigger =
+                    Attack.Sequence[keyValuePair.Key].Trigger =
                         new Vector2(keyValuePair.Value.Trigger.x, CharacterHeight / 100);
                 }
             }
@@ -160,9 +160,8 @@ namespace Game.Scripts.Core.DataPack.Components
         public class CharacterAttack
         {
             public WeaponType Weapon;
-            public float Damage;
             public float Cooldown;
-            public Dictionary<AttackNumber, AttackTrigger> Chain = new Dictionary<AttackNumber, AttackTrigger>();
+            public Dictionary<AttackNumber, AttackTrigger> Sequence = new Dictionary<AttackNumber, AttackTrigger>();
         }
 
         [System.Serializable]
@@ -206,6 +205,7 @@ namespace Game.Scripts.Core.DataPack.Components
         [System.Serializable]
         public class AttackTrigger
         {
+            public int Damage;
             public int Frame;
             public Vector2 Trigger;
             [YamlMember(Alias = "trigger_offset")]
