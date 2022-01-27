@@ -43,7 +43,7 @@ namespace Game.Scripts.Gameplay.Player
 
         private void OnTriggerEnter2D(Collider2D col)
         {
-            if (!col.TryGetComponent(typeof(IInteractable), out _)) return;
+            if (!col.TryGetComponent<IInteractable>(out _)) return;
 
             if (nearestObjects.Contains(col.gameObject)) return;
 
@@ -52,7 +52,7 @@ namespace Game.Scripts.Gameplay.Player
 
         private void OnTriggerExit2D(Collider2D col)
         {
-            if (!col.TryGetComponent(typeof(IInteractable), out _)) return;
+            if (!col.TryGetComponent<IInteractable>(out _)) return;
 
             nearestObjects.Remove(col.gameObject);
         }
