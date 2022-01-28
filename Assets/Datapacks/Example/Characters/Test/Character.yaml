@@ -10,7 +10,7 @@ data:
     dash:
         type: Dash
         stamina: 9
-        length: 4
+        length: 5
         cooldown: 0.3
         regen: 3
 
@@ -45,7 +45,7 @@ obtaining:
     portal_level: 1
 
 visual:
-    trail: Color
+    trail: None
     color: {r: 32, g: 32, b: 32, a: 64}
     width: 0.75
 
@@ -63,6 +63,10 @@ animations:
             - {x: -0.225, y: 0.2}
     dash:
         folder: Movement
+        offset:
+            - {x: 0, y: 0.2}
+    die:
+        folder: Die
         offset:
             - {x: 0, y: 0.2}
     attack1:

@@ -189,14 +189,26 @@ namespace Game.Scripts
         public void HealCharacter()
         {
             if (_character.Hp >= _character.Stats.Data.Hp && _character.Def >= _character.Stats.Data.Def) return;
+
+            var isResurrected = false;
             
-            if (logging)
+            if (_character.Hp <= 0)
             {
-                Debug.Log($"The character was <color=orange>healed</color>");
+                _character.Resurrect();
+                isResurrected = true;
             }
 
-            _character.ResetDef();
-            _character.Heal();
+            if (isResurrected == false)
+            {
+                _character.ResetDef();
+                _character.Heal();
+            }
+
+            if (logging)
+            {
+                var value = isResurrected ? "resurrected" : "healed";
+                Debug.Log($"The character was <color=orange>{value}</color>");
+            }
         }
 
         public void ResetStamina()

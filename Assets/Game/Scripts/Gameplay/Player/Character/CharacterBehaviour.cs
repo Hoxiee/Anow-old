@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using Game.Scripts.Core.Animator;
 using Game.Scripts.Core.DataPack.Components;
 using Game.Scripts.Gameplay.Entity;
@@ -28,7 +29,7 @@ namespace Game.Scripts.Gameplay.Player.Character
 
         #region ACTIONS
         internal Action OnStatsChanged;
-        internal Action OnDeath;
+        internal Action OnDeath, OnResurrected;
         #endregion
 
         #region INTERNAL COMPONENTS
@@ -52,10 +53,11 @@ namespace Game.Scripts.Gameplay.Player.Character
         #endregion
 
         #region STATES
-        internal State StandingState { get; private set; }
         internal State AttackState { get; private set; }
         internal State DashingState { get; private set; }
+        internal State DeathState { get; private set; }
         internal State InteractState { get; private set; }
+        internal State StandingState { get; private set; }
         internal State WalkingState { get; private set; }
         #endregion
         
@@ -78,6 +80,7 @@ namespace Game.Scripts.Gameplay.Player.Character
         {
             AttackState = new AttackState(this, _stateMachine);
             DashingState = new DashingState(this, _stateMachine);
+            DeathState = new DeathState(this, _stateMachine);
             InteractState = new InteractState(this, _stateMachine);
             StandingState = new StandingState(this, _stateMachine);
             WalkingState = new WalkingState(this, _stateMachine);
@@ -112,7 +115,7 @@ namespace Game.Scripts.Gameplay.Player.Character
                 }
             }
             
-            if (Stats.Data.Dash.Regen > 0 && Stats.Data.Dash.Stamina > 0 && Stamina < Stats.Data.Dash.Stamina)
+            if (Hp > 0 && Stats.Data.Dash.Regen > 0 && Stats.Data.Dash.Stamina > 0 && Stamina < Stats.Data.Dash.Stamina)
             {
                 if ((StaminaRegenCooldown -= Time.fixedDeltaTime) <= 0)
                 {
@@ -200,7 +203,7 @@ namespace Game.Scripts.Gameplay.Player.Character
                 if (Hp <= 0)
                 {
                     Hp = 0;
-                    OnDeath?.Invoke();
+                    Death();
                 }
             }
 
@@ -214,13 +217,31 @@ namespace Game.Scripts.Gameplay.Player.Character
                    _cooldownBetweenDash <= 0;
         }
 
-        public void Dash()
+        public void UseStamina()
         {
             Stamina -= 1;
             StaminaRegenCooldown = Stats.Data.Dash.Regen;
             _cooldownBetweenDash = Stats.Data.Dash.Cooldown;
             
             OnStatsChanged?.Invoke();
+        }
+
+        private void Death()
+        {
+            _stateMachine.ChangeState(DeathState);
+
+            OnDeath?.Invoke();
+        }
+
+        public void Resurrect()
+        {
+            if (_stateMachine.CurrentState == DeathState)
+            {
+                Heal();
+                ResetDef();
+                ResetStamina();
+                OnResurrected?.Invoke();
+            }
         }
 
         public void Heal()
@@ -232,7 +253,7 @@ namespace Game.Scripts.Gameplay.Player.Character
 
         public void Heal(int count)
         {
-            if (!(Hp < Stats.Data.Hp)) return;
+            if (Hp >= Stats.Data.Hp) return;
             
             if (Stats.Data.Hp - Hp < count)
                 Hp += count;
@@ -267,9 +288,9 @@ namespace Game.Scripts.Gameplay.Player.Character
             return _stateMachine.PreviousState;
         }
 
-        internal void StartAnimation(string state)
+        internal void StartAnimation(string state, bool repeat = true)
         {
-            if (!PixelAnimator.StartAnimation(state)) return;
+            if (!PixelAnimator.StartAnimation(state, repeat)) return;
 
             Collider.size = new Vector2(Collider.size.x, character.CharacterHeight / 100);
             

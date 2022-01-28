@@ -13,6 +13,7 @@ namespace Game.Scripts.Core.Animator
         private int _currentFrameIndex;
         private float _framerate;
         private bool _isImage;
+        private bool _isRepeated;
 
         private SpriteRenderer _spriteRenderer;
         private Image _image;
@@ -75,12 +76,13 @@ namespace Game.Scripts.Core.Animator
                 InvokeRepeating(nameof(Animate), 0, 1.0f / _framerate);
         }
 
-        internal bool StartAnimation(string state)
+        internal bool StartAnimation(string state, bool repeated = true)
         {
             _currentFrameIndex = 0;
+            _isRepeated = repeated;
             
             StopAnimation();
-            if (!SetState(state)) return false;
+            if (SetState(state) == false) return false;
             ContinueAnimation();
             
             AnimationStarted?.Invoke(CurrentState);
@@ -136,7 +138,12 @@ namespace Game.Scripts.Core.Animator
                 : _currentFrameIndex + 1;
 
             if (_currentFrameIndex == 0)
+            {
+                if (_isRepeated == false)
+                    StopAnimation();
+                    
                 AnimationFinished?.Invoke();
+            }
         }
     }
 }
