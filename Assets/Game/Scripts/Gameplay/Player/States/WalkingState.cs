@@ -54,6 +54,7 @@ namespace Game.Scripts.Gameplay.Player.States
 
         private void OnAttack(InputAction.CallbackContext context)
         {
+            Character.Rigidbody.velocity = Vector2.zero;
             StateMachine.ChangeState(Character.AttackState);
         }
 

@@ -210,6 +210,8 @@ namespace Game.Scripts.Core.DataPack.Components
             public Vector2 Trigger;
             [YamlMember(Alias = "trigger_offset")]
             public Vector2 Offset;
+            [YamlMember(Alias = "trigger_rotation")]
+            public Vector2 Rotation;
         }
 
         [System.Serializable]

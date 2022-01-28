@@ -8,6 +8,8 @@ namespace Game.Scripts.Gameplay.Player.States
     public class AttackState : State
     {
         private CharacterComponent.AttackNumber _attackSequence;
+        private bool _inAttackProcess;
+        private float _delta;
         
         public AttackState(CharacterBehaviour character, StateMachine stateMachine) : base(character, stateMachine)
         {
@@ -17,7 +19,9 @@ namespace Game.Scripts.Gameplay.Player.States
         {
             base.Enter();
             
-            Character.StartAnimation(_attackSequence.ToString().ToLower());
+            Attack();
+
+            _inAttackProcess = false;
 
             Character.Input.actions["attack"].started += OnAttack;
             Character.PixelAnimator.FrameChanged += OnFrameChanged;
@@ -33,11 +37,30 @@ namespace Game.Scripts.Gameplay.Player.States
             Character.PixelAnimator.AnimationFinished -= OnAnimationFinished;
         }
 
+        internal override void Update()
+        {
+            base.Update();
+
+            _delta += Time.deltaTime;
+        }
+
+        private void Attack()
+        {
+            _inAttackProcess = false;
+            
+            Character.AttackBehaviour.UpdateTrigger(
+                Character.Stats.Attack.Sequence[_attackSequence].Trigger,
+                Character.Stats.Attack.Sequence[_attackSequence].Offset,
+                Character.Stats.Attack.Sequence[_attackSequence].Rotation);
+            
+            Character.StartAnimation(_attackSequence.ToString().ToLower());
+        }
+
         private void OnAttack(InputAction.CallbackContext context)
         {
-            
+            _inAttackProcess = _delta >= Character.PixelAnimator.GetAnimationDuration() * 0.75f;
         }
-        
+
         private void OnFrameChanged(int frame)
         {
             if (frame == Character.Stats.Attack.Sequence[_attackSequence].Frame - 1)
@@ -51,8 +74,11 @@ namespace Game.Scripts.Gameplay.Player.States
             _attackSequence = Character.Stats.Attack.Sequence.Count - 1 > (int)_attackSequence
                 ? _attackSequence + 1
                 : 0;
-            
-            StateMachine.ChangeState(StateMachine.PreviousState);
+
+            if (_inAttackProcess)
+                Attack();
+            else
+                StateMachine.ChangeState(StateMachine.PreviousState);
         }
     }
 }

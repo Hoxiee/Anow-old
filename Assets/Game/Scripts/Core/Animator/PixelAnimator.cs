@@ -44,12 +44,12 @@ namespace Game.Scripts.Core.Animator
                 _spriteRenderer = GetComponent<SpriteRenderer>();
         }
 
-        internal int GetCurrentAnimationLength()
+        internal int GetAnimationLength()
         {
             return _animations[CurrentState].Frames.Count;
         }
 
-        internal float GetCurrentAnimationDuration()
+        internal float GetAnimationDuration()
         {
             return _animations[CurrentState].Frames.Count / _framerate;
         }
@@ -59,14 +59,14 @@ namespace Game.Scripts.Core.Animator
             return CurrentState;
         }
 
-        internal float GetFramerate()
-        {
-            return _framerate;
-        }
-
         internal int GetCurrentFrame()
         {
             return _currentFrameIndex;
+        }
+
+        internal float GetFramerate()
+        {
+            return _framerate;
         }
 
         internal void ContinueAnimation()
