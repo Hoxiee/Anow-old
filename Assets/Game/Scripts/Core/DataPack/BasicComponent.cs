@@ -43,13 +43,13 @@ namespace Game.Scripts.Core.DataPack
                 Icon = SpriteLoader.TryLoadSprite(Path.Combine(absComponentPath, IconPath));
             }
 
-            Framerate = Framerate < 5 || Framerate > 14 ? 5f : Framerate;
+            // Framerate = Framerate < 5 || Framerate > 14 ? 5f : Framerate;
             
-            if (Framerate < 5 || Framerate > 14)
-            {
-                NotLoaded(componentPath, "Framerate is incorrect, must be 5-14");
-                return;
-            }
+            // if (Framerate < 5 || Framerate > 14)
+            // {
+                // NotLoaded(componentPath, "Framerate is incorrect, must be 5-14");
+                // return;
+            // }
             
             if (Animations != null)
             {

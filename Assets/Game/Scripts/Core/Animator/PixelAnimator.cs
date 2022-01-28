@@ -19,6 +19,7 @@ namespace Game.Scripts.Core.Animator
 
         internal Action AnimationFinished;
         internal Action<string> AnimationStarted, AnimationChanged, AnimationStopped;
+        internal Action<int> FrameChanged;
         internal string CurrentState { get; private set; } = string.Empty;
 
         private void OnEnable()
@@ -56,6 +57,16 @@ namespace Game.Scripts.Core.Animator
         internal string GetCurrentAnimation()
         {
             return CurrentState;
+        }
+
+        internal float GetFramerate()
+        {
+            return _framerate;
+        }
+
+        internal int GetCurrentFrame()
+        {
+            return _currentFrameIndex;
         }
 
         internal void ContinueAnimation()
@@ -118,10 +129,12 @@ namespace Game.Scripts.Core.Animator
                 _spriteRenderer.transform.localPosition = _animations[CurrentState].Offset[_currentFrameIndex];
             }
 
+            FrameChanged?.Invoke(_currentFrameIndex);
+            
             _currentFrameIndex = _currentFrameIndex >= _animations[CurrentState].Frames.Count - 1
                 ? 0
                 : _currentFrameIndex + 1;
-            
+
             if (_currentFrameIndex == 0)
                 AnimationFinished?.Invoke();
         }

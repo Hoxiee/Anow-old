@@ -21,13 +21,18 @@ attack:
         attack1:
             damage: 100
             frame: 3
-            trigger: {x: 0.65, y: 0} # if y is 0, then will be used character height
+            trigger: {x: 0.65, y: 0}
             trigger_offset: {x: 0.8, y: 0}
-        # attack2:
-        #     damage: 127
-        #     frame: 1
-        #     trigger: null
-        #     trigger_offset: {x: 2, y: 0}
+        attack2:
+            damage: 127
+            frame: 4
+            trigger: {x: 0.65, y: 0}
+            trigger_offset: {x: 0.8, y: 0}
+        attack3:
+            damage: 228
+            frame: 3
+            trigger: {x: 0.65, y: 0}
+            trigger_offset: {x: 0.8, y: 0}
 
 obtaining:
     method: Summon
@@ -41,7 +46,7 @@ visual:
     color: {r: 32, g: 32, b: 32, a: 64}
     width: 0.75
 
-# framerate: 5
+framerate: 7
 character_pixel_height: 30
 character_height: 180
 animations:
@@ -58,10 +63,14 @@ animations:
         offset:
             - {x: 0, y: 0.2}
     attack1:
-        folder: Attack
+        folder: Attack/Attack1
         offset:
             - {x: 0, y: 0.2}
-    # attack2:
-    #     folder: Attack
-    #     offset:
-    #         - {x: 0, y: 0}
+    attack2:
+        folder: Attack/Attack2
+        offset:
+            - {x: 0, y: 0.2}
+    attack3:
+        folder: Attack/Attack3
+        offset:
+            - {x: 0, y: 0.2}

@@ -10,7 +10,7 @@ namespace Game.Scripts.Gameplay.Entity
         {
             hp -= damage;
 
-            Debug.LogWarning($"Dummy hp: <color=orange>{hp}</color>");
+            Debug.Log($"Dummy hp: <color=orange>{hp + damage} => {hp}</color> ({damage})");
 
             if (hp <= 0) hp = 500;
         }

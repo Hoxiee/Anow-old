@@ -1,5 +1,6 @@
 ﻿using System;
-using Game.Scripts.Core.DiscordIntegration;
+using System.Collections.Generic;
+using System.Linq;
 using Game.Scripts.Gameplay;
 using Game.Scripts.Gameplay.Player.Character;
 using Game.Scripts.UI.CharacterSelectorUI;
@@ -34,6 +35,7 @@ namespace Game.Scripts
         [SerializeField] private InputField inputFieldDamageCount;
 
         private CharacterBehaviour _character;
+        private List<string> _logLines = new List<string>();
 
         private void Start()
         {
@@ -140,7 +142,7 @@ namespace Game.Scripts
         private void ConsoleLog(string condition, string trace, LogType type)
         {
             if (console.activeSelf == false) ToggleConsole();
-            
+
             var color = type switch
             {
                 LogType.Error => "#ff1700",
@@ -151,7 +153,15 @@ namespace Game.Scripts
                 _ => throw new ArgumentOutOfRangeException(nameof(type), type, null)
             };
 
-            consoleText.text += $"\n[{type.ToString()}] <color={color}>{condition}</color>";
+            _logLines.Add($"[{type.ToString()}] <color={color}>{condition}</color>");
+
+            if (_logLines.Count > 30)
+            {
+                _logLines.RemoveAt(0);
+            }
+
+            consoleText.text = string.Empty;
+            _logLines.ForEach(x => consoleText.text += $"\n{x}");
         }
         
         public void ChangeStateToNone()
