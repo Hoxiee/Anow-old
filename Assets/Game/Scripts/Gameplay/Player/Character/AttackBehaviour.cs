@@ -18,11 +18,11 @@ namespace Game.Scripts.Gameplay.Player.Character
             }
         }
         
-        internal void UpdateTrigger(Vector2 trigger, Vector2 offset, Vector2 rotation)
+        internal void UpdateTrigger(Vector2 trigger, Vector2 offset, float rotation)
         {
             triggerCollider.size = trigger;
             triggerCollider.transform.localPosition = offset;
-            triggerCollider.transform.localEulerAngles = rotation;
+            triggerCollider.transform.localEulerAngles = new Vector3(0, 0, rotation);
         }
 
         private void OnTriggerEnter2D(Collider2D col)

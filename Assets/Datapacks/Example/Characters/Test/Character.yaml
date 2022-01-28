@@ -23,19 +23,19 @@ attack:
             frame: 3
             trigger: {x: 1, y: 0}
             trigger_offset: {x: 1, y: 0.15}
-            trigger_rotation: {x: 0, y: 0}
+            trigger_rotation: 0
         attack2:
             damage: 127
             frame: 4
             trigger: {x: 1, y: 0}
             trigger_offset: {x: 1, y: -0.25}
-            trigger_rotation: {x: 0, y: 0}
+            trigger_rotation: 0
         attack3:
             damage: 228
             frame: 3
             trigger: {x: 5, y: 5}
             trigger_offset: {x: 0, y: 0}
-            trigger_rotation: {x: 0, y: 0}
+            trigger_rotation: 180
 
 obtaining:
     method: Summon
