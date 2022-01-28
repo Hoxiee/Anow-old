@@ -43,6 +43,10 @@ animations:
         folder: Movement
         offset:
             - {x: -0.1, y: 0.1}
+    die:
+        folder: Die
+        offset:
+            - {x: 0, y: 0}
     attack1:
         folder: Attack
         offset:
