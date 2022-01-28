@@ -14,7 +14,7 @@ namespace Game.Scripts.Gameplay.Player
         [SerializeField] private CharacterBehaviour characterPrefab;
         [SerializeField] private new CameraFollowing camera;
 
-        internal Action OnCharacterChanged;
+        internal Action CharacterChanged;
         internal CharacterBehaviour CurrentCharacter { get; private set; }
 
         public void Init(CameraFollowing cameraFollowing)
@@ -39,7 +39,7 @@ namespace Game.Scripts.Gameplay.Player
 
             camera.ChangeTarget(CurrentCharacter.transform);
             
-            OnCharacterChanged?.Invoke();
+            CharacterChanged?.Invoke();
         }
     }
 }

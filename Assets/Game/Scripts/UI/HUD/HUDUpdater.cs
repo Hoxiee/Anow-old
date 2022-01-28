@@ -38,14 +38,14 @@ namespace Game.Scripts.UI.HUD
             _defaultDashBarSizeX = dashBarRect.sizeDelta.x;
             _defaultDefSliderSizeX = defSliderRect.sizeDelta.x;
 
-            _player.OnCharacterChanged += OnCharacterChanged;
+            _player.CharacterChanged += OnCharacterChanged;
 
             OnCharacterChanged();
         }
 
         private void OnDestroy()
         {
-            _player.OnCharacterChanged -= OnCharacterChanged;
+            _player.CharacterChanged -= OnCharacterChanged;
             _player.CurrentCharacter.OnStatsChanged -= OnUpdateDataUI;
         }
 
