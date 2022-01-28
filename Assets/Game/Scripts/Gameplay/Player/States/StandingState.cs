@@ -18,7 +18,6 @@ namespace Game.Scripts.Gameplay.Player.States
             Character.Input.actions["attack"].started += OnAttack;
             Character.Input.actions["interact"].started += OnInteract;
             Character.Input.actions["dash"].started += OnDash;
-            Character.Input.actions["walk"].started += OnWalk;
         }
 
         internal override void Exit()
@@ -30,9 +29,16 @@ namespace Game.Scripts.Gameplay.Player.States
             Character.Input.actions["attack"].started -= OnAttack;
             Character.Input.actions["interact"].started -= OnInteract;
             Character.Input.actions["dash"].started -= OnDash;
-            Character.Input.actions["walk"].started -= OnWalk;
         }
-        
+
+        internal override void Update()
+        {
+            base.Update();
+            
+            if (Character.Input.actions["walk"].IsPressed())
+                StateMachine.ChangeState(Character.WalkingState);
+        }
+
         private void OnAttack(InputAction.CallbackContext context)
         {
             StateMachine.ChangeState(Character.AttackState);
@@ -49,11 +55,6 @@ namespace Game.Scripts.Gameplay.Player.States
             if (Character.Interaction.NearestObject is null) return;
             
             StateMachine.ChangeState(Character.InteractState);
-        }
-
-        private void OnWalk(InputAction.CallbackContext context)
-        {
-            StateMachine.ChangeState(Character.WalkingState);
         }
     }
 }
