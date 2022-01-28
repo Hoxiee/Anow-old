@@ -56,28 +56,28 @@ animations:
     idle:
         folder: Idle
         offset:
-            - {x: 0, y: 0.2}
+            - {x: 0, y: 0}
     walk:
         folder: Movement
         offset:
-            - {x: -0.225, y: 0.2}
+            - {x: -0.225, y: 0}
     dash:
         folder: Movement
         offset:
-            - {x: 0, y: 0.2}
+            - {x: 0, y: 0}
     die:
         folder: Die
         offset:
-            - {x: 0, y: 0.2}
+            - {x: 0, y: 0}
     attack1:
         folder: Attack/Attack1
         offset:
-            - {x: 0, y: 0.2}
+            - {x: 0, y: 0}
     attack2:
         folder: Attack/Attack2
         offset:
-            - {x: 0, y: 0.2}
+            - {x: 0, y: 0}
     attack3:
         folder: Attack/Attack3
         offset:
-            - {x: 0, y: 0.2}
+            - {x: 0, y: 0}
