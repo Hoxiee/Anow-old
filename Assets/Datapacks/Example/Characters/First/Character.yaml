@@ -1,0 +1,134 @@
+# Example character creating with datapacks.
+#
+# Hints:
+#   All images loaded in png file format
+#   If values out of range or not declared, default values will be used.
+#   If parameter doesn't have default value, then 
+#   All parameters with default value may be not declared.
+#   [min-max] - range
+#   {value} - default
+
+id: FirstCharacter          # [3-48] # Unique identifier for character
+art: art.png                # Path to art in character selection
+icon: icon.png              # Relative path to png image, must be square [width=height]
+
+# All basic stats and data in character
+data:
+    hp: 15                  # [1-100]
+    def: 10                 # [0-100] {0} # Remove if doesn't game a def
+    def_regen: 5            # [0-100] {0} # 0 - Not regen
+    speed: 1                # [0.1-5.0] {1.0} # Character movement speed (in units per s
+    dash:                   # Remove if doesn't have a dash or set type to None
+        type: Dash          # [None, Dash, DashWithDamage] {None}
+        stamina: 10         # [1-30] {3} # Maximal count dash
+        length: 5           # [1-12] {6} # Dash length (in units)
+        cooldown: 0.3       # [0.1-100] {0.5} # Cooldown between dash
+        regen: 3            # [0.1-100] {0} # Stamina regeneration (in seconds)
+
+# Each attack duration depends on animation frames count
+# Important for declaration
+attack:
+    weapon: Sword   # [Gauntlet, Sword, Spear, Staff]
+    cooldown: 1.0   
+    sequence:       # attack[1-6] # Attacks in sequence
+        attack1:                                # === Attack number in sequence ===
+            damage: 100                         # [1-1000] {5} # Attack power
+            frame: 3                            # [1-lastFrame] # Frame where the damage is done
+            trigger: {x: 1, y: 0}               # Trigger size. If y is 0, then will be used character height
+            trigger_offset: {x: 1, y: 0.15}     # Trigger offset from center
+            trigger_rotation: 0                 # [0-360] Trigger rotation
+        
+        attack2:                                # === Attack number in sequence ===
+            damage: 127                         # [1-1000] {5} # Attack power
+            frame: 4                            # [1-lastFrame] # Frame where the damage is done
+            trigger: {x: 1, y: 0}               # Trigger size. If y is 0, then will be used character height
+            trigger_offset: {x: 1, y: -0.25}    # Trigger offset from center
+            trigger_rotation: 0                 # [0-360] Trigger rotation
+        
+        attack3:                                # === Attack number in sequence ===
+            damage: 228                         # [1-1000] {5} # Attack power
+            frame: 3                            # [1-lastFrame] # Frame where the damage is done
+            trigger: {x: 5, y: 5}               # Trigger size. If y is 0, then will be used character height
+            trigger_offset: {x: 0, y: 0}        # Trigger offset from center
+            trigger_rotation: 180               # [0-360] Trigger rotation
+
+# OBTAINING TYPE: Free for start
+obtaining:
+    method: FreeForStart    # [None, FreeForStart, Recruitment, Salvation, Summon] {None}
+
+# OBTAINING TYPE: Recruitment
+# obtaining:
+#     method: Recruitment   # [None, FreeForStart, Recruitment, Salvation, Summon] {None}
+#     currency: Gold        # [Coin, Gold] # Currency 
+#     cost: 100             # [10-2147483647]
+
+# OBTAINING TYPE: Salvation
+# obtaining:
+#     method: Salvation     # [None, FreeForStart, Recruitment, Salvation, Summon] {None}
+#     rare: Epic            # [Common, Rare, Epic, Legendary] {Common}
+#     chance: 0.5           # [0.1-0.9] {0.1}
+
+# OBTAINING TYPE: Summon
+# obtaining:
+#     method: Summon        # [None, FreeForStart, Recruitment, Salvation, Summon] {None}
+#     materials:            # If not declared, then doesn't require materials for summon
+#         - id: ExampleItem
+#           count: 1
+#     portal_level: 1       # [1-3] {1}
+
+# Character visual config
+visual:
+    trail: None     # [None, Color, Shadows] {None - no trail} # Trail type
+    # Will be used in Color trail type
+    color: {r: 32, g: 32, b: 32, a: 64} # [0-255] {r:0,g:0,b:0,a:0} Trail color (in RGBA)
+    width: 0.75     # [0.1-1] {0.9} Color trail width
+
+framerate: 8                # [5-30] {8}
+character_pixel_height: 30  # [16-2160] {48} Height in pixels (will be used for character size)
+character_height: 180       # [100-250] {200} Height in centimetres (will be used for collider size)
+
+# Animation frames must be in Animations/ folder
+# If folder is not declared, then animation frame will be parsing from Animation/ folder
+animations:     # [idle, walk, dash, die, attack1-6, ]
+    idle:
+        folder: Idle            # Relative path to folder with animation frames
+        offset:                 # Sprite offset from center
+            - {x: 0, y: 0}
+    walk:
+        folder: Movement        # Relative path to folder with animation frames
+        offset:                 # Sprite offset from center
+            - {x: -0.225, y: 0}
+    dash:
+        folder: Movement        # Relative path to folder with animation frames
+        offset:                 # Sprite offset from center
+            - {x: 0, y: 0}
+    die:
+        folder: Die             # Relative path to folder with animation frames
+        offset:                 # Sprite offset from center
+            - {x: 0, y: 0}
+    attack1:
+        folder: Attack/Attack1  # Relative path to folder with animation frames
+        offset:                 # Sprite offset from center
+            - {x: 0, y: 0}
+    attack2:
+        folder: Attack/Attack2  # Relative path to folder with animation frames
+        offset:                 # Sprite offset from center
+            - {x: 0, y: 0}
+    attack3:
+        folder: Attack/Attack3  # Relative path to folder with animation frames
+        offset:                 # Sprite offset from center
+            - {x: 0, y: 0}
+
+# If doesn't exist localization for current selected languge,
+# then will be used english localization.
+#
+# If doent't exist englis localization, then will be used component id.
+#
+# English [en] localization is required
+localization:   #[en, ru]
+    en:
+        name: <color=#f8d210>Test character</color>     # [2-48]
+        description: Example.
+    ru:
+        name: <color=#f8d210>Тестовый персонаж</color>  # [2-48]
+        description: Пример.
