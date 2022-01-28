@@ -228,6 +228,11 @@ namespace Game.Scripts.Gameplay.Player.Character
 
         private void Death()
         {
+            Stamina = 0;
+            StaminaRegenCooldown = Stats.Data.Dash.Regen;
+            
+            OnStatsChanged?.Invoke();
+            
             _stateMachine.ChangeState(DeathState);
 
             OnDeath?.Invoke();
@@ -238,8 +243,6 @@ namespace Game.Scripts.Gameplay.Player.Character
             if (_stateMachine.CurrentState == DeathState)
             {
                 Heal();
-                ResetDef();
-                ResetStamina();
                 OnResurrected?.Invoke();
             }
         }
