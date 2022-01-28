@@ -33,8 +33,9 @@ namespace Game.Scripts.Gameplay.Player.States
         internal override void Exit()
         {
             base.Exit();
-
-            Character.StartCoroutine(TimeframeCoroutine());
+            
+            if (Character.gameObject.activeSelf)
+                Character.StartCoroutine(TimeframeCoroutine());
 
             Character.Input.actions["dash"].started -= OnDash;
             Character.Input.actions["attack"].started -= OnAttack;
