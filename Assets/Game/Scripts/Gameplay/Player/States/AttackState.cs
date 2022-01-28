@@ -1,4 +1,5 @@
-﻿using Game.Scripts.Core.DataPack.Components;
+﻿using System.Collections;
+using Game.Scripts.Core.DataPack.Components;
 using Game.Scripts.Gameplay.Player.Character;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -32,7 +33,9 @@ namespace Game.Scripts.Gameplay.Player.States
         internal override void Exit()
         {
             base.Exit();
-            
+
+            Character.StartCoroutine(TimeframeCoroutine());
+
             Character.Input.actions["dash"].started -= OnDash;
             Character.Input.actions["attack"].started -= OnAttack;
             Character.PixelAnimator.FrameChanged -= OnFrameChanged;
@@ -44,18 +47,6 @@ namespace Game.Scripts.Gameplay.Player.States
             base.Update();
 
             _delta += Time.deltaTime;
-        }
-
-        private void Attack()
-        {
-            _inAttackProcess = false;
-            
-            Character.AttackBehaviour.UpdateTrigger(
-                Character.Stats.Attack.Sequence[_attackSequence].Trigger,
-                Character.Stats.Attack.Sequence[_attackSequence].Offset,
-                Character.Stats.Attack.Sequence[_attackSequence].Rotation);
-            
-            Character.StartAnimation(_attackSequence.ToString().ToLower());
         }
 
         private void OnAttack(InputAction.CallbackContext context)
@@ -88,7 +79,56 @@ namespace Game.Scripts.Gameplay.Player.States
             if (_inAttackProcess)
                 Attack();
             else
-                StateMachine.ChangeState(StateMachine.PreviousState);
+                Character.StartCoroutine(AttackFinishCoroutine());
+        }
+
+        private void Attack()
+        {
+            _inAttackProcess = false;
+            
+            Character.AttackBehaviour.UpdateTrigger(
+                Character.Stats.Attack.Sequence[_attackSequence].Trigger,
+                Character.Stats.Attack.Sequence[_attackSequence].Offset,
+                Character.Stats.Attack.Sequence[_attackSequence].Rotation);
+            
+            Character.StartAnimation(_attackSequence.ToString().ToLower(), false);
+        }
+
+        private IEnumerator AttackFinishCoroutine()
+        {
+            var time = 0.2f;
+            
+            while (time > 0)
+            {
+                yield return new WaitForFixedUpdate();
+
+                time -= Time.fixedDeltaTime;
+
+                if (_inAttackProcess)
+                {
+                    Attack();
+                    yield break;
+                }
+            }
+
+            StateMachine.ChangeState(StateMachine.PreviousState);
+        }
+        
+        private IEnumerator TimeframeCoroutine()
+        {
+            var timeframe = 1.5f;
+            var cachedSequence = _attackSequence;
+
+            while (timeframe > 0)
+            {
+                yield return new WaitForFixedUpdate();
+
+                timeframe -= Time.fixedDeltaTime;
+
+                if (_attackSequence != cachedSequence) yield break;
+            }
+
+            _attackSequence = 0;
         }
     }
 }
