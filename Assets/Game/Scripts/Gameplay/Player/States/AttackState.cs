@@ -23,6 +23,7 @@ namespace Game.Scripts.Gameplay.Player.States
 
             _inAttackProcess = false;
 
+            Character.Input.actions["dash"].started += OnDash;
             Character.Input.actions["attack"].started += OnAttack;
             Character.PixelAnimator.FrameChanged += OnFrameChanged;
             Character.PixelAnimator.AnimationFinished += OnAnimationFinished;
@@ -32,6 +33,7 @@ namespace Game.Scripts.Gameplay.Player.States
         {
             base.Exit();
             
+            Character.Input.actions["dash"].started -= OnDash;
             Character.Input.actions["attack"].started -= OnAttack;
             Character.PixelAnimator.FrameChanged -= OnFrameChanged;
             Character.PixelAnimator.AnimationFinished -= OnAnimationFinished;
@@ -59,6 +61,14 @@ namespace Game.Scripts.Gameplay.Player.States
         private void OnAttack(InputAction.CallbackContext context)
         {
             _inAttackProcess = _delta >= Character.PixelAnimator.GetAnimationDuration() * 0.75f;
+        }
+
+        private void OnDash(InputAction.CallbackContext context)
+        {
+            _attackSequence = 0;
+            _delta = 0;
+            
+            StateMachine.ChangeState(Character.DashingState);
         }
 
         private void OnFrameChanged(int frame)
