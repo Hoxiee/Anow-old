@@ -35,7 +35,7 @@ namespace Game.Scripts.Gameplay.Player.States
             base.Exit();
             
             if (Character.gameObject.activeSelf)
-                Character.StartCoroutine(TimeframeCoroutine());
+                Character.StartCoroutine(WaitingSequenceToContinue());
 
             Character.Input.actions["dash"].started -= OnDash;
             Character.Input.actions["attack"].started -= OnAttack;
@@ -60,6 +60,7 @@ namespace Game.Scripts.Gameplay.Player.States
             _attackSequence = 0;
             _delta = 0;
             
+            Character.StopCoroutine(WaitingSequenceToContinue());
             StateMachine.ChangeState(Character.DashingState);
         }
 
@@ -80,7 +81,7 @@ namespace Game.Scripts.Gameplay.Player.States
             if (_inAttackProcess)
                 Attack();
             else
-                Character.StartCoroutine(AttackFinishCoroutine());
+                Character.StartCoroutine(WaitingFinishAttack());
         }
 
         private void Attack()
@@ -95,7 +96,7 @@ namespace Game.Scripts.Gameplay.Player.States
             Character.StartAnimation(_attackSequence.ToString().ToLower(), false);
         }
 
-        private IEnumerator AttackFinishCoroutine()
+        private IEnumerator WaitingFinishAttack()
         {
             var time = 0.2f;
             
@@ -115,7 +116,7 @@ namespace Game.Scripts.Gameplay.Player.States
             StateMachine.ChangeState(StateMachine.PreviousState);
         }
         
-        private IEnumerator TimeframeCoroutine()
+        private IEnumerator WaitingSequenceToContinue()
         {
             var timeframe = 1.5f;
             var cachedSequence = _attackSequence;
