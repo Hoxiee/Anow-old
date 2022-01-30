@@ -59,8 +59,16 @@ namespace Game.Scripts.Gameplay.Player.States
         {
             _attackSequence = 0;
             _delta = 0;
-            
-            Character.StopCoroutine(WaitingSequenceToContinue());
+
+            float direction;
+            if ((direction = Character.Input.actions["walk"].ReadValue<Vector2>().x) != 0)
+            {
+                if (direction > 0)
+                    Character.FlipRight();
+                else
+                    Character.FlipLeft();
+            }
+
             StateMachine.ChangeState(Character.DashingState);
         }
 
