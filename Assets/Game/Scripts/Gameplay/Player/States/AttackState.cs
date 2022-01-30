@@ -57,6 +57,8 @@ namespace Game.Scripts.Gameplay.Player.States
 
         private void OnDash(InputAction.CallbackContext context)
         {
+            if (Character.CanDash() == false) return;
+            
             _attackSequence = 0;
             _delta = 0;
 
@@ -69,6 +71,13 @@ namespace Game.Scripts.Gameplay.Player.States
                     Character.FlipLeft();
             }
 
+            if (Character.PixelAnimator.GetCurrentFrame() > Character.Stats.Attack.Sequence[_attackSequence].Frame)
+            {
+                _attackSequence += 1;
+            }
+
+            // Character.StopAnimation();
+            
             StateMachine.ChangeState(Character.DashingState);
         }
 
