@@ -10,6 +10,7 @@ namespace Game.Scripts.Gameplay.Player.States
     {
         private CharacterComponent.AttackNumber _attackSequence;
         private bool _inAttackProcess;
+        private bool _skipAttack;
         private float _delta;
         
         public AttackState(CharacterBehaviour character, StateMachine stateMachine) : base(character, stateMachine)
@@ -20,9 +21,10 @@ namespace Game.Scripts.Gameplay.Player.States
         {
             base.Enter();
             
-            Attack();
+            StartAttack();
 
             _inAttackProcess = false;
+            _skipAttack = false;
 
             Character.Input.actions["dash"].started += OnDash;
             Character.Input.actions["attack"].started += OnAttack;
@@ -34,7 +36,7 @@ namespace Game.Scripts.Gameplay.Player.States
         {
             base.Exit();
             
-            if (Character.gameObject.activeSelf)
+            if (_skipAttack == false && Character.gameObject.activeSelf)
                 Character.StartCoroutine(WaitingSequenceToContinue());
 
             Character.Input.actions["dash"].started -= OnDash;
@@ -58,8 +60,9 @@ namespace Game.Scripts.Gameplay.Player.States
         private void OnDash(InputAction.CallbackContext context)
         {
             if (Character.CanDash() == false) return;
-            
-            _attackSequence = 0;
+
+            _inAttackProcess = false;
+            _skipAttack = true;
             _delta = 0;
 
             float direction;
@@ -73,9 +76,11 @@ namespace Game.Scripts.Gameplay.Player.States
 
             if (Character.PixelAnimator.GetCurrentFrame() > Character.Stats.Attack.Sequence[_attackSequence].Frame)
             {
-                _attackSequence += 1;
+                NextAttackInSequence();
             }
-
+            
+            Character.StopCoroutine(WaitingFinishAttack());
+            Character.StopCoroutine(WaitingSequenceToContinue());
             StateMachine.ChangeState(Character.DashingState);
         }
 
@@ -89,20 +94,21 @@ namespace Game.Scripts.Gameplay.Player.States
 
         private void OnAnimationFinished()
         {
-            _attackSequence = Character.Stats.Attack.Sequence.Count - 1 > (int)_attackSequence
-                ? _attackSequence + 1
-                : 0;
+            if (_skipAttack) return;
+
+            NextAttackInSequence();
 
             if (_inAttackProcess)
-                Attack();
+                StartAttack();
             else
                 Character.StartCoroutine(WaitingFinishAttack());
         }
 
-        private void Attack()
+        private void StartAttack()
         {
             _inAttackProcess = false;
-            
+
+            Debug.Log($"Attack sequence: {_attackSequence}");
             Character.AttackBehaviour.UpdateTrigger(
                 Character.Stats.Attack.Sequence[_attackSequence].Trigger,
                 Character.Stats.Attack.Sequence[_attackSequence].Offset,
@@ -111,26 +117,36 @@ namespace Game.Scripts.Gameplay.Player.States
             Character.StartAnimation(_attackSequence.ToString().ToLower(), false);
         }
 
+        private void NextAttackInSequence()
+        {
+            _attackSequence = Character.Stats.Attack.Sequence.Count - 1 > (int)_attackSequence
+                ? _attackSequence + 1
+                : 0;
+        }
+
         private IEnumerator WaitingFinishAttack()
         {
             var time = 0.2f;
-            
+
             while (time > 0)
             {
                 yield return new WaitForFixedUpdate();
 
                 time -= Time.fixedDeltaTime;
 
+                if (_skipAttack)
+                    yield break;
+                
                 if (_inAttackProcess)
                 {
-                    Attack();
+                    StartAttack();
                     yield break;
                 }
             }
 
             StateMachine.ChangeState(StateMachine.PreviousState);
         }
-        
+
         private IEnumerator WaitingSequenceToContinue()
         {
             var timeframe = 1.5f;
