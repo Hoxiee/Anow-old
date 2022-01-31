@@ -26,7 +26,7 @@ namespace Game.Scripts.UI.CharacterSelectorUI
 
             _character = character;
             
-            _pixelAnimator.Init(_character.Animations, _character.Framerate);
+            _pixelAnimator.Init(_character.Animations);
             
             StartVisualization();
         }

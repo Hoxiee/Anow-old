@@ -35,26 +35,30 @@ visual:
     trail: Shadows
     color: {r: 128, g: 37, b: 128, a: 255}
 
-framerate: 14
 character_height: 50
 animations:
     idle:
+        framerate: 14
         folder: Idle
         offset:
             - {x: 0, y: 0}
     walk:
+        framerate: 14
         folder: Movement
         offset:
             - {x: 0, y: 0}
     dash:
+        framerate: 14
         folder: Movement
         offset:
             - {x: 0, y: 0}
     attack1:
+        framerate: 14
         folder: Attack
         offset:
             - {x: 0, y: 0}
     # attack2:
+    #     framerate: 14
     #     folder: Attack
     #     offset:
     #         - {x: 0, y: 0}

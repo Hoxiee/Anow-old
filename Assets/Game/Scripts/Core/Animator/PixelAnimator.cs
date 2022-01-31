@@ -22,11 +22,11 @@ namespace Game.Scripts.Core.Animator
 
         internal string CurrentState { get; private set; } = string.Empty;
         internal float AnimationSpeed { get; private set; } = 1f;
-        internal float Framerate { get; private set; } = GameConfig.DefaultFramerate;
         internal bool IsRepeated { get; private set; }
         internal int CurrentFrame { get; private set; }
 
-        internal float AnimationDuration => _animations[CurrentState].Frames.Count / Framerate;
+        internal float AnimationFramerate => _animations[CurrentState].Framerate;
+        internal float AnimationDuration => _animations[CurrentState].Frames.Count / AnimationFramerate;
         internal float AnimationLength => _animations[CurrentState].Frames.Count;
 
         private void OnEnable()
@@ -39,10 +39,9 @@ namespace Game.Scripts.Core.Animator
             StopAnimation();
         }
 
-        internal void Init(Dictionary<string, AnimationInfo> animationFrames, float framerate)
+        internal void Init(Dictionary<string, AnimationInfo> animationFrames)
         {
             _animations = animationFrames;
-            Framerate = framerate;
 
             _isImage = TryGetComponent(out Image _);
             if (_isImage)
@@ -54,7 +53,7 @@ namespace Game.Scripts.Core.Animator
         internal void ContinueAnimation()
         {
             if (!string.IsNullOrEmpty(CurrentState))
-                InvokeRepeating(nameof(Animate), 0, 1.0f / Framerate / AnimationSpeed);
+                InvokeRepeating(nameof(Animate), 0, 1.0f / AnimationFramerate / AnimationSpeed);
         }
 
         internal bool StartAnimation(string state, bool repeated = true)
@@ -65,7 +64,7 @@ namespace Game.Scripts.Core.Animator
             StopAnimation();
             if (SetState(state) == false) return false;
             ContinueAnimation();
-            
+
             AnimationStarted?.Invoke(CurrentState);
 
             return true;

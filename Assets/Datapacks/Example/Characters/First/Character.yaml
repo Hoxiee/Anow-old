@@ -83,7 +83,7 @@ visual:
     color: {r: 32, g: 32, b: 32, a: 64} # [0-255] {r:0,g:0,b:0,a:0} Trail color (in RGBA)
     width: 0.75     # [0.1-1] {0.9} Color trail width
 
-framerate: 14               # [5-14] {8}
+# Character size config
 character_pixel_height: 30  # [16-2160] {48} Height in pixels (will be used for character size)
 character_height: 180       # [100-250] {200} Height in centimetres (will be used for collider size)
 
@@ -91,30 +91,37 @@ character_height: 180       # [100-250] {200} Height in centimetres (will be use
 # If folder is not declared, then animation frame will be parsing from Animation/ folder
 animations:     # [idle, walk, dash, die, attack1-6, ]
     idle:
+        framerate: 6            # [5-14] {8} Current animation's framerate
         folder: Idle            # Relative path to folder with animation frames
         offset:                 # Sprite offset from center
             - {x: 0, y: 0}
     walk:
+        framerate: 8            # [5-14] {8} Current animation's framerate
         folder: Movement        # Relative path to folder with animation frames
         offset:                 # Sprite offset from center
             - {x: -0.225, y: 0}
     dash:
+        framerate: 5            # [5-14] {8} Current animation's framerate
         folder: Movement        # Relative path to folder with animation frames
         offset:                 # Sprite offset from center
             - {x: 0, y: 0}
     die:
+        framerate: 8            # [5-14] {8} Current animation's framerate
         folder: Die             # Relative path to folder with animation frames
         offset:                 # Sprite offset from center
             - {x: 0, y: 0}
     attack1:
+        framerate: 10           # [5-14] {8} Current animation's framerate
         folder: Attack/Attack1  # Relative path to folder with animation frames
         offset:                 # Sprite offset from center
             - {x: 0, y: 0}
     attack2:
+        framerate: 10           # [5-14] {8} Current animation's framerate
         folder: Attack/Attack2  # Relative path to folder with animation frames
         offset:                 # Sprite offset from center
             - {x: 0, y: 0}
     attack3:
+        framerate: 10           # [5-14] {8} Current animation's framerate
         folder: Attack/Attack3  # Relative path to folder with animation frames
         offset:                 # Sprite offset from center
             - {x: 0, y: 0}

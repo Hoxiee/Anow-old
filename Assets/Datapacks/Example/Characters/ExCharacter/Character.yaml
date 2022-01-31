@@ -72,7 +72,6 @@ visual:
     width: 0.9    # [0.1-1] {0.9} Color trail width
 
 # Animation frames must be in Animations/ folder
-framerate: 5                  # [5-30] {5}
 character_pixel_height: 50    # [16-2160] {48} Height in pixels (will be used for character size)
 character_height: 200         # [100-250] {200} Height in centimetres (will be used for collider size)
 animations:

@@ -85,7 +85,7 @@ namespace Game.Scripts.Gameplay.Player.Character
             StandingState = new StandingState(this, _stateMachine);
             WalkingState = new WalkingState(this, _stateMachine);
 
-            PixelAnimator.Init(character.Animations, character.Framerate);
+            PixelAnimator.Init(character.Animations);
             _stateMachine.Init(StandingState);
             
             OnStatsChanged?.Invoke();

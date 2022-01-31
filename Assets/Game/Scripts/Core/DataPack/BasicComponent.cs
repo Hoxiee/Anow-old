@@ -14,7 +14,6 @@ namespace Game.Scripts.Core.DataPack
     {
         public string Id;
         public string DataPackId;
-        public float Framerate;
         [YamlIgnore] public Sprite Icon { get; private set; }
 
         public Dictionary<string, AnimationInfo> Animations = new Dictionary<string, AnimationInfo>();
@@ -43,32 +42,29 @@ namespace Game.Scripts.Core.DataPack
                 Icon = SpriteLoader.TryLoadSprite(Path.Combine(absComponentPath, IconPath));
             }
 
-            Framerate = Framerate < 5 || Framerate > 14f ? 5f : Framerate;
-            
-            if (Framerate < 5 || Framerate > 14)
-            {
-                NotLoaded(componentPath, "Framerate is incorrect, must be from 5 to 14 frames per second");
-                return;
-            }
-            
             if (Animations != null)
             {
                 var zeroAnimationKeys = new List<string>();
                 
-                foreach (var keyValuePair in Animations)
+                foreach (var animationKeyValue in Animations)
                 {
-                    if (keyValuePair.Value == null)
+                    if (animationKeyValue.Value == null)
                     {
-                        zeroAnimationKeys.Add(keyValuePair.Key);
+                        zeroAnimationKeys.Add(animationKeyValue.Key);
                         continue;
                     }
                     
-                    keyValuePair.Value.Init(keyValuePair.Key, absComponentPath);
+                    animationKeyValue.Value.Init(animationKeyValue.Key, absComponentPath);
                     
-                    if (keyValuePair.Value.Frames.Count < 1)
-                        zeroAnimationKeys.Add(keyValuePair.Key);
+                    if (animationKeyValue.Value.Frames.Count <= 0)
+                        zeroAnimationKeys.Add(animationKeyValue.Key);
+
+                    if (animationKeyValue.Value.Framerate < 5 || animationKeyValue.Value.Framerate > 14)
+                    {
+                        NotLoaded(componentPath, $"Animation \"{animationKeyValue.Value.Name}\" framerate is incorrect, must be from 5 to 14");
+                    }
                 }
-            
+
                 foreach (var animationKey in zeroAnimationKeys)
                 {
                     Animations.Remove(animationKey);

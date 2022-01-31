@@ -25,9 +25,6 @@ namespace Game.Scripts.Core.Animator
             Offset ??= new List<Vector2>();
             Frames ??= new List<Sprite>();
 
-            if (Frames == null)
-                return;
-
             var path = Path.Combine(componentPath, "Animations");
 
             path = string.IsNullOrEmpty(Folder) ? path : Path.Combine(path, Folder);

@@ -13,8 +13,8 @@ namespace Game.Scripts.Core.Settings
         internal static string DefaultLanguage => "en";
         internal static string DefaultDataPackFolder => Path.Combine(Application.dataPath, "Datapacks");
         internal static float DefaultSpeedModifier => 10f;
-        internal static float DefaultDashingTime => .2f;
-        internal static float DefaultFramerate => 5f;
+        internal static float DefaultDashingTime => 0.2f;
+        internal static float DefaultFramerate => 8f;
         #endregion
 
         internal static class Settings
@@ -49,7 +49,7 @@ namespace Game.Scripts.Core.Settings
                 DataPackFolderUpdated?.Invoke();
             }
 
-            internal static void SetFPSCounterEnabled(bool enabled)
+            internal static void SetFPSCounter(bool enabled)
             {
                 FPSEnabled = enabled;
 
