@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using Game.Scripts.Core.Settings;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,18 +11,23 @@ namespace Game.Scripts.Core.Animator
         [SerializeField] private Sprite defaultSprite;
         
         private Dictionary<string, AnimationInfo> _animations;
-        private int _currentFrameIndex;
-        private float _framerate;
         private bool _isImage;
-        private bool _isRepeated;
 
         private SpriteRenderer _spriteRenderer;
         private Image _image;
 
-        internal Action AnimationFinished;
         internal Action<string> AnimationStarted, AnimationChanged, AnimationStopped;
         internal Action<int> FrameChanged;
+        internal Action AnimationFinished;
+
         internal string CurrentState { get; private set; } = string.Empty;
+        internal float AnimationSpeed { get; private set; } = 1f;
+        internal float Framerate { get; private set; } = GameConfig.DefaultFramerate;
+        internal bool IsRepeated { get; private set; }
+        internal int CurrentFrame { get; private set; }
+
+        internal float AnimationDuration => _animations[CurrentState].Frames.Count / Framerate;
+        internal float AnimationLength => _animations[CurrentState].Frames.Count;
 
         private void OnEnable()
         {
@@ -36,7 +42,7 @@ namespace Game.Scripts.Core.Animator
         internal void Init(Dictionary<string, AnimationInfo> animationFrames, float framerate)
         {
             _animations = animationFrames;
-            _framerate = framerate;
+            Framerate = framerate;
 
             _isImage = TryGetComponent(out Image _);
             if (_isImage)
@@ -45,41 +51,16 @@ namespace Game.Scripts.Core.Animator
                 _spriteRenderer = GetComponent<SpriteRenderer>();
         }
 
-        internal int GetAnimationLength()
-        {
-            return _animations[CurrentState].Frames.Count;
-        }
-
-        internal float GetAnimationDuration()
-        {
-            return _animations[CurrentState].Frames.Count / _framerate;
-        }
-
-        internal string GetCurrentAnimation()
-        {
-            return CurrentState;
-        }
-
-        internal int GetCurrentFrame()
-        {
-            return _currentFrameIndex;
-        }
-
-        internal float GetFramerate()
-        {
-            return _framerate;
-        }
-
         internal void ContinueAnimation()
         {
             if (!string.IsNullOrEmpty(CurrentState))
-                InvokeRepeating(nameof(Animate), 0, 1.0f / _framerate);
+                InvokeRepeating(nameof(Animate), 0, 1.0f / Framerate / AnimationSpeed);
         }
 
         internal bool StartAnimation(string state, bool repeated = true)
         {
-            _currentFrameIndex = 0;
-            _isRepeated = repeated;
+            CurrentFrame = 0;
+            IsRepeated = repeated;
             
             StopAnimation();
             if (SetState(state) == false) return false;
@@ -94,13 +75,23 @@ namespace Game.Scripts.Core.Animator
         {
             CancelInvoke();
             
+            ResetAnimationSpeed();
+            
             AnimationStopped?.Invoke(CurrentState);
+        }
+
+        internal void SetAnimationSpeed(float speed)
+        {
+            AnimationSpeed = speed;
+            
+            CancelInvoke();
+            ContinueAnimation();
         }
 
         private bool SetState(string state)
         {
             CurrentState = string.Empty;
-            _currentFrameIndex = 0;
+            CurrentFrame = 0;
 
             if (_animations.ContainsKey(state) == false || _animations[state].Frames.Count < 1)
             {
@@ -118,32 +109,36 @@ namespace Game.Scripts.Core.Animator
             return true;
         }
 
+        internal void ResetAnimationSpeed()
+        {
+            AnimationSpeed = 1f;
+        }
+
         private void Animate()
         {
             if (_animations.Count == 0) return;
 
             if (_isImage)
-                _image.sprite = _animations[CurrentState].Frames[_currentFrameIndex];
+                _image.sprite = _animations[CurrentState].Frames[CurrentFrame];
             else
             {
-                _spriteRenderer.sprite = _animations[CurrentState].Frames[_currentFrameIndex];
+                _spriteRenderer.sprite = _animations[CurrentState].Frames[CurrentFrame];
                 
-                _spriteRenderer.transform.localPosition = _animations[CurrentState].Offset[_currentFrameIndex];
+                _spriteRenderer.transform.localPosition = _animations[CurrentState].Offset[CurrentFrame];
             }
 
-            FrameChanged?.Invoke(_currentFrameIndex);
+            FrameChanged?.Invoke(CurrentFrame);
             
-            _currentFrameIndex = _currentFrameIndex >= _animations[CurrentState].Frames.Count - 1
+            CurrentFrame = CurrentFrame >= _animations[CurrentState].Frames.Count - 1
                 ? 0
-                : _currentFrameIndex + 1;
+                : CurrentFrame + 1;
 
-            if (_currentFrameIndex == 0)
-            {
-                if (_isRepeated == false)
-                    StopAnimation();
-                    
-                AnimationFinished?.Invoke();
-            }
+            if (CurrentFrame != 0) return;
+            
+            if (IsRepeated == false)
+                StopAnimation();
+
+            AnimationFinished?.Invoke();
         }
     }
 }

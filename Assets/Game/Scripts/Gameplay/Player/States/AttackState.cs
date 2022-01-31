@@ -54,7 +54,7 @@ namespace Game.Scripts.Gameplay.Player.States
 
         private void OnAttack(InputAction.CallbackContext context)
         {
-            _inAttackProcess = _delta >= Character.PixelAnimator.GetAnimationDuration() * 0.75f;
+            _inAttackProcess = _delta >= Character.PixelAnimator.AnimationDuration * 0.75f;
         }
 
         private void OnDash(InputAction.CallbackContext context)
@@ -74,7 +74,7 @@ namespace Game.Scripts.Gameplay.Player.States
                     Character.FlipLeft();
             }
 
-            if (Character.PixelAnimator.GetCurrentFrame() > Character.Stats.Attack.Sequence[_attackSequence].Frame)
+            if (Character.PixelAnimator.CurrentFrame > Character.Stats.Attack.Sequence[_attackSequence].Frame)
             {
                 NextAttackInSequence();
             }
