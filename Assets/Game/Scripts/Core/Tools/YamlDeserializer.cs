@@ -18,7 +18,7 @@ namespace Game.Scripts.Core.Tools
                     .Build()
                     .Deserialize<T>(input);
             }
-            catch (YamlException e)
+            catch (YamlException)
             {
                 return default;
             }
