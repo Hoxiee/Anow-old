@@ -153,7 +153,7 @@ namespace Game.Scripts
                 _ => throw new ArgumentOutOfRangeException(nameof(type), type, null)
             };
 
-            _logLines.Add($"[{type.ToString()}] <color={color}>{condition}</color>");
+            _logLines.Add($"<color=#b8b8b8>[{DateTime.Now:h:mm:ss}]</color><color={color}>[{type.ToString()}] {condition}</color>");
 
             if (_logLines.Count > 30)
             {
