@@ -17,7 +17,7 @@ namespace Game.Scripts.Core.DataPack
         [YamlIgnore] public Sprite Icon { get; private set; }
 
         public Dictionary<string, AnimationInfo> Animations = new Dictionary<string, AnimationInfo>();
-        public Dictionary<string, Dictionary<string, string>> Localization = new Dictionary<string, Dictionary<string, string>>();
+        public Dictionary<string, Dictionary<string, string>> Localization;
 
         [YamlMember(Alias = "icon")]
         public string IconPath;
@@ -28,6 +28,8 @@ namespace Game.Scripts.Core.DataPack
         internal virtual void Init(string dataPackId, string dataPackPath, string componentPath)
         {
             DataPackId = dataPackId;
+
+            Localization ??= new Dictionary<string, Dictionary<string, string>>();
 
             var absComponentPath = Path.Combine(GameConfig.Settings.DataPackFolder, dataPackPath, componentPath);
 
@@ -74,15 +76,26 @@ namespace Game.Scripts.Core.DataPack
 
         internal string GetLocalizedString(string key)
         {
-            return Localization.ContainsKey(GameConfig.Settings.Language)
-                   && Localization[GameConfig.Settings.Language].ContainsKey(key)
-                ? Localization[GameConfig.Settings.Language][key]
-                : Localization.ContainsKey(GameConfig.DefaultLanguage)
-                  && Localization[GameConfig.DefaultLanguage].ContainsKey(key)
-                ? Localization[GameConfig.DefaultLanguage][key]
-                : Localization.Count > 0
-                ? Localization.First().Value[key]
-                : $"key:{key}";
+            if (Localization.ContainsKey(GameConfig.Settings.Language))
+            {
+                if (Localization[GameConfig.Settings.Language].ContainsKey(key))
+                {
+                    return Localization[GameConfig.Settings.Language][key];
+                }
+            }
+            else if (Localization.ContainsKey(GameConfig.DefaultLanguage))
+            {
+                if (Localization[GameConfig.DefaultLanguage].ContainsKey(key))
+                {
+                    return Localization[GameConfig.DefaultLanguage][key];
+                }
+            }
+            else if (Localization.First().Value.ContainsKey(key))
+            {
+                return Localization.First().Value[key];
+            }
+            
+            return $"key:{key}";
         }
 
         internal void NotLoaded(string path, string description)
