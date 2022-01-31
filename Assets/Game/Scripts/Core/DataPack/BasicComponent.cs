@@ -47,7 +47,7 @@ namespace Game.Scripts.Core.DataPack
             
             if (Framerate < 5 || Framerate > 14)
             {
-                NotLoaded(componentPath, "Framerate is incorrect, must be 5-14");
+                NotLoaded(componentPath, "Framerate is incorrect, must be from 5 to 14 frames per second");
                 return;
             }
             
