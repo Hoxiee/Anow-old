@@ -43,7 +43,7 @@ namespace Game.Scripts.Core.DataPack
                 Icon = SpriteLoader.TryLoadSprite(Path.Combine(absComponentPath, IconPath));
             }
 
-            Framerate = Framerate < 5 || Framerate > 14 ? 5f : Framerate;
+            Framerate = Framerate < 5 || Framerate > 30 ? 5f : Framerate;
             
             if (Framerate < 5 || Framerate > 14)
             {
