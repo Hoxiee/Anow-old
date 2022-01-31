@@ -667,12 +667,10 @@ MonoBehaviour:
   characterContentGroup: {fileID: 9171388523362740040}
   characterCardPrefab: {fileID: 3745867258159350791, guid: 57276d65fcd83514e9fba045ae04dd3a,
     type: 3}
-  animationContentGroup: {fileID: 0}
-  animationCardPrefab: {fileID: 8600937590954817561, guid: 168385e868fcbe24bbf17537cfeb0346,
-    type: 3}
   characterNameText: {fileID: 9171388524213802677}
   characterDataText: {fileID: 9171388523705279468}
   characterWeaponDataText: {fileID: 9171388524244753681}
+  characterDescriptionText: {fileID: 6063982121338071965}
 --- !u!1 &9171388523362740040
 GameObject:
   m_ObjectHideFlags: 0

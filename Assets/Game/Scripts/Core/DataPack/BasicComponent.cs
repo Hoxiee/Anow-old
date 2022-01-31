@@ -82,7 +82,7 @@ namespace Game.Scripts.Core.DataPack
                 ? Localization[GameConfig.DefaultLanguage][key]
                 : Localization.Count > 0
                 ? Localization.First().Value[key]
-                : $"{DataPackId}:{Id}";
+                : $"key:{key}";
         }
 
         internal void NotLoaded(string path, string description)

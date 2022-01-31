@@ -25,6 +25,7 @@ namespace Game.Scripts.UI.CharacterSelectorUI
         [SerializeField] private Text characterNameText;
         [SerializeField] private Text characterDataText;
         [SerializeField] private Text characterWeaponDataText;
+        [SerializeField] private Text characterDescriptionText;
         #endregion
 
         #region PRIVATE FIELDS
@@ -135,6 +136,10 @@ namespace Game.Scripts.UI.CharacterSelectorUI
 
             characterWeaponDataText.text = characterWeapon;
 
+            #endregion
+
+            #region Description
+            characterDescriptionText.text = _character.GetLocalizedString("description");
             #endregion
         }
     }
