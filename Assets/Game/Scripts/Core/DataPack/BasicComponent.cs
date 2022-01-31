@@ -34,7 +34,7 @@ namespace Game.Scripts.Core.DataPack
 
             if (Id.Length < 3 || Id.Length > 48)
             {
-                NotLoaded(componentPath, "ID out of range");
+                NotLoaded(componentPath, "ID length out of range");
                 return;
             }
 
