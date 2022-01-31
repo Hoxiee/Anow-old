@@ -19,7 +19,7 @@ data:
     speed: 1.1              # [0.1-5.0] {1.0} # Character movement speed (in units per second)
     dash:                   # Remove if doesn't have a dash or set type to None
         type: Dash          # [None, Dash, DashWithDamage] {None}
-        stamina: 30          # [1-30] {3} # Maximal count dash
+        stamina: 30         # [1-30] {3} # Maximal count dash
         length: 7           # [1-12] {6} # Dash length (in units)
         cooldown: 0.3       # [0.1-100] {0.5} # Cooldown between dash
         regen: 3            # [0.1-100] {0} # Stamina regeneration (in seconds)
@@ -28,7 +28,6 @@ data:
 # Important for declaration
 attack:
     weapon: Staff           # [Gauntlet, Sword, Spear, Staff]
-    cooldown: 1.0           # [0.1-2.0] {1.0} # Cooldown with attack chains
     sequence:                  # attack[1-6] # Attacks in sequence
         attack1:
             damage: 10              # [1-100] {5} # Attack power

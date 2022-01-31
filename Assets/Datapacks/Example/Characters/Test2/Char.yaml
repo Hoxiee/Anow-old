@@ -14,7 +14,6 @@ data:
     
 attack:
     weapon: Staff
-    cooldown: 1.0
     sequence:
         attack1:
             damage: 100

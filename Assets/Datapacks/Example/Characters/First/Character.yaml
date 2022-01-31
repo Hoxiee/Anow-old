@@ -28,9 +28,8 @@ data:
 # Each attack duration depends on animation frames count
 # Important for declaration
 attack:
-    weapon: Sword   # [Gauntlet, Sword, Spear, Staff]
-    cooldown: 1.0   
-    sequence:       # attack[1-6] # Attacks in sequence
+    weapon: Sword       # [Gauntlet, Sword, Spear, Staff]
+    sequence:           # attack[1-6] # Attacks in sequence
         attack1:                                # === Attack number in sequence ===
             damage: 64                          # [1-1000] {5} # Attack power
             frame: 3                            # [1-lastFrame] # Frame where the damage is done

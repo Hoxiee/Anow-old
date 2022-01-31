@@ -124,9 +124,7 @@ namespace Game.Scripts.UI.CharacterSelectorUI
                     $"dash cooldown: <color=orange>{_character.Data.Dash.Cooldown:F1}</color>s";
             characterDataText.text = characterData;
 
-            var characterWeapon =
-                $"weapon: <color=red>{_character.Attack.Weapon}</color>\n" +
-                $"cooldown: <color=orange>{_character.Attack.Cooldown:F1}</color>s\n";
+            var characterWeapon = $"weapon: <color=red>{_character.Attack.Weapon}</color>\n";
 
             characterWeapon += "damage: [";
             foreach (var sequence in _character.Attack.Sequence.Values)

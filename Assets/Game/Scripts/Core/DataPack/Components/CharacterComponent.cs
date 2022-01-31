@@ -160,7 +160,6 @@ namespace Game.Scripts.Core.DataPack.Components
         public class CharacterAttack
         {
             public WeaponType Weapon;
-            public float Cooldown;
             public Dictionary<AttackNumber, AttackTrigger> Sequence = new Dictionary<AttackNumber, AttackTrigger>();
         }
 
