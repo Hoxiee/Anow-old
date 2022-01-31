@@ -108,7 +108,6 @@ namespace Game.Scripts.Gameplay.Player.States
         {
             _inAttackProcess = false;
 
-            Debug.Log($"Attack sequence: {_attackSequence}");
             Character.AttackBehaviour.UpdateTrigger(
                 Character.Stats.Attack.Sequence[_attackSequence].Trigger,
                 Character.Stats.Attack.Sequence[_attackSequence].Offset,
