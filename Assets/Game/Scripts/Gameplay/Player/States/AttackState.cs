@@ -74,11 +74,6 @@ namespace Game.Scripts.Gameplay.Player.States
                     Character.FlipLeft();
             }
 
-            if (Character.PixelAnimator.CurrentFrame > Character.Stats.Attack.Sequence[_attackSequence].Frame)
-            {
-                NextAttackInSequence();
-            }
-            
             Character.StopCoroutine(WaitingFinishAttack());
             Character.StopCoroutine(WaitingSequenceToContinue());
             StateMachine.ChangeState(Character.DashingState);
@@ -96,8 +91,6 @@ namespace Game.Scripts.Gameplay.Player.States
         {
             if (_skipAttack) return;
 
-            NextAttackInSequence();
-
             if (_inAttackProcess)
                 StartAttack();
             else
@@ -112,8 +105,10 @@ namespace Game.Scripts.Gameplay.Player.States
                 Character.Stats.Attack.Sequence[_attackSequence].Trigger,
                 Character.Stats.Attack.Sequence[_attackSequence].Offset,
                 Character.Stats.Attack.Sequence[_attackSequence].Rotation);
-            
+
             Character.StartAnimation(_attackSequence.ToString().ToLower(), false);
+            
+            NextAttackInSequence();
         }
 
         private void NextAttackInSequence()
@@ -150,16 +145,17 @@ namespace Game.Scripts.Gameplay.Player.States
         {
             var timeframe = 1.5f;
             var cachedSequence = _attackSequence;
-
+        
             while (timeframe > 0)
             {
                 yield return new WaitForFixedUpdate();
-
+        
                 timeframe -= Time.fixedDeltaTime;
-
-                if (_attackSequence != cachedSequence) yield break;
+        
+                if (_attackSequence != cachedSequence)
+                    yield break;
             }
-
+        
             _attackSequence = 0;
         }
     }
