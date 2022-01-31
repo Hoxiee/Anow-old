@@ -76,8 +76,6 @@ namespace Game.Scripts.Gameplay.Player.States
                 _attackSequence += 1;
             }
 
-            // Character.StopAnimation();
-            
             StateMachine.ChangeState(Character.DashingState);
         }
 
