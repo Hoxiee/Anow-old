@@ -38,7 +38,7 @@ namespace Game.Scripts.UI.HUD
         private void VisualizeFPS()
         {
             var fps = (int)(1f / Time.unscaledDeltaTime);
-            var fpsColor = (fps < 29 ? (fps < 14 ? "red" : "orange") : "lime");
+            var fpsColor = fps < 29 ? fps < 14 ? "red" : "orange" : "lime";
             counterText.text = $"<color={fpsColor}>{fps}</color>";
         }
     }
