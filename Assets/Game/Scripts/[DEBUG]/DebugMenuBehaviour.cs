@@ -35,14 +35,14 @@ namespace Game.Scripts
         [SerializeField] private InputField inputFieldDamageCount;
 
         private CharacterBehaviour _character;
-        private List<string> _logLines = new List<string>();
+        private readonly List<string> _logLines = new List<string>();
 
         private void Start()
         {
             debugMenu.SetActive(false);
             console.SetActive(false);
             ClearMenu();
-
+            
             Application.logMessageReceived += ConsoleLog;
         }
 
