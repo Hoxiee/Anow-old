@@ -20,7 +20,6 @@ namespace Game.Scripts.Core.Tools
             }
             catch (YamlException e)
             {
-                Debug.LogError($"YamlDeserializer: {e.Message}"); // TODO: Remove after debugging
                 return default;
             }
         }
