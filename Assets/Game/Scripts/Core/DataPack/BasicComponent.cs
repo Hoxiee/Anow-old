@@ -90,7 +90,7 @@ namespace Game.Scripts.Core.DataPack
                     return Localization[GameConfig.DefaultLanguage][key];
                 }
             }
-            else if (Localization.First().Value.ContainsKey(key))
+            else if (Localization.FirstOrDefault().Value != null && Localization.First().Value.ContainsKey(key))
             {
                 return Localization.First().Value[key];
             }
