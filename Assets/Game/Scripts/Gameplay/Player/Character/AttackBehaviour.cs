@@ -17,7 +17,7 @@ namespace Game.Scripts.Gameplay.Player.Character
                 _targets[i].GetComponent<IDamageable>().ApplyDamage(damage);
             }
         }
-        
+
         internal void UpdateTrigger(Vector2 trigger, Vector2 offset, float rotation)
         {
             triggerCollider.size = trigger;
