@@ -41,9 +41,10 @@ attack:
             damage: 14
             frame: 1
             triggers:
-                - shape: Circle
-                  radius: 3
+                - shape: Capsule
+                  size: {x: 1, y: 0}
                   offset: {x: -3, y: 0.15}
+                  rotation: 79
 
 # OBTAINING TYPE: Free for start
 obtaining:

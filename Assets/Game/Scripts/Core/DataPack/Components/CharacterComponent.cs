@@ -222,7 +222,6 @@ namespace Game.Scripts.Core.DataPack.Components
         {
             public AttackTriggerShape Shape;
             public Vector2 Size;
-            public float Radius;
             public Vector2 Offset;
             public float Rotation;
         }
@@ -247,7 +246,7 @@ namespace Game.Scripts.Core.DataPack.Components
         public enum AttackTriggerShape
         {
             Cube,
-            Circle
+            Capsule
         }
     }
 }

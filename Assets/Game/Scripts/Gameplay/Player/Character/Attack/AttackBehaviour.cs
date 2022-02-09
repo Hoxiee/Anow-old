@@ -52,11 +52,12 @@ namespace Game.Scripts.Gameplay.Player.Character.Attack
                         boxCollider.transform.localPosition = trigger.Offset;
                         boxCollider.transform.localEulerAngles = new Vector3(0, 0, trigger.Rotation);
                         break;
-                    case CharacterComponent.AttackTriggerShape.Circle:
-                        var circleCollider = triggerObject.AddComponent<CircleCollider2D>();
-                        circleCollider.isTrigger = true;
-                        circleCollider.radius = trigger.Radius;
-                        circleCollider.transform.localPosition = trigger.Offset;
+                    case CharacterComponent.AttackTriggerShape.Capsule:
+                        var capsuleCollider = triggerObject.AddComponent<CapsuleCollider2D>();
+                        capsuleCollider.isTrigger = true;
+                        capsuleCollider.size = trigger.Size;
+                        capsuleCollider.transform.localPosition = trigger.Offset;
+                        capsuleCollider.transform.localEulerAngles = new Vector3(0, 0, trigger.Rotation);
                         break;
                     default:
                         throw new ArgumentOutOfRangeException();
