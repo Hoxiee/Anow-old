@@ -74,6 +74,11 @@ namespace Game.Scripts.Gameplay.Player.States
                     Character.FlipLeft();
             }
 
+            if (Character.PixelAnimator.CurrentFrame + 1 > Character.Stats.Attack.Sequence[_attackSequence].Frame)
+            {
+                NextAttackInSequence();
+            }
+
             Character.StopCoroutine(WaitingFinishAttack());
             Character.StopCoroutine(WaitingSequenceToContinue());
             StateMachine.ChangeState(Character.DashingState);
@@ -81,7 +86,7 @@ namespace Game.Scripts.Gameplay.Player.States
 
         private void OnFrameChanged(int frame)
         {
-            if (frame == Character.Stats.Attack.Sequence[_attackSequence].Frame - 1)
+            if (frame + 1 == Character.Stats.Attack.Sequence[_attackSequence].Frame)
             {
                 Character.AttackBehaviour.Attack(Character.Stats.Attack.Sequence[_attackSequence].Damage);
             }
@@ -90,6 +95,8 @@ namespace Game.Scripts.Gameplay.Player.States
         private void OnAnimationFinished()
         {
             if (_skipAttack) return;
+            
+            NextAttackInSequence();
 
             if (_inAttackProcess)
                 StartAttack();
@@ -104,8 +111,6 @@ namespace Game.Scripts.Gameplay.Player.States
             Character.AttackBehaviour.UpdateTriggers(Character.Stats.Attack.Sequence[_attackSequence].Triggers);
 
             Character.StartAnimation(_attackSequence.ToString().ToLower(), false);
-            
-            NextAttackInSequence();
         }
 
         private void NextAttackInSequence()
