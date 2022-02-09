@@ -8,7 +8,7 @@ namespace Game.Scripts.Gameplay.Player.Character.Attack
     {
         private AttackBehaviour _attackBehaviour;
         
-        private void Start()
+        private void Awake()
         {
             _attackBehaviour = GetComponentInParent<AttackBehaviour>();
         }
