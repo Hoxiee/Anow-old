@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using Game.Scripts.Core.Settings;
 using UnityEngine;
 using UnityEngine.UI;
 

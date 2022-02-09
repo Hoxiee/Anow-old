@@ -3,7 +3,6 @@ using System.IO;
 using Game.Scripts.Core.Animator;
 using Game.Scripts.Core.Settings;
 using Game.Scripts.Core.Tools;
-using Game.Scripts.Gameplay;
 using UnityEngine;
 using YamlDotNet.Serialization;
 

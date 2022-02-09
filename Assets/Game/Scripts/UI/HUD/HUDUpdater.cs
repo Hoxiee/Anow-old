@@ -1,6 +1,5 @@
 ﻿using System.Collections.Generic;
 using Game.Scripts.Core.DataPack;
-using Game.Scripts.Gameplay;
 using Game.Scripts.Gameplay.Player;
 using UnityEngine;
 using UnityEngine.UI;

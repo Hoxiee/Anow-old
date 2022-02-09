@@ -1,5 +1,4 @@
 using System;
-using Game.Scripts.Core.DataPack;
 using Game.Scripts.Core.DataPack.Components;
 using Game.Scripts.Gameplay.Camera;
 using Game.Scripts.Gameplay.Player.Character;

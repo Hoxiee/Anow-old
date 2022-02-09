@@ -1,5 +1,4 @@
-﻿using System;
-using Game.Scripts.Core.Settings;
+﻿using Game.Scripts.Core.Settings;
 using UnityEngine;
 using UnityEngine.UI;
 

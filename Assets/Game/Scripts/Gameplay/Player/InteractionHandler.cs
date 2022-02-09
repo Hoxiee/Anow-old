@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using Game.Scripts.Gameplay.Entity;
 using UnityEngine;
 using UnityEngine.UI;
