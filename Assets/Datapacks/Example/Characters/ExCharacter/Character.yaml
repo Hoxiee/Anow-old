@@ -42,8 +42,8 @@ attack:
             frame: 1
             triggers:
                 - shape: Capsule
-                  size: {x: 1, y: 0}
-                  offset: {x: -3, y: 0.15}
+                  size: {x: 3, y: 3}
+                  offset: {x: 1, y: 0.15}
                   rotation: 79
 
 # OBTAINING TYPE: Free for start
