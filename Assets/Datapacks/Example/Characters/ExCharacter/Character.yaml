@@ -18,7 +18,7 @@ data:
     def_regen: 3            # [0-100] {0} # 0 - Not regen
     speed: 1.1              # [0.1-5.0] {1.0} # Character movement speed (in units per second)
     dash:                   # Remove if doesn't have a dash or set type to None
-        type: Dash          # [None, Dash, DashWithDamage] {None}
+        type: Dash          # [None, Dash] {None}
         stamina: 30         # [1-30] {3} # Maximal count dash
         length: 7           # [1-12] {6} # Dash length (in units)
         cooldown: 0.3       # [0.1-100] {0.5} # Cooldown between dash
@@ -27,18 +27,23 @@ data:
 # Each attack duration depends on animation frames count
 # Important for declaration
 attack:
-    weapon: Staff           # [Gauntlet, Sword, Spear, Staff]
-    sequence:                  # attack[1-6] # Attacks in sequence
+    weapon: Staff
+    sequence:
         attack1:
-            damage: 10              # [1-100] {5} # Attack power
-            frame: 1                # [1-lastFrame] # Frame where the damage is done
-            trigger: {x: 2, y: 2}   # Trigger size. If y is 0, then will be used character height
-            trigger_offset: {x: 0.8, y: 0}  # Trigger offset from center
+            damage: 10
+            frame: 1
+            triggers:
+                - shape: Cube
+                  size: {x: 1, y: 0}
+                  offset: {x: 1, y: 0.15}
+                  rotation: 0
         attack2:
-            damage: 14              # [1-100] {5} # Attack power
-            frame: 1                # [1-lastFrame] # Frame where the damage is done
-            trigger: {x: 2, y: 2}   # Trigger size. If y is 0, then will be used character height
-            trigger_offset: {x: 0.8, y: 0}  # Trigger offset from center
+            damage: 14
+            frame: 1
+            triggers:
+                - shape: Circle
+                  radius: 3
+                  offset: {x: -3, y: 0.15}
 
 # OBTAINING TYPE: Free for start
 obtaining:

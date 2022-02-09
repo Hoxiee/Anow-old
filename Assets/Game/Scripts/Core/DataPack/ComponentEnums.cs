@@ -1,4 +1,4 @@
-﻿namespace Game.Scripts.Gameplay
+﻿namespace Game.Scripts.Core.DataPack
 {
     public enum Rare
     {
@@ -29,20 +29,22 @@
         Sword,
         Spear,
         Staff,
+        Claw,
     }
-    
+
     public enum WeaponPartType
     {
         SwordHandle,
         SwordBlade,
     }
-    
+
     public enum EnemyAttackType
     {
         Melee,
         Range,
         Combined
     }
+
 
     public enum CharacterObtainingType
     {
@@ -56,7 +58,6 @@
     public enum CharacterDashType
     {
         None,
-        Dash,
-        DashWithDamage,
+        Dash
     }
 }

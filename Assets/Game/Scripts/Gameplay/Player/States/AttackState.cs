@@ -101,10 +101,7 @@ namespace Game.Scripts.Gameplay.Player.States
         {
             _inAttackProcess = false;
 
-            Character.AttackBehaviour.UpdateTrigger(
-                Character.Stats.Attack.Sequence[_attackSequence].Trigger,
-                Character.Stats.Attack.Sequence[_attackSequence].Offset,
-                Character.Stats.Attack.Sequence[_attackSequence].Rotation);
+            Character.AttackBehaviour.UpdateTriggers(Character.Stats.Attack.Sequence[_attackSequence].Triggers);
 
             Character.StartAnimation(_attackSequence.ToString().ToLower(), false);
             

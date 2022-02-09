@@ -119,10 +119,19 @@ namespace Game.Scripts.Core.DataPack.Components
                         $"{keyValuePair.Key.ToString().ToLower()} does not contain frame number {keyValuePair.Value.Frame}");
                 }
 
-                if (keyValuePair.Value.Trigger.y == 0)
+                if (keyValuePair.Value.Triggers.Contains(null))
                 {
-                    Attack.Sequence[keyValuePair.Key].Trigger =
-                        new Vector2(keyValuePair.Value.Trigger.x, CharacterHeight / 100);
+                    NotLoaded(componentPath,
+                        $"No element of the sequence should be null");
+                }
+
+                for (var i = 0; i < keyValuePair.Value.Triggers.Count; i++)
+                {
+                    if (keyValuePair.Value.Triggers[i].Size.y == 0)
+                    {
+                        Attack.Sequence[keyValuePair.Key].Triggers[i].Size = 
+                            new Vector2(keyValuePair.Value.Triggers[i].Size.x, CharacterHeight / 100);
+                    }
                 }
             }
             #endregion
@@ -160,7 +169,7 @@ namespace Game.Scripts.Core.DataPack.Components
         public class CharacterAttack
         {
             public WeaponType Weapon;
-            public Dictionary<AttackNumber, AttackTrigger> Sequence = new Dictionary<AttackNumber, AttackTrigger>();
+            public Dictionary<AttackNumber, AttackData> Sequence = new Dictionary<AttackNumber, AttackData>();
         }
 
         [System.Serializable]
@@ -202,14 +211,20 @@ namespace Game.Scripts.Core.DataPack.Components
         }
 
         [System.Serializable]
-        public class AttackTrigger
+        public class AttackData
         {
             public int Damage;
             public int Frame;
-            public Vector2 Trigger;
-            [YamlMember(Alias = "trigger_offset")]
+            public List<AttackTrigger> Triggers;
+        }
+
+        [System.Serializable]
+        public class AttackTrigger
+        {
+            public AttackTriggerShape Shape;
+            public Vector2 Size;
+            public float Radius;
             public Vector2 Offset;
-            [YamlMember(Alias = "trigger_rotation")]
             public float Rotation;
         }
 
@@ -228,6 +243,12 @@ namespace Game.Scripts.Core.DataPack.Components
             Attack4,
             Attack5,
             Attack6
+        }
+
+        public enum AttackTriggerShape
+        {
+            Cube,
+            Circle
         }
     }
 }

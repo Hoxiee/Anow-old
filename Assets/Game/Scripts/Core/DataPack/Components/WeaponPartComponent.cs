@@ -1,6 +1,4 @@
-﻿using Game.Scripts.Gameplay;
-
-namespace Game.Scripts.Core.DataPack.Components
+﻿namespace Game.Scripts.Core.DataPack.Components
 {
     [System.Serializable]
     public class WeaponPartComponent : BasicComponent
@@ -12,6 +10,6 @@ namespace Game.Scripts.Core.DataPack.Components
     [System.Serializable]
     public class WeaponPartData
     {
-        // TODO: Fill weapon part data
+        public Rare Rare;
     }
 }

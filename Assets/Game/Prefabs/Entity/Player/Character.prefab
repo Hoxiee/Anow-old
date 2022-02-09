@@ -169,7 +169,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2969790575359401092}
-  - component: {fileID: 2628100536933176601}
   - component: {fileID: 8120043976596212801}
   m_Layer: 0
   m_Name: Attack
@@ -192,32 +191,6 @@ Transform:
   m_Father: {fileID: 9120471609114542928}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!61 &2628100536933176601
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7998035124123417707}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1, y: 1}
-    newSize: {x: 1, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 0.1, y: 0.1}
-  m_EdgeRadius: 0
 --- !u!114 &8120043976596212801
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -230,7 +203,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7326000e63f64eb1a5b9fbfe66fcab82, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  triggerCollider: {fileID: 2628100536933176601}
+  attackTriggerPrefab: {fileID: -33012249811053296, guid: bce44cd47718b2f4e914ede37f40c267,
+    type: 3}
 --- !u!1 &8609207829895993733
 GameObject:
   m_ObjectHideFlags: 0

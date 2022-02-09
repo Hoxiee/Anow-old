@@ -1,3 +1,4 @@
+using Game.Scripts.Core.DataPack;
 using Game.Scripts.Core.Settings;
 using Game.Scripts.Gameplay.Player.Character;
 using UnityEngine;
@@ -47,10 +48,6 @@ namespace Game.Scripts.Gameplay.Player.States
                 case CharacterDashType.Dash:
                 {
                     Character.Rigidbody.MovePosition(Character.Rigidbody.position + _direction * _currentDashingTime);
-                    break;
-                }
-                case CharacterDashType.DashWithDamage:
-                {
                     break;
                 }
                 default:

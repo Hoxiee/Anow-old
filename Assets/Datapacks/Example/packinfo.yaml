@@ -10,7 +10,7 @@ icon: icon.png                  # Datapack icon, preferably square (width=height
 # Connected component files in datapack (.yaml)
 components: 
     characters:
-        - Characters/First/Character.yaml
+        - Characters/First/FirstCharacter.yaml
         
         - Characters/ExCharacter/Character.yaml
         - Characters/OneStepFromEden/Character.yaml
