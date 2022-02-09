@@ -60,7 +60,7 @@ attack:
                 - shape: Cube               # [Cube, Capsule] {Cube}    # Trigger shape
                   size: {x: 3, y: 3}        # [0.1-5]                   # If y is 0, then will be used character height
                   offset: {x: 0, y: 0}      # [-10-10]                  # Trigger offset from center
-                  rotation: 45               # [0-360]                   # Trigger rotation
+                  rotation: 45              # [0-360]                   # Trigger rotation
 
 # OBTAINING TYPE: Free for start
 obtaining:
