@@ -20,6 +20,8 @@ namespace Game.Scripts.Gameplay.Player.Character.Attack
             {
                 target.GetComponent<IDamageable>().ApplyDamage(damage);
             }
+            
+            RemoveTriggers();
         }
 
         internal void AddTarget(GameObject target)
