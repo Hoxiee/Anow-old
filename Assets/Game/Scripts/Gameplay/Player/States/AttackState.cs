@@ -115,6 +115,8 @@ namespace Game.Scripts.Gameplay.Player.States
 
         private void NextAttackInSequence()
         {
+            Character.AttackBehaviour.RemoveTriggers();
+            
             _attackSequence = Character.Stats.Attack.Sequence.Count - 1 > (int)_attackSequence
                 ? _attackSequence + 1
                 : 0;
