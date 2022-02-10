@@ -46,10 +46,10 @@ namespace Game.Scripts.Gameplay.Player.Character
         #endregion
 
         #region DATA
-        internal float Hp { get; private set; }
-        internal float Def { get; private set; }
+        internal int Hp { get; private set; }
+        internal int Def { get; private set; }
         internal float DefRegenCooldown { get; private set; }
-        internal float Stamina { get; private set; }
+        internal int Stamina { get; private set; }
         internal float StaminaRegenCooldown { get; private set; }
         #endregion
 
@@ -167,14 +167,14 @@ namespace Game.Scripts.Gameplay.Player.Character
             }
         }
 
-        public void ApplyDamage(float damage)
+        public void ApplyDamage(int damage)
         {
             if (Hp <= 0) return;
             
             DefRegenCooldown = Stats.Data.DefRegen;
             DefRegenCooldown *= 1.25f;
             
-            var remainingDamage = 0f;
+            var remainingDamage = 0;
 
             if (Def > 0)
             {
