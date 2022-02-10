@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using DG.Tweening;
 using Game.Scripts.Core.DataPack;
 using Game.Scripts.Gameplay.Player.Character;
 using Game.Scripts.UI.CharacterSelectorUI;
@@ -23,15 +24,18 @@ namespace Game.Scripts
         [SerializeField] private Text consoleText;
 
         [Header("Debug Menu components")]
+        [SerializeField] private RectTransform sectionManagers;
+        [SerializeField] private Button buttonManagersToggle;
+        [Space]
         [SerializeField] private RectTransform managerMenuObject;
         [SerializeField] private RectTransform managerSceneObject;
 
-        [Header("All menu objects")]
+        [Header("Manager menu components")]
         [SerializeField] private CharacterSelectorMenu menuCharacterSelector;
         [SerializeField] private DataPackMenu menuDataPack;
 
-        [Header("Character state")]
-        [SerializeField] private GameObject characterCheatPanel;
+        [Header("Character active state")]
+        [SerializeField] private RectTransform characterCheatPanel;
         [SerializeField] private Text characterStatesLabel;
         [Space]
         [SerializeField] private Button buttonCharacterHeal;
@@ -43,6 +47,7 @@ namespace Game.Scripts
         
         private CharacterBehaviour _character;
         private readonly List<string> _logLines = new List<string>();
+        private bool _sectionManagersIsOpen;
 
         private void Start()
         {
@@ -52,6 +57,9 @@ namespace Game.Scripts
 
             _buttonCharacterHealText = buttonCharacterHeal.GetComponentInChildren<Text>();
             
+            sectionManagers.gameObject.SetActive(false);
+            sectionManagers.anchoredPosition = new Vector2(400, sectionManagers.anchoredPosition.y);
+
             Application.logMessageReceived += ConsoleLog;
         }
 
@@ -90,7 +98,7 @@ namespace Game.Scripts
                     
                     var isCharacter = _character != null;
 
-                    characterCheatPanel.SetActive(isCharacter);
+                    characterCheatPanel.gameObject.SetActive(isCharacter);
 
                     if (!isCharacter)
                         break;
@@ -161,7 +169,7 @@ namespace Game.Scripts
         private void ClearMenu()
         {
             _character = null;
-            characterCheatPanel.SetActive(false);
+            characterCheatPanel.gameObject.SetActive(false);
             characterStatesLabel.transform.parent.gameObject.SetActive(false);
         }
 
@@ -189,7 +197,40 @@ namespace Game.Scripts
             consoleText.text = string.Empty;
             _logLines.ForEach(x => consoleText.text += $"\n{x}");
         }
-        
+
+        public void ToggleSectionManagers()
+        {
+            _sectionManagersIsOpen = !_sectionManagersIsOpen;
+
+            const float tweenDuration = .5f;
+            
+            buttonManagersToggle.interactable = false;
+
+            if (_sectionManagersIsOpen)
+            {
+                sectionManagers.gameObject.SetActive(_sectionManagersIsOpen);
+
+                sectionManagers.DOAnchorPosX(0, tweenDuration);
+                Invoke(nameof(AfterSectionManagersOpened), tweenDuration);
+            }
+            else
+            {
+                sectionManagers.DOAnchorPosX(400, tweenDuration);
+                Invoke(nameof(AfterSectionManagersClosed), tweenDuration);
+            }
+        }
+
+        private void AfterSectionManagersOpened()
+        {
+            buttonManagersToggle.interactable = true;
+        }
+
+        private void AfterSectionManagersClosed()
+        {
+            sectionManagers.gameObject.SetActive(_sectionManagersIsOpen);
+            buttonManagersToggle.interactable = true;
+        }
+
         public void ChangeStateToNone()
         {
             ChangeState(DebugMenuStates.None);
