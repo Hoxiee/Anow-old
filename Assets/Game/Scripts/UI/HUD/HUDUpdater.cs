@@ -76,12 +76,14 @@ namespace Game.Scripts.UI.HUD
 
         private void OnUpdateDataUI()
         {
-            hpSlider.value = 1 / (_player.CurrentCharacter.Stats.Data.Hp / _player.CurrentCharacter.Hp);
+            hpSlider.maxValue = _player.CurrentCharacter.Stats.Data.Hp;
+            hpSlider.value = _player.CurrentCharacter.Hp;
             hpText.text = $"{_player.CurrentCharacter.Hp}/{_player.CurrentCharacter.Stats.Data.Hp}";
 
             if (_player.CurrentCharacter.Stats.Data.Def > 0)
             {
-                defSlider.value = 1 / (_player.CurrentCharacter.Stats.Data.Def / _player.CurrentCharacter.Def);
+                defSlider.maxValue = _player.CurrentCharacter.Stats.Data.Def;
+                defSlider.value = _player.CurrentCharacter.Def;
                 defText.text = $"{_player.CurrentCharacter.Def}/{_player.CurrentCharacter.Stats.Data.Def}";
             }
         }
