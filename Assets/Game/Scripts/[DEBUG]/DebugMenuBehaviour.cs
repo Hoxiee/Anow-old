@@ -17,30 +17,40 @@ namespace Game.Scripts
         [Header("General")]
         [SerializeField] private bool logging;
         
-        [Header("Menu and Console")]
-        [SerializeField] private GameObject debugMenu;
-        [SerializeField] private GameObject console;
+        [Header("Debug Menu and Console")]
+        [SerializeField] private RectTransform debugMenu;
+        [SerializeField] private RectTransform console;
         [SerializeField] private Text consoleText;
-        
-        [Header("All menu manager")]
-        [SerializeField] private CharacterSelectorMenu menuSelector;
+
+        [Header("Debug Menu components")]
+        [SerializeField] private RectTransform managerMenuObject;
+        [SerializeField] private RectTransform managerSceneObject;
+
+        [Header("All menu objects")]
+        [SerializeField] private CharacterSelectorMenu menuCharacterSelector;
         [SerializeField] private DataPackMenu menuDataPack;
 
         [Header("Character state")]
-        [SerializeField] private GameObject characterActiveState;
+        [SerializeField] private GameObject characterCheatPanel;
         [SerializeField] private Text characterStatesLabel;
         [Space]
-        [SerializeField] private Button buttonResetStamina;
-        [SerializeField] private InputField inputFieldDamageCount;
+        [SerializeField] private Button buttonCharacterHeal;
+        [SerializeField] private Button buttonCharacterDamage;
+        [SerializeField] private Button buttonCharacterResetStamina;
+        [SerializeField] private InputField inputFieldCharacterDamage;
 
+        private Text _buttonCharacterHealText;
+        
         private CharacterBehaviour _character;
         private readonly List<string> _logLines = new List<string>();
 
         private void Start()
         {
-            debugMenu.SetActive(false);
-            console.SetActive(false);
+            debugMenu.gameObject.SetActive(false);
+            console.gameObject.SetActive(false);
             ClearMenu();
+
+            _buttonCharacterHealText = buttonCharacterHeal.GetComponentInChildren<Text>();
             
             Application.logMessageReceived += ConsoleLog;
         }
@@ -57,7 +67,7 @@ namespace Game.Scripts
                 ToggleMenu();
             }
 
-            if (!debugMenu.activeSelf && Input.GetKeyDown(KeyCode.LeftAlt))
+            if (!debugMenu.gameObject.activeSelf && Input.GetKeyDown(KeyCode.LeftAlt))
             {
                 ToggleConsole();
             }
@@ -80,15 +90,32 @@ namespace Game.Scripts
                     
                     var isCharacter = _character != null;
 
-                    characterActiveState.SetActive(isCharacter);
+                    characterCheatPanel.SetActive(isCharacter);
 
                     if (!isCharacter)
                         break;
                     
-                    buttonResetStamina.gameObject.SetActive(_character.Stats.Data.Dash.Type != CharacterDashType.None);
+                    buttonCharacterResetStamina.gameObject
+                        .SetActive(_character.Stats.Data.Dash.Type != CharacterDashType.None);
+
+                    _buttonCharacterHealText.text = _character.Hp > 0 ? "heal" : "resurrect";
+                    
+                    buttonCharacterHeal.interactable =
+                        _character.Hp != _character.Stats.Data.Hp ||
+                        _character.Def != _character.Stats.Data.Def;
+                    
+                    buttonCharacterDamage.interactable =
+                        _character.Hp > 0;
+
+                    if (buttonCharacterResetStamina.gameObject.activeSelf)
+                    {
+                        buttonCharacterResetStamina.interactable =
+                            _character.Stamina != _character.Stats.Data.Dash.Stamina &&
+                            _character.Hp > 0;
+                    }
 
                     #region Character states label
-                    characterStatesLabel.transform.parent.gameObject.SetActive(console.activeSelf);
+                    characterStatesLabel.transform.parent.gameObject.SetActive(console.gameObject.activeSelf);
                     if (characterStatesLabel.transform.parent.gameObject.activeSelf)
                     {
                         if (_character.CurrentState() != null)
@@ -112,35 +139,35 @@ namespace Game.Scripts
 
         private void ToggleConsole()
         {
-            console.SetActive(!console.activeSelf);
+            console.gameObject.SetActive(!console.gameObject.activeSelf);
         }
 
         private void ToggleConsole(bool enable)
         {
-            console.SetActive(enable);
+            console.gameObject.SetActive(enable);
         }
 
         private void ToggleMenu()
         {
-            debugMenu.SetActive(!debugMenu.activeSelf);
-            ToggleConsole(debugMenu.activeSelf);
+            debugMenu.gameObject.SetActive(!debugMenu.gameObject.activeSelf);
+            ToggleConsole(debugMenu.gameObject.activeSelf);
             
             if (_character == null) return;
             
-            if (debugMenu.activeSelf) _character.Input.DeactivateInput();
+            if (debugMenu.gameObject.activeSelf) _character.Input.DeactivateInput();
             else _character.Input.ActivateInput();
         }
 
         private void ClearMenu()
         {
             _character = null;
-            characterActiveState.SetActive(false);
+            characterCheatPanel.SetActive(false);
             characterStatesLabel.transform.parent.gameObject.SetActive(false);
         }
 
         private void ConsoleLog(string condition, string trace, LogType type)
         {
-            if (console.activeSelf == false) ToggleConsole();
+            if (console.gameObject.activeSelf == false) ToggleConsole();
 
             var color = type switch
             {
@@ -228,7 +255,7 @@ namespace Game.Scripts
         {
             if (_character.Hp <= 0) return;
             
-            var damageCount = Convert.ToInt32(inputFieldDamageCount.text);
+            var damageCount = Convert.ToInt32(inputFieldCharacterDamage.text);
             
             if (logging)
             {
