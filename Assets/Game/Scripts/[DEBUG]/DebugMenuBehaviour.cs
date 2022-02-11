@@ -42,12 +42,12 @@ namespace Game.Scripts
         [SerializeField] private Button buttonCharacterDamage;
         [SerializeField] private Button buttonCharacterResetStamina;
         [SerializeField] private InputField inputFieldCharacterDamage;
-
-        private Text _buttonCharacterHealText;
         
         private CharacterBehaviour _character;
         private readonly List<string> _logLines = new List<string>();
         private bool _sectionManagersIsOpen;
+        
+        private Text _buttonCharacterHealText;
 
         private void Start()
         {
