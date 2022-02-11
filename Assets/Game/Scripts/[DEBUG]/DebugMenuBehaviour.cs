@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using DG.Tweening;
 using Game.Scripts.Core.DataPack;
 using Game.Scripts.Gameplay.Player.Character;
+using Game.Scripts.UI.Base;
 using Game.Scripts.UI.CharacterSelectorUI;
 using UnityEngine;
 using UnityEngine.UI;
@@ -41,7 +42,8 @@ namespace Game.Scripts
         private CharacterBehaviour _character;
         private readonly List<string> _logLines = new List<string>();
         private bool _sectionManagersIsOpen;
-        
+
+        private MenuManager _menuManager;
         private Text _buttonCharacterHealText;
 
         private void Start()
@@ -51,6 +53,7 @@ namespace Game.Scripts
             ClearMenu();
 
             _buttonCharacterHealText = buttonCharacterHeal.GetComponentInChildren<Text>();
+            _menuManager = FindObjectOfType<MenuManager>();
             
             sectionManagers.gameObject.SetActive(false);
             sectionManagers.anchoredPosition = new Vector2(400, sectionManagers.anchoredPosition.y);
@@ -241,6 +244,11 @@ namespace Game.Scripts
             ChangeState(DebugMenuStates.CharacterActive);
         }
 
+        public void MenuManagerCloseMenu()
+        {
+            _menuManager.CurrentMenu.Hide();
+        }
+        
         public void ChangeState(DebugMenuStates newState)
         {
             currentDebugState = newState;

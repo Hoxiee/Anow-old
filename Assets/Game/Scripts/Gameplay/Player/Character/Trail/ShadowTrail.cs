@@ -28,12 +28,13 @@ namespace Game.Scripts.Gameplay.Player.Character.Trail
         private void SpawnShadow()
         {
             var shadow = Instantiate(shadowPrefab, transform.position, transform.rotation);
-            
+
             Destroy(shadow, destroyTime);
 
             var shadowRenderer = shadow.GetComponent<SpriteRenderer>();
-            shadow.transform.localPosition = transform.localPosition;
             shadow.transform.localScale = transform.localScale;
+            shadow.transform.localPosition = transform.localPosition +
+                                             spriteRenderer.transform.localPosition * shadow.transform.localScale.x;
             shadowRenderer.sprite = spriteRenderer.sprite;
             shadowRenderer.size = spriteRenderer.size;
             shadowRenderer.color = new Color(0.5f, 0.5f, 0.5f, 0.5f);

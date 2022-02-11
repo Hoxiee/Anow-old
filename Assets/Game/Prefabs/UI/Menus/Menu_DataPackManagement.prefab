@@ -977,7 +977,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5412306791692749853}
-  - component: {fileID: 5412306791692749855}
   - component: {fileID: 5412306791692749854}
   m_Layer: 5
   m_Name: Menu_DataPackManagement
@@ -1007,14 +1006,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: -32, y: -32}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!222 &5412306791692749855
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5412306791692749852}
-  m_CullTransparentMesh: 1
 --- !u!114 &5412306791692749854
 MonoBehaviour:
   m_ObjectHideFlags: 0
