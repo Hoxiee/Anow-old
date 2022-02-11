@@ -11,6 +11,8 @@ namespace Game.Scripts.Gameplay.Player
         [SerializeField] private HUDUpdater hudPrefab;
         [SerializeField] private new CameraFollowing camera;
 
+        public Action PlayerSpawned;
+
         public void SpawnPlayer()
         {
             var player = Instantiate(playerPrefab);
@@ -21,6 +23,8 @@ namespace Game.Scripts.Gameplay.Player
             var hud = Instantiate(hudPrefab, Vector3.zero, Quaternion.identity, canvas.transform);
             hud.transform.SetAsFirstSibling();
             hud.Init(player);
+            
+            PlayerSpawned?.Invoke();
         }
     }
 }
