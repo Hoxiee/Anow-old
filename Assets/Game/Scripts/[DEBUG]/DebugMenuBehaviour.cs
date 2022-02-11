@@ -4,7 +4,6 @@ using DG.Tweening;
 using Game.Scripts.Core.DataPack;
 using Game.Scripts.Gameplay.Player.Character;
 using Game.Scripts.UI.CharacterSelectorUI;
-using Game.Scripts.UI.DataPackUI;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -29,10 +28,6 @@ namespace Game.Scripts
         [Space]
         [SerializeField] private RectTransform managerMenuObject;
         [SerializeField] private RectTransform managerSceneObject;
-
-        [Header("Manager menu components")]
-        [SerializeField] private CharacterSelectorMenu menuCharacterSelector;
-        [SerializeField] private DataPackMenu menuDataPack;
 
         [Header("Character active state")]
         [SerializeField] private RectTransform characterCheatPanel;
@@ -202,7 +197,7 @@ namespace Game.Scripts
         {
             _sectionManagersIsOpen = !_sectionManagersIsOpen;
 
-            const float tweenDuration = .5f;
+            const float tweenDuration = .25f;
             
             buttonManagersToggle.interactable = false;
 

@@ -163,7 +163,6 @@ GameObject:
   - component: {fileID: 3745867258159350786}
   - component: {fileID: 3745867258159350785}
   - component: {fileID: -3257129818289800613}
-  - component: {fileID: 6323196666585894803}
   - component: {fileID: 8608506378201845088}
   m_Layer: 5
   m_Name: Card_Character
@@ -243,7 +242,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
-    m_Mode: 1
+    m_Mode: 0
     m_WrapAround: 0
     m_SelectOnUp: {fileID: 0}
     m_SelectOnDown: {fileID: 0}
@@ -290,25 +289,6 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   m_IsOn: 0
---- !u!95 &6323196666585894803
-Animator:
-  serializedVersion: 3
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3745867258159350791}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 0054b84ab7fc7e444a0a8fbd0af4dd95, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!114 &8608506378201845088
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -324,7 +304,6 @@ MonoBehaviour:
   character:
     Id: 
     DataPackId: 
-    Framerate: 5
     IconPath: 
     Data:
       Hp: 100
@@ -339,8 +318,6 @@ MonoBehaviour:
         Regen: 3
     Attack:
       Weapon: 0
-      Damage: 5
-      Cooldown: 0
     Obtaining:
       Method: 0
       Currency: 0
@@ -352,8 +329,12 @@ MonoBehaviour:
     Visual:
       Trail: 0
       Color: {r: 0, g: 0, b: 0, a: 0}
+      Width: 0.9
     Art: {fileID: 0}
     CharacterPixelHeight: 0
     CharacterHeight: 0
     ArtPath: 
   iconImage: {fileID: 3745867257674887313}
+  duration: 0.25
+  normalSize: {x: 1, y: 1}
+  selectedSize: {x: 1.1, y: 1.1}

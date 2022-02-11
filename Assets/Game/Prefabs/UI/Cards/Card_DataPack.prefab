@@ -323,7 +323,6 @@ GameObject:
   - component: {fileID: 4266547277495888459}
   - component: {fileID: 4266547277495888452}
   - component: {fileID: 5041211075818775930}
-  - component: {fileID: 4432194034427062326}
   - component: {fileID: 634434137810666838}
   m_Layer: 5
   m_Name: Card_DataPack
@@ -406,7 +405,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
-    m_Mode: 2
+    m_Mode: 0
     m_WrapAround: 0
     m_SelectOnUp: {fileID: 0}
     m_SelectOnDown: {fileID: 0}
@@ -453,25 +452,6 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
   m_IsOn: 0
---- !u!95 &4432194034427062326
-Animator:
-  serializedVersion: 3
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4266547277495888455}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 00812a10d1e4c8645bf5c26d60df40cc, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!114 &634434137810666838
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -485,6 +465,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   packInfo:
+    <Id>k__BackingField: 
     <Name>k__BackingField: 
     <Version>k__BackingField: 
     <GameVersion>k__BackingField: 
@@ -504,10 +485,16 @@ MonoBehaviour:
       <WeaponParts>k__BackingField: []
       <Enemies>k__BackingField: []
       <Items>k__BackingField: []
-    NotLoadedComponentPaths: []
+    NotLoadedComponents: []
   iconImage: {fileID: 4266547278250940132}
   headerText: {fileID: 4266547277191808693}
   descriptionText: {fileID: 4266547276675911548}
+  duration: 0.25
+  normalSize: {x: 1, y: 1}
+  selectedSize: {x: 1.01, y: 1.01}
+  normalColor: {r: 0.39215687, g: 0.39215687, b: 0.39215687, a: 0.63529414}
+  selectedColor: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 0.74509805}
+  backgroundImage: {fileID: 5660561290044609819}
 --- !u!1 &4266547278224225714
 GameObject:
   m_ObjectHideFlags: 0
@@ -746,7 +733,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.3962264, g: 0.3962264, b: 0.3962264, a: 0.63529414}
+  m_Color: {r: 0.39215687, g: 0.39215687, b: 0.39215687, a: 0.63529414}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1

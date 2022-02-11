@@ -16,8 +16,6 @@ namespace Game.Scripts.Gameplay.Player.Character
     {
         [SerializeField] private CharacterComponent character;
         [Space]
-        [SerializeField] private AttackBehaviour attackPrefab;
-        [Space]
         [SerializeField] private Material trailColorMaterial;
         [SerializeField] private GameObject trailShadowPrefab;
 

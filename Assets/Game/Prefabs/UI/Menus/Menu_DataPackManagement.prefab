@@ -978,7 +978,6 @@ GameObject:
   m_Component:
   - component: {fileID: 5412306791692749853}
   - component: {fileID: 5412306791692749855}
-  - component: {fileID: 5412306791692749848}
   - component: {fileID: 5412306791692749854}
   m_Layer: 5
   m_Name: Menu_DataPackManagement
@@ -1016,25 +1015,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5412306791692749852}
   m_CullTransparentMesh: 1
---- !u!95 &5412306791692749848
-Animator:
-  serializedVersion: 3
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5412306791692749852}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 1447dd7dfa4c9774fb091b21293b51e8, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!114 &5412306791692749854
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1047,9 +1027,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 70a7b09bdd4d4773bdb1d6112f35edd3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  packStorageSO: {fileID: 11400000, guid: 1ddd6828ed6dc5a4c82c29f11e559fec, type: 2}
   contentGroup: {fileID: 5412306790955247663}
-  cardPrefab: {fileID: 4266547277495888455, guid: ed137abf386fb60498335f363f851e2f,
+  cardPrefab: {fileID: 634434137810666838, guid: ed137abf386fb60498335f363f851e2f,
     type: 3}
   headerText: {fileID: 5412306789749504348}
   infoText: {fileID: 5412306791418606925}

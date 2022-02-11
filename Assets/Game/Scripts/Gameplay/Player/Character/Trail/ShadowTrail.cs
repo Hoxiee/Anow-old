@@ -32,10 +32,10 @@ namespace Game.Scripts.Gameplay.Player.Character.Trail
             Destroy(shadow, destroyTime);
 
             var shadowRenderer = shadow.GetComponent<SpriteRenderer>();
-            shadowRenderer.transform.localPosition = spriteRenderer.transform.parent.localPosition;
+            shadow.transform.localPosition = transform.localPosition;
+            shadow.transform.localScale = transform.localScale;
             shadowRenderer.sprite = spriteRenderer.sprite;
             shadowRenderer.size = spriteRenderer.size;
-            shadowRenderer.transform.localScale = spriteRenderer.transform.localScale;
             shadowRenderer.color = new Color(0.5f, 0.5f, 0.5f, 0.5f);
         }
     }

@@ -593,7 +593,6 @@ GameObject:
   m_Component:
   - component: {fileID: 9171388523239148228}
   - component: {fileID: 9171388523239148226}
-  - component: {fileID: 9171388523239148225}
   - component: {fileID: 9171388523239148227}
   m_Layer: 5
   m_Name: Menu_CharacterSelector
@@ -632,25 +631,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 9171388523239148229}
   m_CullTransparentMesh: 1
---- !u!95 &9171388523239148225
-Animator:
-  serializedVersion: 3
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9171388523239148229}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 1447dd7dfa4c9774fb091b21293b51e8, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorControllerStateOnDisable: 0
 --- !u!114 &9171388523239148227
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -664,8 +644,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   characterVisualizer: {fileID: 9171388525080750159}
-  characterContentGroup: {fileID: 9171388523362740040}
-  characterCardPrefab: {fileID: 3745867258159350791, guid: 57276d65fcd83514e9fba045ae04dd3a,
+  contentGroup: {fileID: 9171388523362740040}
+  characterCardPrefab: {fileID: 8608506378201845088, guid: 57276d65fcd83514e9fba045ae04dd3a,
     type: 3}
   characterNameText: {fileID: 9171388524213802677}
   characterDataText: {fileID: 9171388523705279468}
@@ -1089,9 +1069,9 @@ MonoBehaviour:
           m_BoolArgument: 0
         m_CallState: 2
       - m_Target: {fileID: 9171388523239148227}
-        m_TargetAssemblyTypeName: Game.Scripts.UI.CharactersUI.CharacterSelectorMenuBehaviour,
+        m_TargetAssemblyTypeName: Game.Scripts.UI.CharacterSelectorUI.CharacterSelectorMenu,
           Assembly-CSharp
-        m_MethodName: CloseMenu
+        m_MethodName: Hide
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

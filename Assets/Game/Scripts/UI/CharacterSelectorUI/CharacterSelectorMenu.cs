@@ -1,7 +1,6 @@
 ﻿using System.Linq;
 using Game.Scripts.Core.DataPack;
 using Game.Scripts.Core.DataPack.Components;
-using Game.Scripts.Gameplay;
 using Game.Scripts.Gameplay.Player;
 using Game.Scripts.UI.Base;
 using UnityEngine;
@@ -10,53 +9,50 @@ using UnityEngine.UI;
 
 namespace Game.Scripts.UI.CharacterSelectorUI
 {
-    [RequireComponent(typeof(Animator))]
-    public class CharacterSelectorMenu : AbstractMenu
+    public class CharacterSelectorMenu : Menu
     {
-        #region SERIALIZED FIELDS
         [Header("General")]
         [SerializeField] private CharacterVisualization characterVisualizer;
 
         [Header("Selector list")]
-        [SerializeField] private GameObject characterContentGroup;
-        [SerializeField] private GameObject characterCardPrefab;
+        [SerializeField] private GameObject contentGroup;
+        [SerializeField] private CharacterCard characterCardPrefab;
         
         [Header("Character info")]
         [SerializeField] private Text characterNameText;
         [SerializeField] private Text characterDataText;
         [SerializeField] private Text characterWeaponDataText;
         [SerializeField] private Text characterDescriptionText;
-        #endregion
 
-        #region PRIVATE FIELDS
         private DataPackStorageSO _dataPackStorage;
-        private EventSystem _eventSystem;
         private CharacterComponent _character;
         private PlayerSpawner _playerSpawner;
+        private EventSystem _eventSystem;
         private PlayerBehaviour _player;
-        #endregion
 
-        protected override void OnAwake()
+        protected override void Init()
         {
-            _dataPackStorage = FindObjectOfType<DataPackLoader>().DataPackStorage;
-            _eventSystem = FindObjectOfType<EventSystem>();
-            _playerSpawner = FindObjectOfType<PlayerSpawner>();
-            _player = FindObjectOfType<PlayerBehaviour>();
+            _dataPackStorage ??= FindObjectOfType<DataPackLoader>().DataPackStorage;
+            _playerSpawner ??= FindObjectOfType<PlayerSpawner>();
+            _player ??= FindObjectOfType<PlayerBehaviour>();
+            _eventSystem ??= EventSystem.current;
         }
 
-        protected override void OnBeforeMenuOpened()
+        public override void Show()
         {
+            base.Show();
+            
             InstantiateCharacterCards();
+            
+            var cardObject = contentGroup.GetComponentInChildren<CharacterCard>().gameObject;
+            if (cardObject != null)
+                _eventSystem.SetSelectedGameObject(cardObject);
         }
 
-        protected override void OnAfterMenuOpened()
+        public override void Hide()
         {
-            _eventSystem.SetSelectedGameObject(
-                characterContentGroup.GetComponentInChildren<CharacterCard>().gameObject);
-        }
-        
-        protected override void OnAfterMenuClosed()
-        {
+            base.Hide();
+            
             DestroyCharacterCards();
         }
 
@@ -88,15 +84,15 @@ namespace Game.Scripts.UI.CharacterSelectorUI
         {
             if (_dataPackStorage.AllCharacters.Count == 0) return;
 
-            foreach (var character in _dataPackStorage.AllCharacters.OrderBy(ch => ch.Id))
-                Instantiate(characterCardPrefab, characterContentGroup.transform)
-                    .GetComponent<CharacterCard>()
-                    .Init(character);
+            foreach (var character in _dataPackStorage.AllCharacters.OrderBy(ch => ch.Id).ToList())
+            {
+                Instantiate(characterCardPrefab, contentGroup.transform).Init(character);
+            }
         }
 
         private void DestroyCharacterCards()
         {
-            foreach (var characterCard in characterContentGroup.GetComponentsInChildren<CharacterCard>())
+            foreach (var characterCard in contentGroup.GetComponentsInChildren<CharacterCard>())
                 Destroy(characterCard.gameObject);
         }
 

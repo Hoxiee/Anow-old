@@ -6,44 +6,42 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-namespace Game.Scripts.UI.DataPackUI
+namespace Game.Scripts.UI.DataPackManagementUI
 {
-    public class DataPackMenu : AbstractMenu
+    public class DataPackManagementMenu : Menu
     {
-        #region SERIALIZED FIELDS
         [Header("DataPack list")]
         [SerializeField] private GameObject contentGroup;
-        [SerializeField] private GameObject cardPrefab;
+        [SerializeField] private DataPackCard cardPrefab;
 
         [Header("DataPack info")]
         [SerializeField] private Text headerText;
         [SerializeField] private Text infoText;
-        #endregion
-
-        #region PRIVATE FIELD
+        
         private DataPackStorageSO _dataPackStorage;
         private EventSystem _eventSystem;
-        #endregion
-
-        protected override void OnAwake()
+        
+        protected override void Init()
         {
             _dataPackStorage = FindObjectOfType<DataPackLoader>().DataPackStorage;
             _eventSystem = FindObjectOfType<EventSystem>();
         }
-        
-        protected override void OnBeforeMenuOpened()
-        {
-            InstantiateDataPackCards();
-        }
 
-        protected override void OnAfterMenuOpened()
+        public override void Show()
         {
-            _eventSystem.SetSelectedGameObject(
-                contentGroup.GetComponentInChildren<DataPackCard>().gameObject);
+            base.Show();
+            
+            InstantiateDataPackCards();
+            
+            var cardObject = contentGroup.GetComponentInChildren<DataPackCard>().gameObject;
+            if (cardObject != null)
+                _eventSystem.SetSelectedGameObject(cardObject);
         }
         
-        protected override void OnAfterMenuClosed()
+        public override void Hide()
         {
+            base.Hide();
+            
             DestroyDataPackCards();
         }
 
@@ -51,10 +49,10 @@ namespace Game.Scripts.UI.DataPackUI
         {
             if (_dataPackStorage.DataPacks.Count == 0) return;
 
-            foreach (var dataPackCard in _dataPackStorage.DataPacks.OrderBy(pack => pack.Name).ToList())
-                Instantiate(cardPrefab, contentGroup.transform)
-                    .GetComponent<DataPackCard>()
-                    .Init(dataPackCard);
+            foreach (var dataPack in _dataPackStorage.DataPacks.OrderBy(pack => pack.Name).ToList())
+            {
+                Instantiate(cardPrefab, contentGroup.transform).Init(dataPack);
+            }
         }
 
         private void DestroyDataPackCards()
