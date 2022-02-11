@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using DG.Tweening;
 using Game.Scripts.Core.DataPack;
+using Game.Scripts.Gameplay.Player;
 using Game.Scripts.Gameplay.Player.Character;
 using Game.Scripts.UI.Base;
 using UnityEngine;
@@ -38,10 +39,11 @@ namespace Game.Scripts
         [SerializeField] private Button buttonCharacterResetStamina;
         [SerializeField] private InputField inputFieldCharacterDamage;
         
-        private CharacterBehaviour _character;
         private readonly List<string> _logLines = new List<string>();
         private bool _sectionManagersIsOpen;
 
+        private PlayerBehaviour _player;
+        private PlayerSpawner _playerSpawner;
         private MenuManager _menuManager;
         private Text _buttonCharacterHealText;
 
@@ -51,17 +53,22 @@ namespace Game.Scripts
             console.gameObject.SetActive(false);
             ClearMenu();
 
-            _buttonCharacterHealText = buttonCharacterHeal.GetComponentInChildren<Text>();
+            _playerSpawner = FindObjectOfType<PlayerSpawner>();
             _menuManager = FindObjectOfType<MenuManager>();
+            _buttonCharacterHealText = buttonCharacterHeal.GetComponentInChildren<Text>();
             
             sectionManagers.gameObject.SetActive(false);
             sectionManagers.anchoredPosition = new Vector2(400, sectionManagers.anchoredPosition.y);
 
+            _playerSpawner.PlayerSpawned += OnPlayerSpawned;
+            
             Application.logMessageReceived += ConsoleLog;
         }
 
         private void OnDestroy()
         {
+            _playerSpawner.PlayerSpawned -= OnPlayerSpawned;
+
             Application.logMessageReceived -= ConsoleLog;
         }
 
@@ -91,44 +98,48 @@ namespace Game.Scripts
                 }
                 case DebugMenuStates.CharacterActive:
                 {
-                    _character ??= FindObjectOfType<CharacterBehaviour>();
-                    
-                    var isCharacter = _character != null;
+                    var isCharacter = _player.CurrentCharacter != null; 
 
                     characterCheatPanel.gameObject.SetActive(isCharacter);
 
                     if (!isCharacter)
                         break;
+
+                    if (_menuManager.CurrentMenu.gameObject.activeSelf)
+                    {
+                        ChangeState(DebugMenuStates.None);
+                        break;
+                    }
                     
                     buttonCharacterResetStamina.gameObject
-                        .SetActive(_character.Stats.Data.Dash.Type != CharacterDashType.None);
+                        .SetActive(_player.CurrentCharacter.Stats.Data.Dash.Type != CharacterDashType.None);
 
-                    _buttonCharacterHealText.text = _character.Hp > 0 ? "heal" : "resurrect";
+                    _buttonCharacterHealText.text = _player.CurrentCharacter.Hp > 0 ? "heal" : "resurrect";
                     
                     buttonCharacterHeal.interactable =
-                        _character.Hp != _character.Stats.Data.Hp ||
-                        _character.Def != _character.Stats.Data.Def;
+                        _player.CurrentCharacter.Hp != _player.CurrentCharacter.Stats.Data.Hp ||
+                        _player.CurrentCharacter.Def != _player.CurrentCharacter.Stats.Data.Def;
                     
                     buttonCharacterDamage.interactable =
-                        _character.Hp > 0;
+                        _player.CurrentCharacter.Hp > 0;
 
                     if (buttonCharacterResetStamina.gameObject.activeSelf)
                     {
                         buttonCharacterResetStamina.interactable =
-                            _character.Stamina != _character.Stats.Data.Dash.Stamina &&
-                            _character.Hp > 0;
+                            _player.CurrentCharacter.Stamina != _player.CurrentCharacter.Stats.Data.Dash.Stamina &&
+                            _player.CurrentCharacter.Hp > 0;
                     }
 
                     #region Character states label
                     characterStatesLabel.transform.parent.gameObject.SetActive(console.gameObject.activeSelf);
                     if (characterStatesLabel.transform.parent.gameObject.activeSelf)
                     {
-                        if (_character.CurrentState() != null)
+                        if (_player.CurrentCharacter.CurrentState() != null)
                         {
-                            var states = $"Current State: {_character.CurrentState().GetType().Name}\n";
+                            var states = $"Current State: {_player.CurrentCharacter.CurrentState().GetType().Name}\n";
 
-                            if (_character.PreviousState() != null)
-                                states += $"Previous State: {_character.PreviousState().GetType().Name}";
+                            if (_player.CurrentCharacter.PreviousState() != null)
+                                states += $"Previous State: {_player.CurrentCharacter.PreviousState().GetType().Name}";
 
                             characterStatesLabel.text = states;
                         }
@@ -157,15 +168,14 @@ namespace Game.Scripts
             debugMenu.gameObject.SetActive(!debugMenu.gameObject.activeSelf);
             ToggleConsole(debugMenu.gameObject.activeSelf);
             
-            if (_character == null) return;
+            if (_player == null || _player.CurrentCharacter == null) return;
             
-            if (debugMenu.gameObject.activeSelf) _character.Input.DeactivateInput();
-            else _character.Input.ActivateInput();
+            if (debugMenu.gameObject.activeSelf) _player.CurrentCharacter.Input.DeactivateInput();
+            else _player.CurrentCharacter.Input.ActivateInput();
         }
 
         private void ClearMenu()
         {
-            _character = null;
             characterCheatPanel.gameObject.SetActive(false);
             characterStatesLabel.transform.parent.gameObject.SetActive(false);
         }
@@ -242,20 +252,20 @@ namespace Game.Scripts
 
         public void HealCharacter()
         {
-            if (_character.Hp >= _character.Stats.Data.Hp && _character.Def >= _character.Stats.Data.Def) return;
+            if (_player.CurrentCharacter.Hp >= _player.CurrentCharacter.Stats.Data.Hp && _player.CurrentCharacter.Def >= _player.CurrentCharacter.Stats.Data.Def) return;
 
             var isResurrected = false;
             
-            if (_character.Hp <= 0)
+            if (_player.CurrentCharacter.Hp <= 0)
             {
-                _character.Resurrect();
+                _player.CurrentCharacter.Resurrect();
                 isResurrected = true;
             }
 
             if (isResurrected == false)
             {
-                _character.ResetDef();
-                _character.Heal();
+                _player.CurrentCharacter.ResetDef();
+                _player.CurrentCharacter.Heal();
             }
 
             if (logging)
@@ -267,21 +277,21 @@ namespace Game.Scripts
 
         public void ResetStamina()
         {
-            if (_character.Stamina >= _character.Stats.Data.Dash.Stamina) return;
+            if (_player.CurrentCharacter.Stamina >= _player.CurrentCharacter.Stats.Data.Dash.Stamina) return;
 
             if (logging)
             {
                 Debug.Log($"The character's <color=orange>stamina</color> has been restored " +
-                          $"(<color=orange>{_character.Stamina}</color> => " +
-                          $"<color=orange>{_character.Stats.Data.Dash.Stamina}</color>)");
+                          $"(<color=orange>{_player.CurrentCharacter.Stamina}</color> => " +
+                          $"<color=orange>{_player.CurrentCharacter.Stats.Data.Dash.Stamina}</color>)");
             }
 
-            _character.ResetStamina();
+            _player.CurrentCharacter.ResetStamina();
         }
 
         public void DamageCharacter()
         {
-            if (_character.Hp <= 0) return;
+            if (_player.CurrentCharacter.Hp <= 0) return;
             
             var damageCount = Convert.ToInt32(inputFieldCharacterDamage.text);
             
@@ -291,7 +301,21 @@ namespace Game.Scripts
                           $"(<color=orange>{damageCount}</color>)");
             }
             
-            _character.ApplyDamage(damageCount);
+            _player.CurrentCharacter.ApplyDamage(damageCount);
+        }
+
+        private void OnPlayerSpawned()
+        {
+            _player = FindObjectOfType<PlayerBehaviour>();
+
+            _player.CharacterChanged += OnCharacterChanged;
+            
+            ChangeState(DebugMenuStates.CharacterActive);
+        }
+
+        private void OnCharacterChanged()
+        {
+            ChangeState(DebugMenuStates.CharacterActive);
         }
 
         public enum DebugMenuStates
