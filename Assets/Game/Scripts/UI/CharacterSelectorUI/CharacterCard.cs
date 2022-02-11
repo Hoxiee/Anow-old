@@ -8,15 +8,15 @@ namespace Game.Scripts.UI.CharacterSelectorUI
 {
     public class CharacterCard : AbstractToggleCard
     {
-        [Header("General")]
         [SerializeField] private CharacterComponent character;
-        [Space]
+        [Header("General")]
         [SerializeField] private Image iconImage;
         
         [Header("Animation")]
         [SerializeField] private float duration = 0.25f;
-        [SerializeField] private Vector2 normalSize = Vector2.one;
-        [SerializeField] private Vector2 selectedSize = Vector2.one;
+        
+        private readonly Vector2 _normalSize = Vector2.one;
+        private readonly Vector2 _selectedSize = Vector2.one * 1.1f;
 
         private CharacterSelectorMenu _menu;
 
@@ -29,12 +29,12 @@ namespace Game.Scripts.UI.CharacterSelectorUI
 
         protected override void OnSelected()
         {
-            transform.DOScale(selectedSize, duration);
+            transform.DOScale(_selectedSize, duration);
         }
 
         protected override void OnDeselected()
         {
-            transform.DOScale(normalSize, duration);
+            transform.DOScale(_normalSize, duration);
         }
 
         internal void Init(CharacterComponent component)

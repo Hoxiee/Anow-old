@@ -490,11 +490,9 @@ MonoBehaviour:
   headerText: {fileID: 4266547277191808693}
   descriptionText: {fileID: 4266547276675911548}
   duration: 0.25
-  normalSize: {x: 1, y: 1}
-  selectedSize: {x: 1.01, y: 1.01}
-  normalColor: {r: 0.39215687, g: 0.39215687, b: 0.39215687, a: 0.63529414}
-  selectedColor: {r: 0.5019608, g: 0.5019608, b: 0.5019608, a: 0.74509805}
   backgroundImage: {fileID: 5660561290044609819}
+  _normalColor: {r: 0.39215687, g: 0.39215687, b: 0.39215687, a: 0.63529414}
+  _selectedColor: {r: 128, g: 128, b: 128, a: 190}
 --- !u!1 &4266547278224225714
 GameObject:
   m_ObjectHideFlags: 0

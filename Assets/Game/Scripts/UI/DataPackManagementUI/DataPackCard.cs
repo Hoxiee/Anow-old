@@ -9,18 +9,19 @@ namespace Game.Scripts.UI.DataPackManagementUI
     public class DataPackCard : AbstractToggleCard
     {
         [SerializeField] private DataPackInfo packInfo;
-        [Space]
+        [Header("General")]
         [SerializeField] private Image iconImage;
         [SerializeField] private Text headerText;
         [SerializeField] private Text descriptionText;
+        
         [Header("Animation")]
         [SerializeField] private float duration = 0.25f;
-        [SerializeField] private Vector2 normalSize = Vector2.one;
-        [SerializeField] private Vector2 selectedSize = Vector2.one;
-        [SerializeField] private Color normalColor;
-        [SerializeField] private Color selectedColor;
-        [Space]
         [SerializeField] private Image backgroundImage;
+        
+        private readonly Vector2 _normalSize = Vector2.one;
+        private readonly Vector2 _selectedSize = Vector2.one * 1.01f;
+        private readonly Color _normalColor = new Color32(100, 100, 100, 162);
+        private readonly Color _selectedColor = new Color32(128, 128, 128, 190);
 
         private DataPackManagementMenu _menu;
 
@@ -33,19 +34,19 @@ namespace Game.Scripts.UI.DataPackManagementUI
 
         protected override void OnSelected()
         {
-            transform.DOScale(selectedSize, duration);
-            backgroundImage.DOColor(selectedColor, duration);
+            transform.DOScale(_selectedSize, duration);
+            backgroundImage.DOColor(_selectedColor, duration);
         }
 
         protected override void OnDeselected()
         {
-            transform.DOScale(normalSize, duration);
-            backgroundImage.DOColor(normalColor, duration);
+            transform.DOScale(_normalSize, duration);
+            backgroundImage.DOColor(_normalColor, duration);
         }
 
         internal void Init(DataPackInfo dataPackInfo)
         {
-            backgroundImage.color = normalColor;
+            backgroundImage.color = _normalColor;
 
             packInfo = dataPackInfo;
             if (packInfo.Icon != null) iconImage.sprite = packInfo.Icon;
