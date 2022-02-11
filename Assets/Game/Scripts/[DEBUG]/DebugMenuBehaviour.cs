@@ -4,7 +4,6 @@ using DG.Tweening;
 using Game.Scripts.Core.DataPack;
 using Game.Scripts.Gameplay.Player.Character;
 using Game.Scripts.UI.Base;
-using Game.Scripts.UI.CharacterSelectorUI;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -227,21 +226,6 @@ namespace Game.Scripts
         {
             sectionManagers.gameObject.SetActive(_sectionManagersIsOpen);
             buttonManagersToggle.interactable = true;
-        }
-
-        public void ChangeStateToNone()
-        {
-            ChangeState(DebugMenuStates.None);
-        }
-
-        public void ChangeStateToCharacterSelection()
-        {
-            ChangeState(DebugMenuStates.CharacterSelection);
-        }
-
-        public void ChangeStateToCharacterActive()
-        {
-            ChangeState(DebugMenuStates.CharacterActive);
         }
 
         public void MenuManagerCloseMenu()
