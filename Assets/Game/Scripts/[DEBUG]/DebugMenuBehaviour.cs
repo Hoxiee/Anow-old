@@ -193,7 +193,8 @@ namespace Game.Scripts
                 _ => throw new ArgumentOutOfRangeException(nameof(type), type, null)
             };
 
-            _logLines.Add($"<color=#b8b8b8>[{DateTime.Now:h:mm:ss}]</color><color={color}>[{type.ToString()}] {condition}</color>");
+            _logLines.Add(
+                $"<color=#b8b8b8>[{DateTime.Now:h:mm:ss}]</color><color={color}>[{type.ToString()}] {condition}</color>");
 
             if (_logLines.Count > 30)
             {
@@ -251,10 +252,11 @@ namespace Game.Scripts
 
         public void HealCharacter()
         {
-            if (_player.CurrentCharacter.Hp >= _player.CurrentCharacter.Stats.Data.Hp && _player.CurrentCharacter.Def >= _player.CurrentCharacter.Stats.Data.Def) return;
+            if (_player.CurrentCharacter.Hp >= _player.CurrentCharacter.Stats.Data.Hp &&
+                _player.CurrentCharacter.Def >= _player.CurrentCharacter.Stats.Data.Def) return;
 
             var isResurrected = false;
-            
+
             if (_player.CurrentCharacter.Hp <= 0)
             {
                 _player.CurrentCharacter.Resurrect();
