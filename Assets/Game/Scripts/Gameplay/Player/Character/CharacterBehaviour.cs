@@ -185,12 +185,9 @@ namespace Game.Scripts.Gameplay.Player.Character
                     OnStatsChanged?.Invoke();
                     return;
                 }
-                
-                if (diff < 0)
-                {
-                    Def = 0;
-                    remainingDamage = Math.Abs(diff);
-                }
+
+                Def = 0;
+                remainingDamage = Math.Abs(diff);
             }
 
             if (Def == 0)
