@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Text.RegularExpressions;
 using DG.Tweening;
 using Game.Scripts.Core.DataPack;
 using Game.Scripts.Gameplay.Player;
@@ -26,8 +27,10 @@ namespace Game.Scripts
         [SerializeField] private RectTransform sectionManagers;
         [SerializeField] private Button buttonManagersToggle;
         [Space]
-        [SerializeField] private RectTransform managerMenuObject;
-        [SerializeField] private RectTransform managerSceneObject;
+        [SerializeField] private RectTransform managerMenuContent;
+        [SerializeField] private Button buttonMenu;
+        [Space]
+        [SerializeField] private RectTransform managerSceneContent;
 
         [Header("Character active state")]
         [SerializeField] private RectTransform characterCheatPanel;
@@ -59,6 +62,16 @@ namespace Game.Scripts
             sectionManagers.gameObject.SetActive(false);
             sectionManagers.anchoredPosition = new Vector2(400, sectionManagers.anchoredPosition.y);
 
+            foreach (var menu in _menuManager.Menus)
+            {
+                var menuButton = Instantiate(buttonMenu, managerMenuContent.transform);
+                menuButton.gameObject.SetActive(true);
+                menuButton.onClick.AddListener(() => _menuManager.Show(menu));
+                menuButton.GetComponentInChildren<Text>().text = Regex
+                        .Replace(menu.GetType().Name, @"([A-Z])", @" $1")
+                        .Replace("Behaviour", "");
+            }
+            
             _playerSpawner.PlayerSpawned += OnPlayerSpawned;
             
             Application.logMessageReceived += ConsoleLog;
