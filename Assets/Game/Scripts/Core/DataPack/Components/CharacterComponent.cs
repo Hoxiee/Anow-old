@@ -148,8 +148,14 @@ namespace Game.Scripts.Core.DataPack.Components
                 NotLoaded(componentPath, "Color value can not be above more than 255 and less than 0");
                 return;
             }
-
-            Visual.Color /= 255f;
+            
+            if (ColorUtility.TryParseHtmlString(Visual.ColorHtml, out var color) == false)
+            {
+                NotLoaded(componentPath, $"Color \"{Visual.ColorHtml}\" is incorrect");
+                return;
+            }
+            
+            Visual.Color = color.a == 0 ? new Color(.5f, .5f, .5f, .66f) : color;
             Visual.Width = Visual.Width < 0.1f && Visual.Width > 1f ? 0.9f : Visual.Width;
             #endregion
         }
@@ -204,8 +210,8 @@ namespace Game.Scripts.Core.DataPack.Components
         {
             public TrailType Trail = TrailType.None;
             
-            // color
-            public Color Color = Color.clear;
+            [YamlMember(Alias = "color")] public string ColorHtml = "#00000000";
+            [YamlIgnore] public Color Color;
             public float Width = 0.9f;
         }
 
@@ -247,6 +253,13 @@ namespace Game.Scripts.Core.DataPack.Components
         {
             Cube,
             Capsule
+        }
+        
+        public enum TrailType
+        {
+            None,
+            Color,
+            Shadows,
         }
     }
 }

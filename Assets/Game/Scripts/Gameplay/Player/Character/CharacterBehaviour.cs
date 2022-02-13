@@ -4,7 +4,6 @@ using Game.Scripts.Core.DataPack;
 using Game.Scripts.Core.DataPack.Components;
 using Game.Scripts.Gameplay.Entity;
 using Game.Scripts.Gameplay.Player.Character.Attack;
-using Game.Scripts.Gameplay.Player.Character.Trail;
 using Game.Scripts.Gameplay.Player.States;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -141,9 +140,9 @@ namespace Game.Scripts.Gameplay.Player.Character
 
             switch (Stats.Visual.Trail)
             {
-                case TrailType.None:
+                case CharacterComponent.TrailType.None:
                     break;
-                case TrailType.Color:
+                case CharacterComponent.TrailType.Color:
                     _trailColor = gameObject.AddComponent<TrailRenderer>();
                     _trailColor.emitting = false;
                     _trailColor.sortingLayerName = "Player";
@@ -154,11 +153,12 @@ namespace Game.Scripts.Gameplay.Player.Character
                     _trailColor.sortingOrder = -1;
                     _trailColor.time = 0.1f;
                     break;
-                case TrailType.Shadows:
+                case CharacterComponent.TrailType.Shadows:
                     _trailShadow = gameObject.AddComponent<ShadowTrail>();
                     _trailShadow.emitting = false;
                     _trailShadow.spriteRenderer = _spriteRenderer;
                     _trailShadow.shadowPrefab = trailShadowPrefab;
+                    _trailShadow.color = Stats.Visual.Color;
                     break;
                 default:
                     throw new ArgumentOutOfRangeException();
@@ -325,12 +325,12 @@ namespace Game.Scripts.Gameplay.Player.Character
         {
             switch (Stats.Visual.Trail)
             {
-                case TrailType.None:
+                case CharacterComponent.TrailType.None:
                     return;
-                case TrailType.Color:
+                case CharacterComponent.TrailType.Color:
                     _trailColor.emitting = true;
                     break;
-                case TrailType.Shadows:
+                case CharacterComponent.TrailType.Shadows:
                     _trailShadow.emitting = true;
                     break;
                 default:
@@ -342,12 +342,12 @@ namespace Game.Scripts.Gameplay.Player.Character
         {
             switch (Stats.Visual.Trail)
             {
-                case TrailType.None:
+                case CharacterComponent.TrailType.None:
                     return;
-                case TrailType.Color:
+                case CharacterComponent.TrailType.Color:
                     _trailColor.emitting = false;
                     break;
-                case TrailType.Shadows:
+                case CharacterComponent.TrailType.Shadows:
                     _trailShadow.emitting = false;
                     break;
                 default:

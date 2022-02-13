@@ -73,7 +73,7 @@ obtaining:
 # Character visual config
 visual:
     trail: Shadows    # [None, Color, Shadows] {None - no trail} # Trail type
-    color: {r: 128, g: 255, b: 0, a: 128}    # [0-255] {0,0,0,0} Trail color (in RGBA)
+    color: "#80FF00C7"
     width: 0.9    # [0.1-1] {0.9} Color trail width
 
 # Animation frames must be in Animations/ folder

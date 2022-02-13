@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Game.Scripts.Gameplay.Player.Character.Trail
+namespace Game.Scripts.Core.Animator
 {
     public class ShadowTrail : MonoBehaviour
     {
@@ -9,9 +9,10 @@ namespace Game.Scripts.Gameplay.Player.Character.Trail
         public GameObject shadowPrefab;
         public SpriteRenderer spriteRenderer;
         [Space]
+        public Color color;
         public float distanceBetweenShadows = 0.2f;
         public float destroyTime = 0.1f;
-        
+
         private Vector2 _latestPosition = Vector2.zero;
 
         private void LateUpdate()
@@ -37,7 +38,7 @@ namespace Game.Scripts.Gameplay.Player.Character.Trail
                                              spriteRenderer.transform.localPosition * shadow.transform.localScale.x;
             shadowRenderer.sprite = spriteRenderer.sprite;
             shadowRenderer.size = spriteRenderer.size;
-            shadowRenderer.color = new Color(0.5f, 0.5f, 0.5f, 0.5f);
+            shadowRenderer.color = color;
         }
     }
 }

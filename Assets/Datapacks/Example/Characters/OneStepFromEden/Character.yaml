@@ -35,7 +35,6 @@ obtaining:
 
 visual:
     trail: Shadows
-    color: {r: 128, g: 37, b: 128, a: 255}
 
 character_height: 50
 animations:

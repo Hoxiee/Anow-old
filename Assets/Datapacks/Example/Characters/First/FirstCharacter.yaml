@@ -88,9 +88,9 @@ obtaining:
 
 # Character visual config
 visual:
-    trail: None                          # [None, Color, Shadows] {None} # Trail type (None - no trail)
-    color: {r: 32, g: 32, b: 32, a: 64}  # [0-255] {r:0,g:0,b:0,a:0}     # Trail color (in RGBA)
-    width: 0.75                          # [0.1-1] {0.9}                 # Color trail width (Only for Color trail type)
+    trail: Shadows          # [None, Color, Shadows] {None}     # Trail type (None - no trail)
+    color: "#20202055"      # [#RBG, #RGBA, #RRGGBB, #RRGGBBAA] # Trail color in hex
+    width: 0.75             # [0.1-1] {0.9}                     # Color trail width (Only for Color trail type)
 
 # Character size config
 character_pixel_height: 30  # [16-2160] {48}  # Height in pixels (will be used for character size)
