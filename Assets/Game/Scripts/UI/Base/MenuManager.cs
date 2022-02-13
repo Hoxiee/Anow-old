@@ -16,6 +16,7 @@ namespace Game.Scripts.UI.Base
         private readonly Stack<Menu> _history = new Stack<Menu>();
 
         public Menu CurrentMenu => _currentMenu;
+        public IEnumerable<Menu> Menus => _menus;
 
         private void Start()
         {
