@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using DG.Tweening;
 using Game.Scripts.Core.DataPack;
 using Game.Scripts.Gameplay.Player;
-using Game.Scripts.Gameplay.Player.Character;
 using Game.Scripts.UI.Base;
 using UnityEngine;
 using UnityEngine.UI;
