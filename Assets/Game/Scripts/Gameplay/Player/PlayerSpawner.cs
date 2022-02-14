@@ -18,7 +18,7 @@ namespace Game.Scripts.Gameplay.Player
             var player = Instantiate(playerPrefab);
             player.Init(camera);
             
-            var canvas = GameObject.FindGameObjectWithTag("MainCanvas").GetComponent<Canvas>();
+            var canvas = GameObject.FindGameObjectWithTag("UICanvas").GetComponent<Canvas>();
             
             var hud = Instantiate(hudPrefab, Vector3.zero, Quaternion.identity, canvas.transform);
             hud.transform.SetAsFirstSibling();
