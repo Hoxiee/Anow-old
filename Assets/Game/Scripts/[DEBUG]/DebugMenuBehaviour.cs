@@ -51,6 +51,8 @@ namespace Game.Scripts
 
         private void Start()
         {
+            DontDestroyOnLoad(this);
+            
             debugMenu.gameObject.SetActive(false);
             console.gameObject.SetActive(false);
             ClearMenu();
@@ -66,10 +68,21 @@ namespace Game.Scripts
             {
                 var menuButton = Instantiate(buttonMenu, managerMenuContent.transform);
                 menuButton.gameObject.SetActive(true);
-                menuButton.onClick.AddListener(() => _menuManager.Show(menu));
                 menuButton.GetComponentInChildren<Text>().text = Regex
                         .Replace(menu.GetType().Name, @"([A-Z])", @" $1")
                         .Replace("Behaviour", "");
+                
+                menuButton.onClick.AddListener(() =>
+                {
+                    if (_menuManager.CurrentMenu.gameObject.activeSelf == false)
+                    {
+                        _menuManager.Show(menu);
+                    }
+                    else
+                    {
+                        _menuManager.CurrentMenu.Hide();
+                    }
+                });
             }
             
             _playerSpawner.PlayerSpawned += OnPlayerSpawned;
