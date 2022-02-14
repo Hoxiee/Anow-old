@@ -2,16 +2,15 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-namespace Game.Scripts.Gameplay.Entity.Interactable
+namespace Game.Scripts.Gameplay.Entity
 {
-    public class InteractableItem : MonoBehaviour, IInteractable
+    public class Interactable : MonoBehaviour, IInteractable
     {
         [SerializeField] private string visibleName;
-            
         [SerializeField] private UnityEvent OnInteract;
 
         private MenuManager _menuManager;
-        
+
         public void Interact()
         {
             OnInteract?.Invoke();
