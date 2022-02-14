@@ -25,15 +25,11 @@ namespace Game.Scripts.UI.DataPackManagementUI
 
         private DataPackManagementMenu _menu;
 
-        protected override void OnUpdateSelected()
-        {
-            _menu ??= FindObjectOfType<DataPackManagementMenu>();
-            
-            _menu.UpdateDataPackInfoUI(packInfo);
-        }
-
         protected override void OnSelected()
         {
+            _menu ??= FindObjectOfType<DataPackManagementMenu>();
+            _menu.UpdateDataPackInfoUI(packInfo);
+            
             transform.DOScale(_selectedSize, duration);
             backgroundImage.DOColor(_selectedColor, duration);
         }

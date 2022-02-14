@@ -10,11 +10,6 @@ namespace Game.Scripts.UI.DataPackEditorUI.General
         [SerializeField] private Image colorImage;
         [SerializeField] private Text typeText;
 
-        protected override void OnUpdateSelected()
-        {
-            
-        }
-
         protected override void OnSelected()
         {
             

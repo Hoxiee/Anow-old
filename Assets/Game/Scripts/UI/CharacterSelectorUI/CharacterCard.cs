@@ -20,15 +20,11 @@ namespace Game.Scripts.UI.CharacterSelectorUI
 
         private CharacterSelectorMenu _menu;
 
-        protected override void OnUpdateSelected()
-        {
-            _menu ??= FindObjectOfType<CharacterSelectorMenu>();
-            
-            _menu.SetCharacter(character);
-        }
-
         protected override void OnSelected()
         {
+            _menu ??= FindObjectOfType<CharacterSelectorMenu>();
+            _menu.SetCharacter(character);
+            
             transform.DOScale(_selectedSize, duration);
         }
 

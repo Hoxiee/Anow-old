@@ -23,7 +23,6 @@ namespace Game.Scripts.UI.Base
             if (_toggle.isOn)
             {
                 OnSelected();
-                OnUpdateSelected();
             }
             else
             {
@@ -31,7 +30,6 @@ namespace Game.Scripts.UI.Base
             }
         }
 
-        protected abstract void OnUpdateSelected();
         protected abstract void OnSelected();
         protected abstract void OnDeselected();
     }
