@@ -24,7 +24,7 @@ namespace Game.Scripts.Gameplay.Player
 
         private void Start()
         {
-            _canvas = GameObject.FindGameObjectWithTag("MainCanvas").GetComponent<Canvas>();
+            _canvas = GameObject.FindGameObjectWithTag("UICanvas").GetComponent<Canvas>();
             _canvasRectTransform = _canvas.GetComponent<RectTransform>();
             _camera = UnityEngine.Camera.main;
 
