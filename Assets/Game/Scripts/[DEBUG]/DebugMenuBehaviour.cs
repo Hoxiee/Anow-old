@@ -108,9 +108,9 @@ namespace Game.Scripts
                 ToggleConsole();
             }
 
-            if (_menuManager.CurrentMenu == null && _player.CurrentCharacter != null)
+            if ((_menuManager.CurrentMenu != null || _player == null || _player.CurrentCharacter == null) == false)
                 ChangeState(DebugMenuStates.CharacterActive);
-            else if (_menuManager.CurrentMenu.GetType() == typeof(CharacterSelectorMenu))
+            else if (_menuManager.CurrentMenu != null && _menuManager.CurrentMenu.GetType() == typeof(CharacterSelectorMenu))
                 return;
             else 
                 ChangeState(DebugMenuStates.None);
@@ -222,8 +222,9 @@ namespace Game.Scripts
                 _logLines.RemoveAt(0);
             }
 
-            consoleText.text = string.Empty;
-            _logLines.ForEach(x => consoleText.text += $"\n{x}");
+            var logString = string.Empty;
+            _logLines.ForEach(x => logString += $"\n{x}");
+            consoleText.text = logString;
         }
 
         public void ToggleSectionManagers()
