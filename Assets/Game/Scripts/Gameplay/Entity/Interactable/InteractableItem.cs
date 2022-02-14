@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using Game.Scripts.UI.Base;
+using UnityEngine;
 using UnityEngine.Events;
 
 namespace Game.Scripts.Gameplay.Entity.Interactable
@@ -9,6 +10,8 @@ namespace Game.Scripts.Gameplay.Entity.Interactable
             
         [SerializeField] private UnityEvent OnInteract;
 
+        private MenuManager _menuManager;
+        
         public void Interact()
         {
             OnInteract?.Invoke();
@@ -17,6 +20,13 @@ namespace Game.Scripts.Gameplay.Entity.Interactable
         public string VisibleName()
         {
             return visibleName;
+        }
+
+        public void ShowMenu(Menu menu)
+        {
+            _menuManager ??= FindObjectOfType<MenuManager>();
+            
+            _menuManager.Show(menu, false);
         }
     }
 }
