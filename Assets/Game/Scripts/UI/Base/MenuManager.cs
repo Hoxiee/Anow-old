@@ -26,6 +26,8 @@ namespace Game.Scripts.UI.Base
 
         private void Update()
         {
+            if (currentMenu == null) return;
+            
             if (currentMenu.gameObject.activeSelf == false)
             {
                 currentMenu = null;
