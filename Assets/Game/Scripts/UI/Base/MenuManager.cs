@@ -1,42 +1,64 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
-using Game.Scripts.UI.MainMenu;
 using UnityEngine;
 
 namespace Game.Scripts.UI.Base
 {
     public class MenuManager : MonoBehaviour
     {
-        [SerializeField] private Menu _currentMenu;
+        [SerializeField] private Menu currentMenu;
         [Header("General")]
-        [SerializeField] private Canvas _canvasUI;
-        [SerializeField] private Menu[] _menus;
-        [SerializeField] private List<Menu> _menuObjects = new List<Menu>();
+        [SerializeField] private Menu startingMenu;
+        [SerializeField] private Canvas canvasUI;
+        [SerializeField] private Menu[] menus;
+        [SerializeField] private List<Menu> menuObjects = new List<Menu>();
         
         private readonly Stack<Menu> _history = new Stack<Menu>();
 
-        public Menu CurrentMenu => _currentMenu;
-        public IEnumerable<Menu> Menus => _menus;
+        public Menu CurrentMenu => currentMenu;
+        public IEnumerable<Menu> Menus => menus;
 
         private void Start()
         {
-            Show<MainMenuBehaviour>();
+            Show(startingMenu);
+        }
+
+        private void Update()
+        {
+            if (currentMenu.gameObject.activeSelf == false)
+            {
+                currentMenu = null;
+            }
+        }
+
+        public T GetMenu<T>() where T : Menu
+        {
+            foreach (var menu in menus)
+            {
+                if (menu is T tMenu)
+                {
+                    return tMenu;
+                }
+            }
+
+            return null;
         }
 
         public void Show<T>(bool remember = true) where T: Menu
         {
-            foreach (var menu in _menus)
+            foreach (var menu in menus)
             {
                 if (menu is T)
                 {
-                    if (_currentMenu != null)
+                    if (currentMenu != null)
                     {
                         if (remember)
                         {
-                            _history.Push(menu);
+                            _history.Push(currentMenu);
                         }
 
-                        _currentMenu.Hide();
+                        currentMenu.Hide();
                     }
 
                     ShowOrInstantiate(menu);
@@ -44,13 +66,16 @@ namespace Game.Scripts.UI.Base
             }
         }
 
-        public void Show(Menu menu)
+        public void Show(Menu menu, bool remember = true)
         {
-            if (_currentMenu != null)
+            if (currentMenu != null)
             {
-                _history.Push(menu);
+                if (remember)
+                {
+                    _history.Push(currentMenu);
+                }
 
-                _currentMenu.Hide();
+                currentMenu.Hide();
             }
             
             ShowOrInstantiate(menu);
@@ -60,24 +85,24 @@ namespace Game.Scripts.UI.Base
         {
             if (_history.Count > 0)
             {
-                Show(_history.Pop());
+                Show(_history.Pop(), false);
             }
         }
         
         private void ShowOrInstantiate(Menu menu)
         {
-            if (_menuObjects.Exists(obj => obj.GetType() == menu.GetType()))
+            if (menuObjects.Exists(obj => obj.GetType() == menu.GetType()))
             {
-                _currentMenu = _menuObjects.First(menuObj => menuObj.GetType() == menu.GetType());
-                _currentMenu.Show();
+                currentMenu = menuObjects.First(menuObj => menuObj.GetType() == menu.GetType());
+                currentMenu.Show();
             }
             else
             {
-                var menuObj = Instantiate(menu, _canvasUI.transform);
-                _menuObjects.Add(menuObj);
+                var menuObj = Instantiate(menu, canvasUI.transform);
+                menuObjects.Add(menuObj);
 
-                _currentMenu = menuObj;
-                _currentMenu.Show();
+                currentMenu = menuObj;
+                currentMenu.Show();
             }
         }
     }

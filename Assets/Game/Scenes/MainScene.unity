@@ -123,6 +123,58 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &27615761
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 27615762}
+  - component: {fileID: 27615763}
+  m_Layer: 0
+  m_Name: MenuManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &27615762
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 27615761}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_Children: []
+  m_Father: {fileID: 442754447}
+  m_RootOrder: 2
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &27615763
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 27615761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6e4f50c7db4492da65a6abbe9784afd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  currentMenu: {fileID: 0}
+  startingMenu: {fileID: 7645379780449328227, guid: d32e900cbf6ea174d9eb05d2f0235929,
+    type: 3}
+  canvasUI: {fileID: 1843215825}
+  menus:
+  - {fileID: 7645379780449328227, guid: d32e900cbf6ea174d9eb05d2f0235929, type: 3}
+  - {fileID: 9171388523239148227, guid: b2669a38d552458439dc140c20e6de00, type: 3}
+  - {fileID: 5412306791692749854, guid: faf0b531d73a2704a80e4223b529b0ea, type: 3}
+  menuObjects: []
 --- !u!1 &42151516
 GameObject:
   m_ObjectHideFlags: 0
@@ -727,6 +779,18 @@ MonoBehaviour:
     Ordinal: 21
     Priority: 0
     IconType: 1610
+    IconTexture: {fileID: 0}
+    IsIconRecursive: 0
+    BackgroundType: 0
+    BackgroundTexture: {fileID: 0}
+    IsBackgroundRecursive: 0
+    IsHidden: 0
+  - Type: 0
+    Name: 
+    GameObject: {fileID: 27615761}
+    Ordinal: 22
+    Priority: 0
+    IconType: 10
     IconTexture: {fileID: 0}
     IsIconRecursive: 0
     BackgroundType: 0
@@ -1936,9 +2000,22 @@ Transform:
   m_Children:
   - {fileID: 1645121756}
   - {fileID: 1799235275}
+  - {fileID: 27615762}
   m_Father: {fileID: 0}
   m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &468069027 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: -8935745207755532666, guid: 1d19ad9094c10fe4cba3c662e7d9bc35,
+    type: 3}
+  m_PrefabInstance: {fileID: 1814935876}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 951b0a031196496d937e3eef022d4602, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &476427487
 GameObject:
   m_ObjectHideFlags: 0
@@ -3723,6 +3800,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &1179273051 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: -8935745207755532666, guid: 1d19ad9094c10fe4cba3c662e7d9bc35,
+    type: 3}
+  m_PrefabInstance: {fileID: 9039190014891070978}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 951b0a031196496d937e3eef022d4602, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1184751896
 GameObject:
   m_ObjectHideFlags: 0
@@ -4755,7 +4844,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1430122197}
-  - component: {fileID: 1430122198}
   m_Layer: 5
   m_Name: '[UI]'
   m_TagString: Untagged
@@ -4780,25 +4868,6 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 7
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1430122198
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1430122196}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e6e4f50c7db4492da65a6abbe9784afd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _currentMenu: {fileID: 0}
-  _canvasUI: {fileID: 1843215825}
-  _menus:
-  - {fileID: 7645379780449328227, guid: d32e900cbf6ea174d9eb05d2f0235929, type: 3}
-  - {fileID: 9171388523239148227, guid: b2669a38d552458439dc140c20e6de00, type: 3}
-  - {fileID: 5412306791692749854, guid: faf0b531d73a2704a80e4223b529b0ea, type: 3}
-  _menuObjects: []
 --- !u!1 &1438193776
 GameObject:
   m_ObjectHideFlags: 0
@@ -6880,9 +6949,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1430122198}
-        m_TargetAssemblyTypeName: Game.Scripts.UI.Base.MenuManager, Assembly-CSharp
-        m_MethodName: ShowLast
+      - m_Target: {fileID: 1999875197}
+        m_TargetAssemblyTypeName: Game.Scripts.DebugMenuBehaviour, Assembly-CSharp
+        m_MethodName: ButtonMenuManagerLastMenu
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -7168,7 +7237,7 @@ PrefabInstance:
         type: 3}
       propertyPath: OnInteract.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1430122198}
+      objectReference: {fileID: 468069027}
     - target: {fileID: -8935745207755532666, guid: 1d19ad9094c10fe4cba3c662e7d9bc35,
         type: 3}
       propertyPath: OnInteract.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
@@ -7177,12 +7246,12 @@ PrefabInstance:
     - target: {fileID: -8935745207755532666, guid: 1d19ad9094c10fe4cba3c662e7d9bc35,
         type: 3}
       propertyPath: OnInteract.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: Show
+      value: ShowMenu
       objectReference: {fileID: 0}
     - target: {fileID: -8935745207755532666, guid: 1d19ad9094c10fe4cba3c662e7d9bc35,
         type: 3}
       propertyPath: OnInteract.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: Game.Scripts.UI.Base.MenuManager, Assembly-CSharp
+      value: Game.Scripts.Gameplay.Entity.Interactable.InteractableItem, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: -8935745207755532666, guid: 1d19ad9094c10fe4cba3c662e7d9bc35,
         type: 3}
@@ -8362,7 +8431,7 @@ PrefabInstance:
         type: 3}
       propertyPath: OnInteract.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1430122198}
+      objectReference: {fileID: 1179273051}
     - target: {fileID: -8935745207755532666, guid: 1d19ad9094c10fe4cba3c662e7d9bc35,
         type: 3}
       propertyPath: OnInteract.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
@@ -8371,12 +8440,12 @@ PrefabInstance:
     - target: {fileID: -8935745207755532666, guid: 1d19ad9094c10fe4cba3c662e7d9bc35,
         type: 3}
       propertyPath: OnInteract.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: Show
+      value: ShowMenu
       objectReference: {fileID: 0}
     - target: {fileID: -8935745207755532666, guid: 1d19ad9094c10fe4cba3c662e7d9bc35,
         type: 3}
       propertyPath: OnInteract.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: Game.Scripts.UI.Base.MenuManager, Assembly-CSharp
+      value: Game.Scripts.Gameplay.Entity.Interactable.InteractableItem, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: -8935745207755532666, guid: 1d19ad9094c10fe4cba3c662e7d9bc35,
         type: 3}

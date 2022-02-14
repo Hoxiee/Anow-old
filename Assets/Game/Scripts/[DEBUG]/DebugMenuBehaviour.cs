@@ -60,7 +60,7 @@ namespace Game.Scripts
             _playerSpawner = FindObjectOfType<PlayerSpawner>();
             _menuManager = FindObjectOfType<MenuManager>();
             _buttonCharacterHealText = buttonCharacterHeal.GetComponentInChildren<Text>();
-            
+
             sectionManagers.gameObject.SetActive(false);
             sectionManagers.anchoredPosition = new Vector2(400, sectionManagers.anchoredPosition.y);
 
@@ -137,12 +137,12 @@ namespace Game.Scripts
                     if (!isCharacter)
                         break;
 
-                    if (_menuManager.CurrentMenu.gameObject.activeSelf)
+                    if (_menuManager.CurrentMenu != null)
                     {
                         ChangeState(DebugMenuStates.None);
                         break;
                     }
-                    
+
                     buttonCharacterResetStamina.gameObject
                         .SetActive(_player.CurrentCharacter.Stats.Data.Dash.Type != CharacterDashType.None);
 
@@ -278,6 +278,11 @@ namespace Game.Scripts
             ClearMenu();
         }
 
+        public void ButtonMenuManagerLastMenu()
+        {
+            _menuManager.ShowLast();
+        }
+        
         public void ButtonMenuManagerCloseMenu()
         {
             _menuManager.CurrentMenu.Hide();
