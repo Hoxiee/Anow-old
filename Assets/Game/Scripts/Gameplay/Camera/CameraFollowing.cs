@@ -1,3 +1,4 @@
+using DG.Tweening;
 using UnityEngine;
 
 namespace Game.Scripts.Gameplay.Camera
@@ -38,7 +39,7 @@ namespace Game.Scripts.Gameplay.Camera
 
         internal void ChangeZoom(float newValue)
         {
-            _camera.orthographicSize = newValue;
+            _camera.DOOrthoSize(newValue, 0.5f);
         }
 
         internal void ChangeTarget(Transform newTarget)

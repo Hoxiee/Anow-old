@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using DG.Tweening;
 using Game.Scripts.Core.DataPack;
+using Game.Scripts.Gameplay.Camera;
 using Game.Scripts.Gameplay.Player;
 using Game.Scripts.UI.Base;
 using Game.Scripts.UI.CharacterSelectorUI;
@@ -41,6 +42,10 @@ namespace Game.Scripts
         [SerializeField] private Button buttonCharacterDamage;
         [SerializeField] private Button buttonCharacterResetStamina;
         [SerializeField] private InputField inputFieldCharacterDamage;
+        [SerializeField] private Slider sliderCameraZoom;
+
+        [Header("Components")]
+        [SerializeField] private CameraFollowing _cameraFollowing;
         
         private readonly List<string> _logLines = new List<string>();
         private bool _sectionManagersIsOpen = true;
@@ -85,7 +90,7 @@ namespace Game.Scripts
             }
             
             _playerSpawner.PlayerSpawned += OnPlayerSpawned;
-            
+
             Application.logMessageReceived += ConsoleLog;
         }
 
@@ -337,18 +342,14 @@ namespace Game.Scripts
             _player.CurrentCharacter.ApplyDamage(damageCount);
         }
 
+        public void OnZoomChanged()
+        {
+            _cameraFollowing.ChangeZoom(sliderCameraZoom.value);
+        }
+
         private void OnPlayerSpawned()
         {
             _player = FindObjectOfType<PlayerBehaviour>();
-
-            _player.CharacterChanged += OnCharacterChanged;
-            
-            ChangeState(DebugMenuStates.CharacterActive);
-        }
-
-        private void OnCharacterChanged()
-        {
-            ChangeState(DebugMenuStates.CharacterActive);
         }
 
         public enum DebugMenuStates
