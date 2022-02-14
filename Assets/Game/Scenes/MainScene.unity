@@ -5352,7 +5352,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1999875197}
         m_TargetAssemblyTypeName: Game.Scripts._DEBUG_.DebugMenuBehaviour, Assembly-CSharp
-        m_MethodName: DamageCharacter
+        m_MethodName: ButtonDamageCharacter
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -5911,7 +5911,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1999875197}
         m_TargetAssemblyTypeName: Game.Scripts._DEBUG_.DebugMenuBehaviour, Assembly-CSharp
-        m_MethodName: HealCharacter
+        m_MethodName: ButtonHealCharacter
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -6044,7 +6044,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1999875197}
         m_TargetAssemblyTypeName: Game.Scripts._DEBUG_.DebugMenuBehaviour, Assembly-CSharp
-        m_MethodName: ResetStamina
+        m_MethodName: ButtonResetStamina
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -7046,7 +7046,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1999875197}
         m_TargetAssemblyTypeName: Game.Scripts.DebugMenuBehaviour, Assembly-CSharp
-        m_MethodName: MenuManagerCloseMenu
+        m_MethodName: ButtonMenuManagerCloseMenu
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

@@ -74,13 +74,20 @@ namespace Game.Scripts
                 
                 menuButton.onClick.AddListener(() =>
                 {
-                    if (_menuManager.CurrentMenu.gameObject.activeSelf == false)
+                    if (_menuManager.CurrentMenu.GetType() == menu.GetType())
                     {
-                        _menuManager.Show(menu);
+                        if (_menuManager.CurrentMenu.gameObject.activeSelf)
+                        {
+                            _menuManager.CurrentMenu.Hide();
+                        }
+                        else
+                        {
+                            _menuManager.CurrentMenu.Show();
+                        }
                     }
                     else
                     {
-                        _menuManager.CurrentMenu.Hide();
+                        _menuManager.Show(menu);
                     }
                 });
             }
@@ -264,11 +271,6 @@ namespace Game.Scripts
             buttonManagersToggle.interactable = true;
         }
 
-        public void MenuManagerCloseMenu()
-        {
-            _menuManager.CurrentMenu.Hide();
-        }
-        
         public void ChangeState(DebugMenuStates newState)
         {
             currentDebugState = newState;
@@ -276,7 +278,12 @@ namespace Game.Scripts
             ClearMenu();
         }
 
-        public void HealCharacter()
+        public void ButtonMenuManagerCloseMenu()
+        {
+            _menuManager.CurrentMenu.Hide();
+        }
+
+        public void ButtonHealCharacter()
         {
             if (_player.CurrentCharacter.Hp >= _player.CurrentCharacter.Stats.Data.Hp &&
                 _player.CurrentCharacter.Def >= _player.CurrentCharacter.Stats.Data.Def) return;
@@ -302,7 +309,7 @@ namespace Game.Scripts
             }
         }
 
-        public void ResetStamina()
+        public void ButtonResetStamina()
         {
             if (_player.CurrentCharacter.Stamina >= _player.CurrentCharacter.Stats.Data.Dash.Stamina) return;
 
@@ -316,7 +323,7 @@ namespace Game.Scripts
             _player.CurrentCharacter.ResetStamina();
         }
 
-        public void DamageCharacter()
+        public void ButtonDamageCharacter()
         {
             if (_player.CurrentCharacter.Hp <= 0) return;
             
