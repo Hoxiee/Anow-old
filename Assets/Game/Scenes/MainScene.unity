@@ -7750,7 +7750,7 @@ MonoBehaviour:
   buttonManagersToggle: {fileID: 1270834112}
   managerMenuContent: {fileID: 2032975310}
   buttonMenu: {fileID: 67564694}
-  managerSceneContent: {fileID: 0}
+  managerSceneContent: {fileID: 1852439600}
   characterCheatPanel: {fileID: 569677767}
   characterStatesLabel: {fileID: 1623434179}
   buttonCharacterHeal: {fileID: 1578428617}
