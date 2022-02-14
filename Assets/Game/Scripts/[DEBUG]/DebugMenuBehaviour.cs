@@ -5,6 +5,7 @@ using DG.Tweening;
 using Game.Scripts.Core.DataPack;
 using Game.Scripts.Gameplay.Player;
 using Game.Scripts.UI.Base;
+using Game.Scripts.UI.CharacterSelectorUI;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -42,7 +43,7 @@ namespace Game.Scripts
         [SerializeField] private InputField inputFieldCharacterDamage;
         
         private readonly List<string> _logLines = new List<string>();
-        private bool _sectionManagersIsOpen;
+        private bool _sectionManagersIsOpen = true;
 
         private PlayerBehaviour _player;
         private PlayerSpawner _playerSpawner;
@@ -59,10 +60,8 @@ namespace Game.Scripts
 
             _playerSpawner = FindObjectOfType<PlayerSpawner>();
             _menuManager = FindObjectOfType<MenuManager>();
+            
             _buttonCharacterHealText = buttonCharacterHeal.GetComponentInChildren<Text>();
-
-            sectionManagers.gameObject.SetActive(false);
-            sectionManagers.anchoredPosition = new Vector2(400, sectionManagers.anchoredPosition.y);
 
             foreach (var menu in _menuManager.Menus)
             {
@@ -74,16 +73,9 @@ namespace Game.Scripts
                 
                 menuButton.onClick.AddListener(() =>
                 {
-                    if (_menuManager.CurrentMenu.GetType() == menu.GetType())
+                    if (_menuManager.CurrentMenu != null && _menuManager.CurrentMenu.GetType() == menu.GetType())
                     {
-                        if (_menuManager.CurrentMenu.gameObject.activeSelf)
-                        {
-                            _menuManager.CurrentMenu.Hide();
-                        }
-                        else
-                        {
-                            _menuManager.CurrentMenu.Show();
-                        }
+                        _menuManager.CurrentMenu.Hide();
                     }
                     else
                     {
@@ -116,6 +108,13 @@ namespace Game.Scripts
                 ToggleConsole();
             }
 
+            if (_menuManager.CurrentMenu == null && _player.CurrentCharacter != null)
+                ChangeState(DebugMenuStates.CharacterActive);
+            else if (_menuManager.CurrentMenu.GetType() == typeof(CharacterSelectorMenu))
+                return;
+            else 
+                ChangeState(DebugMenuStates.None);
+
             switch (currentDebugState)
             {
                 case DebugMenuStates.None:
@@ -130,19 +129,8 @@ namespace Game.Scripts
                 }
                 case DebugMenuStates.CharacterActive:
                 {
-                    var isCharacter = _player.CurrentCharacter != null; 
-
-                    characterCheatPanel.gameObject.SetActive(isCharacter);
-
-                    if (!isCharacter)
-                        break;
-
-                    if (_menuManager.CurrentMenu != null)
-                    {
-                        ChangeState(DebugMenuStates.None);
-                        break;
-                    }
-
+                    characterCheatPanel.gameObject.SetActive(true);
+                    
                     buttonCharacterResetStamina.gameObject
                         .SetActive(_player.CurrentCharacter.Stats.Data.Dash.Type != CharacterDashType.None);
 
@@ -273,6 +261,8 @@ namespace Game.Scripts
 
         public void ChangeState(DebugMenuStates newState)
         {
+            if (currentDebugState == newState) return;
+            
             currentDebugState = newState;
             
             ClearMenu();
@@ -285,7 +275,10 @@ namespace Game.Scripts
         
         public void ButtonMenuManagerCloseMenu()
         {
-            _menuManager.CurrentMenu.Hide();
+            if (_menuManager.CurrentMenu != null)
+            {
+                _menuManager.CurrentMenu.Hide();
+            }
         }
 
         public void ButtonHealCharacter()
