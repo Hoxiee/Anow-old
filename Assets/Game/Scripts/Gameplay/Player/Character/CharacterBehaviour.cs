@@ -92,6 +92,7 @@ namespace Game.Scripts.Gameplay.Player.Character
         private void OnDestroy()
         {
             _stateMachine.Destroy();
+            StopAllCoroutines();
         }
 
         private void Update()
