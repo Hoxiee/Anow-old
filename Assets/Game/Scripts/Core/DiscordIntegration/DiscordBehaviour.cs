@@ -7,7 +7,7 @@ namespace Game.Scripts.Core.DiscordIntegration
 {
     public class DiscordBehaviour : MonoBehaviour
     {
-        [SerializeField] private string state = "In Menu";
+        [SerializeField] private string state = string.Empty;
         [SerializeField] private string details = string.Empty;
         [SerializeField] private int party;
         [SerializeField] private int partySize;
@@ -26,7 +26,8 @@ namespace Game.Scripts.Core.DiscordIntegration
 
             _discord = new Discord.Discord(931459073143103538, (ulong)CreateFlags.Default);
 
-            OnUpdateActivity();
+            // if (_discord.)
+                OnUpdateActivity();
         }
 
         private void OnDestroy()
