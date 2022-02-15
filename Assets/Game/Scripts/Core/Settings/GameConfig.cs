@@ -23,8 +23,9 @@ namespace Game.Scripts.Core.Settings
             
             internal static string Language { get; private set; } = DefaultLanguage;
             internal static string DataPackFolder { get; private set; } = DefaultDataPackFolder;
+            internal static bool DiscordRichPresence { get; private set; } = true;
             internal static bool FPSEnabled { get; private set; } = true;
-            
+
             internal static void SetLanguage(string lang)
             {
                 Language = AllLanguages.Contains(lang)
@@ -47,6 +48,11 @@ namespace Game.Scripts.Core.Settings
                         : Path.Combine(Application.dataPath, matched.Value);
             
                 DataPackFolderUpdated?.Invoke();
+            }
+
+            internal static void SetDiscordRichPresence(bool enabled)
+            {
+                DiscordRichPresence = enabled;
             }
 
             internal static void SetFPSCounter(bool enabled)

@@ -1,6 +1,8 @@
 ﻿using System;
+using System.Text.RegularExpressions;
 using Discord;
 using Game.Scripts.Core.DataPack;
+using Game.Scripts.Core.Settings;
 using UnityEngine;
 
 namespace Game.Scripts.Core.DiscordIntegration
@@ -9,11 +11,14 @@ namespace Game.Scripts.Core.DiscordIntegration
     {
         [SerializeField] private string state = string.Empty;
         [SerializeField] private string details = string.Empty;
+        [Space]
         [SerializeField] private int party;
         [SerializeField] private int partySize;
 
         private DataPackStorageSO _dataPackStorage;
         private Discord.Discord _discord;
+
+        private float _timer;
 
         private void Awake()
         {
@@ -24,22 +29,14 @@ namespace Game.Scripts.Core.DiscordIntegration
         {
             _dataPackStorage = FindObjectOfType<DataPackLoader>().DataPackStorage;
 
-            _discord = new Discord.Discord(931459073143103538, (ulong)CreateFlags.Default);
-
-            // if (_discord.)
-                OnUpdateActivity();
+            CreateDiscord();
         }
 
         private void OnDestroy()
         {
-            _discord.Dispose();
-        }
-
-        private void Update()
-        {
             try
             {
-                _discord.RunCallbacks();
+                _discord.Dispose();
             }
             catch
             {
@@ -47,7 +44,39 @@ namespace Game.Scripts.Core.DiscordIntegration
             }
         }
 
-        private void OnUpdateActivity()
+        private void Update()
+        {
+            if (GameConfig.Settings.DiscordRichPresence == false) return;
+
+            if (_timer <= 0 || (_timer -= Time.deltaTime) <= 0)
+            {
+                try
+                {
+                    _discord.RunCallbacks();
+                }
+                catch
+                {
+                    _timer = CreateDiscord() ? 0 : 2;
+                }
+            }
+        }
+
+        private bool CreateDiscord()
+        {
+            try
+            {
+                _discord = new Discord.Discord(931459073143103538, (ulong) CreateFlags.NoRequireDiscord);
+                UpdateActivity();
+
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        private void UpdateActivity()
         {
             var activityManager = _discord.GetActivityManager();
 
@@ -77,38 +106,18 @@ namespace Game.Scripts.Core.DiscordIntegration
             });
         }
 
-        internal void SetState(RichPresenceState newState)
+        internal void SetState(string newState)
         {
-            switch (newState)
-            {
-                case RichPresenceState.InMenu:
-                    state = "In Menu";
-                    break;
-                case RichPresenceState.InGame:
-                    state = "In Game";
-                    break;
-                case RichPresenceState.SelectsCharacter:
-                    state = "Selects character";
-                    break;
-                default:
-                    throw new ArgumentOutOfRangeException(nameof(newState), newState, null);
-            }
+            state = newState;
             
-            OnUpdateActivity();
+            UpdateActivity();
         }
 
         internal void SetDetails(string newDetails)
         {
             details = newDetails;
             
-            OnUpdateActivity();
-        }
-
-        internal enum RichPresenceState
-        {
-            InMenu,
-            InGame,
-            SelectsCharacter,
+            UpdateActivity();
         }
     }
 }
