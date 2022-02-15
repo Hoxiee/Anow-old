@@ -10,7 +10,7 @@ using Game.Scripts.UI.CharacterSelectorUI;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Game.Scripts
+namespace Game.Scripts._DEBUG_
 {
     public class DebugMenuBehaviour : MonoBehaviour
     {
