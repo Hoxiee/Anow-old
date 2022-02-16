@@ -30,7 +30,7 @@ namespace Game.Scripts.UI.CharacterSelectorUI
         private EventSystem _eventSystem;
         private PlayerBehaviour _player;
 
-        protected override void Init()
+        private void Awake()
         {
             _dataPackStorage ??= FindObjectOfType<DataPackLoader>().DataPackStorage;
             _playerSpawner ??= FindObjectOfType<PlayerSpawner>();

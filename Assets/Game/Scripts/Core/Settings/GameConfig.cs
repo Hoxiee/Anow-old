@@ -19,7 +19,7 @@ namespace Game.Scripts.Core.Settings
 
         internal static class Settings
         {
-            internal static Action LanguageUpdated, DataPackFolderUpdated, FPSCounterUpdated;
+            internal static Action LanguageUpdated, DataPackFolderUpdated, DiscordRichPresenceUpdated, FPSCounterUpdated;
             
             internal static string Language { get; private set; } = DefaultLanguage;
             internal static string DataPackFolder { get; private set; } = DefaultDataPackFolder;
@@ -53,6 +53,8 @@ namespace Game.Scripts.Core.Settings
             internal static void SetDiscordRichPresence(bool enabled)
             {
                 DiscordRichPresence = enabled;
+                
+                DiscordRichPresenceUpdated?.Invoke();
             }
 
             internal static void SetFPSCounter(bool enabled)

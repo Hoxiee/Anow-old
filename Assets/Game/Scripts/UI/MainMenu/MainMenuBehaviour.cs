@@ -2,6 +2,7 @@
 using Game.Scripts.UI.Base;
 using Game.Scripts.UI.CharacterSelectorUI;
 using Game.Scripts.UI.DataPackManagementUI;
+using Game.Scripts.UI.SettingsUI;
 using UnityEngine;
 
 namespace Game.Scripts.UI.MainMenu
@@ -15,11 +16,6 @@ namespace Game.Scripts.UI.MainMenu
             _menuManager = FindObjectOfType<MenuManager>();
         }
 
-        protected override void Init()
-        {
-            
-        }
-        
         public void ButtonStart()
         {
             _menuManager.Show<CharacterSelectorMenu>();
@@ -32,12 +28,11 @@ namespace Game.Scripts.UI.MainMenu
         
         public void ButtonSettings()
         {
-            Debug.Log("Settings");
+            _menuManager.Show<SettingsMenu>();
         }
 
         public void ButtonExit()
         {
-            Debug.Log("Quit");
             Application.Quit();
         }
     }

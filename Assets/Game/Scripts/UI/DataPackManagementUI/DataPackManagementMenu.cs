@@ -21,7 +21,7 @@ namespace Game.Scripts.UI.DataPackManagementUI
         private DataPackStorageSO _dataPackStorage;
         private EventSystem _eventSystem;
         
-        protected override void Init()
+        private void Awake()
         {
             _dataPackStorage = FindObjectOfType<DataPackLoader>().DataPackStorage;
             _eventSystem = FindObjectOfType<EventSystem>();

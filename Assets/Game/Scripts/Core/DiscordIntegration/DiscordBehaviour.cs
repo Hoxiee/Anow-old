@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Text.RegularExpressions;
 using Discord;
 using Game.Scripts.Core.DataPack;
 using Game.Scripts.Core.Settings;
@@ -9,14 +8,12 @@ namespace Game.Scripts.Core.DiscordIntegration
 {
     public class DiscordBehaviour : MonoBehaviour
     {
-        [SerializeField] private string state = string.Empty;
-        [SerializeField] private string details = string.Empty;
-        [Space]
         [SerializeField] private int party;
         [SerializeField] private int partySize;
 
         private DataPackStorageSO _dataPackStorage;
         private Discord.Discord _discord;
+        private Activity _activity;
 
         private float _timer;
 
@@ -29,11 +26,15 @@ namespace Game.Scripts.Core.DiscordIntegration
         {
             _dataPackStorage = FindObjectOfType<DataPackLoader>().DataPackStorage;
 
+            GameConfig.Settings.DiscordRichPresenceUpdated += OnDiscordUpdated;
+
             CreateDiscord();
         }
-
+        
         private void OnDestroy()
         {
+            GameConfig.Settings.DiscordRichPresenceUpdated -= OnDiscordUpdated;
+            
             try
             {
                 _discord.Dispose();
@@ -66,6 +67,7 @@ namespace Game.Scripts.Core.DiscordIntegration
             try
             {
                 _discord = new Discord.Discord(931459073143103538, (ulong) CreateFlags.NoRequireDiscord);
+                CreateActivity("", "");
                 UpdateActivity();
 
                 return true;
@@ -76,18 +78,16 @@ namespace Game.Scripts.Core.DiscordIntegration
             }
         }
 
-        private void UpdateActivity()
+        private void CreateActivity(string state, string details)
         {
-            var activityManager = _discord.GetActivityManager();
-
-            var activity = new Activity
+            _activity = new Activity
             {
                 State = state,
                 Details = details,
                 Assets =
                 {
                     LargeImage = "mem",
-                    LargeText = $"Anow {Application.version}",
+                    LargeText = $"Anow v{Application.version}",
                     SmallImage = "sakurawtf",
                     SmallText = _dataPackStorage.DataPacks.Count > 0
                         ? $"Loaded mods: {_dataPackStorage.DataPacks.Count}"
@@ -97,27 +97,57 @@ namespace Game.Scripts.Core.DiscordIntegration
                 {
                     Start = DateTimeOffset.Now.ToUnixTimeSeconds()
                 },
-                Instance = true
+                Instance = false
             };
+        }
 
-            activityManager.UpdateActivity(activity, res =>
+        private void UpdateActivity(string state = "", string details = "")
+        {
+            if (_discord == null)
+            {
+                if (CreateDiscord() == false) return;
+            }
+            
+            var activityManager = _discord.GetActivityManager();
+
+            _activity.State = state;
+            _activity.Details = details;
+
+            activityManager.UpdateActivity(_activity, res =>
             {
                 if (res == Result.Ok) {}
             });
         }
 
-        internal void SetState(string newState)
+        public void SetState(string newState)
         {
-            state = newState;
-            
-            UpdateActivity();
+            UpdateActivity(state: newState);
         }
 
-        internal void SetDetails(string newDetails)
+        public void SetDetails(string newDetails)
         {
-            details = newDetails;
-            
-            UpdateActivity();
+            UpdateActivity(details: newDetails);
+        }
+
+        private void OnDiscordUpdated()
+        {
+            if (GameConfig.Settings.DiscordRichPresence)
+            {
+                UpdateActivity();
+            }
+            else
+            {
+                try
+                {
+                    _discord.Dispose();
+                    _discord = null;
+                }
+                catch
+                {
+                    Debug.Log("Error");
+                    // ignored
+                }
+            }
         }
     }
 }
