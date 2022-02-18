@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 7843130592f4e0f43a6a07cc5f8cbce0
+guid: e7b22d390f0fe5d40890b0a30337e6df
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -9,7 +9,7 @@ TrueTypeFontImporter:
   characterPadding: 1
   includeFontData: 1
   fontNames:
-  - Frankfurt
+  - Exo
   fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0

@@ -8,6 +8,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Game/Scenes/MainScene.unity
     guid: 2cda990e2423bbf4892e6590ba056729
+  - enabled: 1
+    path: Assets/Game/Scenes/DataPackEditor.unity
+    guid: 596c2026277fda14a822d8824a7e714a
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: 1b5cea959073a2d4c8d29eccf803720b,
       type: 2}
