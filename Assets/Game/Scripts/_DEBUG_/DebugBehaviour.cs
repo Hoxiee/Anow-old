@@ -1,0 +1,110 @@
+﻿using Game.Scripts._DEBUG_.Modules;
+using Game.Scripts.UI.Base;
+using UnityEngine;
+
+namespace Game.Scripts._DEBUG_
+{
+    public class DebugBehaviour : MonoBehaviour
+    {
+        [SerializeField] private DebugMenuState state;
+
+        [Header("General")]
+        [SerializeField] private RectTransform debugMenu;
+        [SerializeField] private ConsoleBehaviour debugConsole;
+
+        [Header("Modules")]
+        [SerializeField] private DebugModuleCharacter moduleCharacter;
+        [SerializeField] private DebugModuleManagers moduleManagers;
+
+        public MenuManager MenuManager { get; private set; }
+
+        private void Awake()
+        {
+            DontDestroyOnLoad(this);
+        }
+
+        private void Start()
+        {
+            debugMenu.gameObject.SetActive(false);
+
+            MenuManager = FindObjectOfType<MenuManager>();
+            
+            moduleCharacter.Init(this, debugConsole);
+            moduleManagers.Init(this, debugConsole, true);
+        }
+
+        private void Update()
+        {
+            if (Input.GetKeyDown(KeyCode.Tab))
+            {
+                ToggleMenu();
+            }
+            
+            if (Input.GetKeyDown(KeyCode.RightAlt))
+            {
+                if (moduleManagers.Enabled)
+                {
+                    moduleManagers.Disable();
+                }
+                else
+                {
+                    moduleManagers.Enable();
+                }
+            }
+
+            ChangeToSuitableState();
+
+            switch (state)
+            {
+                case DebugMenuState.CharacterActive:
+                {
+                    moduleCharacter.Enable();
+                    moduleCharacter.ModuleUpdate();
+                    break;
+                }
+                case DebugMenuState.None:
+                {
+                    moduleCharacter.Disable();
+                    break;
+                }
+            }
+        }
+
+        private void ToggleMenu()
+        {
+            debugMenu.gameObject.SetActive(!debugMenu.gameObject.activeSelf);
+
+            if (debugConsole != null) debugConsole.ToggleConsole(debugMenu.gameObject.activeSelf);
+
+            if (moduleCharacter.CharacterExists() == false) return;
+
+            if (debugMenu.gameObject.activeSelf)
+                moduleCharacter.DeactivateInput();
+            else
+                moduleCharacter.ActivateInput();
+        }
+
+        private void ChangeToSuitableState()
+        {
+            if (MenuManager.CurrentMenu == null && moduleCharacter.CharacterExists())
+            {
+                ChangeState(DebugMenuState.CharacterActive);
+            }
+            else
+            {
+                ChangeState(DebugMenuState.None);
+            }
+        }
+
+        private void ChangeState(DebugMenuState newState)
+        {
+            state = newState;
+        }
+
+        public enum DebugMenuState
+        {
+            None,
+            CharacterActive
+        }
+    }
+}

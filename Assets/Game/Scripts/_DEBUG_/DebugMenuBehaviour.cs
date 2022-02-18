@@ -94,10 +94,13 @@ namespace Game.Scripts._DEBUG_
             Application.logMessageReceived += ConsoleLog;
         }
 
-        private void OnDestroy()
+        private void OnDisable()
         {
             _playerSpawner.PlayerSpawned -= OnPlayerSpawned;
+        }
 
+        private void OnDestroy()
+        {
             Application.logMessageReceived -= ConsoleLog;
         }
 
@@ -237,7 +240,7 @@ namespace Game.Scripts._DEBUG_
             _sectionManagersIsOpen = !_sectionManagersIsOpen;
 
             const float tweenDuration = .25f;
-            
+
             buttonManagersToggle.interactable = false;
 
             if (_sectionManagersIsOpen)
@@ -347,9 +350,9 @@ namespace Game.Scripts._DEBUG_
             _cameraFollowing.ChangeZoom(sliderCameraZoom.value);
         }
 
-        private void OnPlayerSpawned()
+        private void OnPlayerSpawned(PlayerBehaviour player)
         {
-            _player = FindObjectOfType<PlayerBehaviour>();
+            _player = player;
         }
 
         public enum DebugMenuStates
