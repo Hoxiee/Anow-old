@@ -46,7 +46,20 @@ namespace Game.Scripts._DEBUG_.Modules
 
         private void Start()
         {
-            InstantiateMenuButtons();
+            ModuleReload();
+        }
+
+        public override void ModuleReload()
+        {
+            if (DebugBehaviour.MenuManager != null)
+            {
+                DestroyMenuButtons();
+                InstantiateMenuButtons();
+            }
+            else
+            {
+                DestroyMenuButtons();
+            }
         }
 
         private void InstantiateMenuButtons()
@@ -70,6 +83,14 @@ namespace Game.Scripts._DEBUG_.Modules
                         DebugBehaviour.MenuManager.Show(menu);
                     }
                 });
+            }
+        }
+
+        private void DestroyMenuButtons()
+        {
+            foreach (var button in menuContent.GetComponentsInChildren<Button>())
+            {
+                Destroy(button.gameObject);
             }
         }
         

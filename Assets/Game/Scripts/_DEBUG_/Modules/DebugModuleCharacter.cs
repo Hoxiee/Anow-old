@@ -48,14 +48,32 @@ namespace Game.Scripts._DEBUG_.Modules
         {
             gameObject.SetActive(Enabled);
             
-            _playerSpawner ??= FindObjectOfType<PlayerSpawner>();
-            
-            _playerSpawner.PlayerSpawned += OnPlayerSpawned;
+            _playerSpawner = FindObjectOfType<PlayerSpawner>();
+
+            if (_playerSpawner != null)
+            {
+                _playerSpawner.PlayerSpawned += OnPlayerSpawned;
+            }
         }
 
         private void OnDestroy()
         {
-            _playerSpawner.PlayerSpawned -= OnPlayerSpawned;
+            if (_playerSpawner != null)
+            {
+                _playerSpawner.PlayerSpawned -= OnPlayerSpawned;
+            }
+        }
+
+        public override void ModuleReload()
+        {
+            if (DebugBehaviour.MenuManager != null)
+            {
+                _playerSpawner = FindObjectOfType<PlayerSpawner>();
+            }
+            else
+            {
+                Disable();
+            }
         }
 
         public override void ModuleUpdate()

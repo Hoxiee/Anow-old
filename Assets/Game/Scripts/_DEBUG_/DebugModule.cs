@@ -23,6 +23,7 @@ namespace Game.Scripts._DEBUG_
         public abstract void Enable();
         public abstract void Disable();
 
+        public virtual void ModuleReload() {}
         public virtual void ModuleUpdate() {}
     }
 }

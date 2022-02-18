@@ -1,6 +1,7 @@
 ﻿using Game.Scripts._DEBUG_.Modules;
 using Game.Scripts.UI.Base;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace Game.Scripts._DEBUG_
 {
@@ -31,6 +32,13 @@ namespace Game.Scripts._DEBUG_
             
             moduleCharacter.Init(this, debugConsole);
             moduleManagers.Init(this, debugConsole, true);
+
+            SceneManager.sceneLoaded += OnSceneChanged;
+        }
+
+        private void OnDestroy()
+        {
+            SceneManager.sceneLoaded -= OnSceneChanged;
         }
 
         private void Update()
@@ -99,6 +107,12 @@ namespace Game.Scripts._DEBUG_
         private void ChangeState(DebugMenuState newState)
         {
             state = newState;
+        }
+
+        private void OnSceneChanged(Scene scene, LoadSceneMode loadSceneMode)
+        {
+            moduleCharacter.ModuleReload();
+            moduleManagers.ModuleReload();
         }
 
         public enum DebugMenuState
