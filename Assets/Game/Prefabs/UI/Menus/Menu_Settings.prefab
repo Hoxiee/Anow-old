@@ -167,7 +167,7 @@ GameObject:
   - component: {fileID: 8578905165778469556}
   - component: {fileID: 7459576551575850587}
   m_Layer: 5
-  m_Name: Label_FPS
+  m_Name: Text_FPS
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2604,7 +2604,7 @@ GameObject:
   - component: {fileID: 6642370121234516860}
   - component: {fileID: 7474288717507973483}
   m_Layer: 5
-  m_Name: Label_DRP
+  m_Name: Text_DRP
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
