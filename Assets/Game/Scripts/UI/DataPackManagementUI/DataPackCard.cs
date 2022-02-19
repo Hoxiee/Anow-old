@@ -9,6 +9,7 @@ namespace Game.Scripts.UI.DataPackManagementUI
     public class DataPackCard : AbstractToggleCard
     {
         [SerializeField] private DataPackInfo packInfo;
+        
         [Header("General")]
         [SerializeField] private Image iconImage;
         [SerializeField] private Text headerText;

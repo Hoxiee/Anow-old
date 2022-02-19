@@ -63,12 +63,6 @@ namespace Game.Scripts.UI.DataPackManagementUI
 
         internal void UpdateDataPackInfoUI(DataPackInfo packInfo)
         {
-            #region Header
-            var header = string.Empty;
-            
-            header += packInfo.Name;
-            #endregion
-            
             #region Info
             var info = string.Empty;
             
@@ -86,20 +80,20 @@ namespace Game.Scripts.UI.DataPackManagementUI
 
             #region Components display
             info += ComponentDisplay("Characters", packInfo.Characters);
+            info += ComponentDisplay("Companions", packInfo.Companions);
             info += ComponentDisplay("Enemies", packInfo.Enemies);
             info += ComponentDisplay("Items", packInfo.Items);
-            info += ComponentDisplay("Companions", packInfo.Companions);
             info += ComponentDisplay("Weapon parts", packInfo.WeaponParts);
             #endregion
 
-            if (packInfo.NotLoadedComponents.Capacity > 0)
+            if (packInfo.NotLoadedComponents.Count > 0)
             {
-                info += $"\nNot loaded ({packInfo.NotLoadedComponents.Capacity}):\n";
+                info += $"\nNot loaded ({packInfo.NotLoadedComponents.Count}):\n";
                 packInfo.NotLoadedComponents.ForEach(x => info += 
                     $"  > <color=red>{x.Path}</color> <size=22>({x.Description})</size>\n");
             }
             
-            headerText.text = header;
+            headerText.text = packInfo.Name;
             infoText.text = info;
             #endregion
         }
@@ -108,9 +102,9 @@ namespace Game.Scripts.UI.DataPackManagementUI
         {
             var text = string.Empty;
 
-            if (components.Capacity <= 0) return text;
+            if (components.Count <= 0) return text;
             
-            text += $"{title} ({components.Capacity}):\n";
+            text += $"{title} ({components.Count}):\n";
             components.ForEach(x => text += $"  > <color=lime>{x.Id}</color>\n");
 
             return text;

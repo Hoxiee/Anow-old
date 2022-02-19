@@ -26,15 +26,15 @@ namespace Game.Scripts.Core.DataPack
         [Space]
         [SerializeField] private List<CharacterComponent> characters;
         [SerializeField] private List<CompanionComponent> companions;
-        [SerializeField] private List<WeaponPartComponent> weaponParts;
         [SerializeField] private List<EnemyComponent> enemies;
         [SerializeField] private List<ItemComponent> items;
+        [SerializeField] private List<WeaponPartComponent> weaponParts;
 
         internal List<CharacterComponent> Characters => characters;
         internal List<CompanionComponent> Companions => companions;
-        internal List<WeaponPartComponent> WeaponParts => weaponParts;
         internal List<EnemyComponent> Enemies => enemies;
         internal List<ItemComponent> Items => items;
+        internal List<WeaponPartComponent> WeaponParts => weaponParts;
 
         #endregion
         
@@ -67,9 +67,9 @@ namespace Game.Scripts.Core.DataPack
 
             characters = loader.LoadComponents<CharacterComponent>(Id, ComponentPaths.Characters);
             companions = loader.LoadComponents<CompanionComponent>(Id, ComponentPaths.Companions);
-            weaponParts = loader.LoadComponents<WeaponPartComponent>(Id, ComponentPaths.WeaponParts);
             enemies = loader.LoadComponents<EnemyComponent>(Id, ComponentPaths.Enemies);
             items = loader.LoadComponents<ItemComponent>(Id, ComponentPaths.Items);
+            weaponParts = loader.LoadComponents<WeaponPartComponent>(Id, ComponentPaths.WeaponParts);
         }
 
         [System.Serializable]
@@ -77,9 +77,9 @@ namespace Game.Scripts.Core.DataPack
         {
             [field: SerializeField] public List<string> Characters { get; private set; }
             [field: SerializeField] public List<string> Companions { get; private set; }
-            [field: SerializeField] public List<string> WeaponParts { get; private set; }
             [field: SerializeField] public List<string> Enemies { get; private set; }
             [field: SerializeField] public List<string> Items { get; private set; }
+            [field: SerializeField] public List<string> WeaponParts { get; private set; }
         }
 
         [System.Serializable]
