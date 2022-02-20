@@ -47,7 +47,7 @@ namespace Game.Scripts.Core.DiscordSDK
             }
             else
             {
-                Destroy(this);
+                Destroy(gameObject);
             }
         }
 
