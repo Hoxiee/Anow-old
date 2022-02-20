@@ -2,7 +2,6 @@
 using Game.Scripts.UI.Base;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
 namespace Game.Scripts._DEBUG_
 {
