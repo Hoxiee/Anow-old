@@ -17,12 +17,11 @@ namespace Game.Scripts._DEBUG_.Modules
         [Space]
         [SerializeField] private Button buttonDamage;
         [SerializeField] private InputField inputDamage;
-        [Space]
-        [SerializeField] private CameraFollowing cameraFollowing;
-
+        
         [Header("State label")]
         [SerializeField] private Text stateLabelText;
         
+        private CameraFollowing _cameraFollowing;
         private PlayerSpawner _playerSpawner;
         private PlayerBehaviour _player;
 
@@ -48,12 +47,7 @@ namespace Game.Scripts._DEBUG_.Modules
         {
             gameObject.SetActive(Enabled);
             
-            _playerSpawner = FindObjectOfType<PlayerSpawner>();
-
-            if (_playerSpawner != null)
-            {
-                _playerSpawner.PlayerSpawned += OnPlayerSpawned;
-            }
+            ModuleReload();
         }
 
         private void OnDestroy()
@@ -66,13 +60,22 @@ namespace Game.Scripts._DEBUG_.Modules
 
         public override void ModuleReload()
         {
-            if (DebugBehaviour.MenuManager != null)
+            _player = null;
+            _playerSpawner = FindObjectOfType<PlayerSpawner>();
+            _cameraFollowing = FindObjectOfType<CameraFollowing>();
+
+            if (_playerSpawner != null && _cameraFollowing != null)
             {
-                _playerSpawner = FindObjectOfType<PlayerSpawner>();
+                _playerSpawner.PlayerSpawned += OnPlayerSpawned;
             }
             else
             {
-                Disable();
+                _player = FindObjectOfType<PlayerBehaviour>();
+
+                if (_player == null)
+                {
+                    Disable();
+                }
             }
         }
 
@@ -195,7 +198,7 @@ namespace Game.Scripts._DEBUG_.Modules
 
         public void OnZoomChanged(float value)
         {
-            cameraFollowing.ChangeZoom(value);
+            _cameraFollowing.ChangeZoom(value);
         }
 
         private void OnPlayerSpawned(PlayerBehaviour player)

@@ -9,7 +9,9 @@ namespace Game.Scripts.Gameplay.Player
     {
         [SerializeField] private PlayerBehaviour playerPrefab;
         [SerializeField] private HUDUpdater hudPrefab;
-        [SerializeField] private new CameraFollowing camera;
+#pragma warning disable 108,114
+        [SerializeField] private CameraFollowing camera;
+#pragma warning restore 108,114
 
         public Action<PlayerBehaviour> PlayerSpawned;
 

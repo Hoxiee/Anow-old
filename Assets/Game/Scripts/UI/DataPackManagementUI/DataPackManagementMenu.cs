@@ -18,12 +18,10 @@ namespace Game.Scripts.UI.DataPackManagementUI
         [SerializeField] private Text headerText;
         [SerializeField] private Text infoText;
         
-        private DataPackStorageSO _dataPackStorage;
         private EventSystem _eventSystem;
         
         private void Awake()
         {
-            _dataPackStorage = FindObjectOfType<DataPackLoader>().DataPackStorage;
             _eventSystem = FindObjectOfType<EventSystem>();
         }
 
@@ -47,9 +45,9 @@ namespace Game.Scripts.UI.DataPackManagementUI
 
         private void InstantiateDataPackCards()
         {
-            if (_dataPackStorage.DataPacks.Count == 0) return;
+            if (DataPackLoader.Instance.DataPackStorage.DataPacks.Count == 0) return;
 
-            foreach (var dataPack in _dataPackStorage.DataPacks.OrderBy(pack => pack.Name).ToList())
+            foreach (var dataPack in DataPackLoader.Instance.DataPackStorage.DataPacks.OrderBy(pack => pack.Name).ToList())
             {
                 Instantiate(cardPrefab, contentGroup.transform).Init(dataPack);
             }

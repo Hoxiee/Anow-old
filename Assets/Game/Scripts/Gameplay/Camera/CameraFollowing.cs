@@ -7,25 +7,34 @@ namespace Game.Scripts.Gameplay.Camera
     // TODO: Add zoom system
     public class CameraFollowing : MonoBehaviour
     {
+        [SerializeField] private bool isFollow = true;
+        
+        [Header("General")]
         [SerializeField] private Transform target;
-        [Space]
+        
+        [Header("Config")]
         [SerializeField] private float smoothTime = 0.5f;
         [SerializeField] private Vector3 offset;
         [SerializeField] private float zoom;
 
-        private UnityEngine.Camera _camera;
         private Vector3 _velocity;
+        
+        public UnityEngine.Camera Camera { get; private set; }
+
+        public Transform Target => target;
+        public bool IsFollow => isFollow;
+        public float Zoom => zoom;
 
         private void Start()
         {
-            _camera = GetComponent<UnityEngine.Camera>();
+            Camera = GetComponent<UnityEngine.Camera>();
             
             ChangeZoom(zoom);
         }
 
         private void LateUpdate()
         {
-            Follow();
+            if (isFollow) Follow();
         }
 
         private void Follow()
@@ -39,7 +48,7 @@ namespace Game.Scripts.Gameplay.Camera
 
         internal void ChangeZoom(float newValue)
         {
-            _camera.DOOrthoSize(newValue, 0.5f);
+            Camera.DOOrthoSize(newValue, 0.5f);
         }
 
         internal void ChangeTarget(Transform newTarget)

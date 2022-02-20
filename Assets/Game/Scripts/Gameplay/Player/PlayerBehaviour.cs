@@ -11,7 +11,9 @@ namespace Game.Scripts.Gameplay.Player
     public class PlayerBehaviour : MonoBehaviour
     {
         [SerializeField] private CharacterBehaviour characterPrefab;
-        [SerializeField] private new CameraFollowing camera;
+#pragma warning disable 108,114
+        [SerializeField] private CameraFollowing camera;
+#pragma warning restore 108,114
 
         internal Action CharacterChanged;
         internal CharacterBehaviour CurrentCharacter { get; private set; }
@@ -23,7 +25,7 @@ namespace Game.Scripts.Gameplay.Player
 
         internal void ChangeCharacter(CharacterComponent characterComponent)
         {
-            if (CurrentCharacter is null)
+            if (CurrentCharacter == null)
             {
                 CurrentCharacter = Instantiate(characterPrefab, transform);
             }

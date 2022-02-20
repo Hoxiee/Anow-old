@@ -21,19 +21,26 @@ namespace Game.Scripts._DEBUG_
 
         private void Awake()
         {
-            DontDestroyOnLoad(this);
-        }
-
-        private void Start()
-        {
-            debugMenu.gameObject.SetActive(false);
-
+            if (FindObjectsOfType<DebugBehaviour>()?.Length == 1)
+            {
+                DontDestroyOnLoad(this);
+            }
+            else
+            {
+                Destroy(this);
+            }
+            
             MenuManager = FindObjectOfType<MenuManager>();
             
             moduleCharacter.Init(this, debugConsole);
             moduleManagers.Init(this, debugConsole, true);
 
             SceneManager.sceneLoaded += OnSceneChanged;
+        }
+
+        private void Start()
+        {
+            debugMenu.gameObject.SetActive(false);
         }
 
         private void OnDestroy()

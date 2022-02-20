@@ -2,12 +2,15 @@
 using Discord;
 using Game.Scripts.Core.DataPack;
 using Game.Scripts.Core.Settings;
+using UnityEditor;
 using UnityEngine;
 
 namespace Game.Scripts.Core.DiscordSDK
 {
     public class DiscordBehaviour : MonoBehaviour
     {
+        internal static DiscordBehaviour Instance { get; private set; }
+        
         [Header("General")]
         [SerializeField] private string state;
         [SerializeField] private string details;
@@ -36,7 +39,21 @@ namespace Game.Scripts.Core.DiscordSDK
 
         private void Awake()
         {
-            DontDestroyOnLoad(this);
+            if (EditorUserBuildSettings.activeBuildTarget == BuildTarget.Android)
+            {
+                Destroy(this);
+                return;
+            }
+            
+            if (Instance == false)
+            {
+                Instance = this;
+                DontDestroyOnLoad(Instance);
+            }
+            else
+            {
+                Destroy(this);
+            }
         }
 
         private void Start()

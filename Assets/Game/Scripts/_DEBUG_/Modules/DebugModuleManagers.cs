@@ -1,7 +1,10 @@
 ﻿using System;
+using System.IO;
 using System.Text.RegularExpressions;
 using DG.Tweening;
+using UnityEditor;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace Game.Scripts._DEBUG_.Modules
@@ -17,6 +20,10 @@ namespace Game.Scripts._DEBUG_.Modules
         [Header("Menu Manager")]
         [SerializeField] private RectTransform menuContent;
         [SerializeField] private Button menuButtonPrefab;
+
+        [Header("Scene Manager")]
+        [SerializeField] private RectTransform sceneContent;
+        [SerializeField] private Button sceneButtonPrefab;
         
         [Header("Animation")]
         [SerializeField] private float openDuration = 0.25f;
@@ -47,6 +54,8 @@ namespace Game.Scripts._DEBUG_.Modules
         private void Start()
         {
             ModuleReload();
+            
+            InstantiateSceneButtons();
         }
 
         public override void ModuleReload()
@@ -86,6 +95,27 @@ namespace Game.Scripts._DEBUG_.Modules
             }
         }
 
+        private void InstantiateSceneButtons()
+        {
+            foreach (var scene in EditorBuildSettings.scenes)
+            {
+                var sceneButton = Instantiate(sceneButtonPrefab, sceneContent.transform);
+                sceneButton.gameObject.SetActive(true);
+
+                var sceneName = Path.GetFileNameWithoutExtension(scene.path);
+
+                sceneButton.GetComponentInChildren<Text>().text = sceneName;
+                
+                sceneButton.onClick.AddListener(() =>
+                {
+                    if (SceneManager.GetActiveScene().name != sceneName)
+                    {
+                        SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Single);
+                    }
+                });
+            }
+        }
+
         private void DestroyMenuButtons()
         {
             foreach (var button in menuContent.GetComponentsInChildren<Button>())
@@ -105,6 +135,11 @@ namespace Game.Scripts._DEBUG_.Modules
             {
                 DebugBehaviour.MenuManager.CurrentMenu.Hide();
             }
+        }
+
+        public void Button_SceneManager_QuitGame()
+        {
+            Application.Quit();
         }
         
         public void Toggle()

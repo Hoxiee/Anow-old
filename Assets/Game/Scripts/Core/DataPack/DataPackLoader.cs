@@ -7,13 +7,23 @@ namespace Game.Scripts.Core.DataPack
 {
     public class DataPackLoader : MonoBehaviour
     {
+        internal static DataPackLoader Instance { get; private set; }
+        
         [SerializeField] private DataPackStorageSO dataPackStorage;
 
         public DataPackStorageSO DataPackStorage => dataPackStorage;
 
         private void Awake()
         {
-            DontDestroyOnLoad(this);
+            if (Instance == false)
+            {
+                Instance = this;
+                DontDestroyOnLoad(Instance);
+            }
+            else
+            {
+                Destroy(this);
+            }
         }
 
         public void InitDataPacks()
