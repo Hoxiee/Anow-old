@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 namespace Game.Scripts.UI.DataPackEditor
 {
-    public class ToolbarToggle : AbstractToggle
+    public class ControlBarTabToggle : AbstractToggle
     {
         [Header("Toolbar")]
         [SerializeField] private ControlBarBehaviour controlBar;
