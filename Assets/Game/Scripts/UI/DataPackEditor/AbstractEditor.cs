@@ -1,4 +1,4 @@
-﻿namespace Game.Scripts.UI.DataPackEditorUI
+﻿namespace Game.Scripts.UI.DataPackEditor
 {
     public abstract class AbstractEditor
     {

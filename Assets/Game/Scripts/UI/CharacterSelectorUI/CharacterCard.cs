@@ -6,9 +6,10 @@ using UnityEngine.UI;
 
 namespace Game.Scripts.UI.CharacterSelectorUI
 {
-    public class CharacterCard : AbstractToggleCard
+    public class CharacterCard : AbstractToggle
     {
         [SerializeField] private CharacterComponent character;
+        
         [Header("General")]
         [SerializeField] private Image iconImage;
         

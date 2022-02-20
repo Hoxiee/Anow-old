@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 namespace Game.Scripts.UI.DataPackManagementUI
 {
-    public class DataPackCard : AbstractToggleCard
+    public class DataPackCard : AbstractToggle
     {
         [SerializeField] private DataPackInfo packInfo;
         

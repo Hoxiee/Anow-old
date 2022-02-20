@@ -277,9 +277,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 8608506378201845088}
-        m_TargetAssemblyTypeName: Game.Scripts.UI.Base.AbstractToggleCard, Assembly-CSharp
-        m_MethodName: UpdateSelected
-        m_Mode: 1
+        m_TargetAssemblyTypeName: Game.Scripts.UI.Base.AbstractToggle, Assembly-CSharp
+        m_MethodName: UpdateSelection
+        m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -301,6 +301,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5881d4835e9847a2808357f11b4c86bc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  toggleGroup: {fileID: 0}
   character:
     Id: 
     DataPackId: 
@@ -328,6 +329,7 @@ MonoBehaviour:
       PortalLevel: 0
     Visual:
       Trail: 0
+      ColorHtml: '#00000000'
       Color: {r: 0, g: 0, b: 0, a: 0}
       Width: 0.9
     Art: {fileID: 0}
@@ -336,5 +338,3 @@ MonoBehaviour:
     ArtPath: 
   iconImage: {fileID: 3745867257674887313}
   duration: 0.25
-  normalSize: {x: 1, y: 1}
-  selectedSize: {x: 1.1, y: 1.1}

@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Game.Scripts.UI.DataPackEditorUI.General
+namespace Game.Scripts.UI.DataPackEditor.Editors
 {
     public class CharacterEditor : MonoBehaviour
     {
