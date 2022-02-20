@@ -31,7 +31,7 @@ namespace Game.Scripts._DEBUG_
             }
             else
             {
-                Destroy(this);
+                Destroy(gameObject);
             }
             
             MenuManager = FindObjectOfType<MenuManager>();
