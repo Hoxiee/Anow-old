@@ -2,6 +2,7 @@
 using Game.Scripts.UI.Base;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 namespace Game.Scripts._DEBUG_
 {
@@ -19,6 +20,7 @@ namespace Game.Scripts._DEBUG_
         
         [Header("Android buttons")]
         [SerializeField] private RectTransform androidButtons;
+        [SerializeField] private Button buttonToggleConsole;
 
         public MenuManager MenuManager { get; private set; }
 

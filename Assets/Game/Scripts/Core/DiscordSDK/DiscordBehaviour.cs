@@ -9,6 +9,7 @@ namespace Game.Scripts.Core.DiscordSDK
 {
     public class DiscordBehaviour : MonoBehaviour
     {
+#if UNITY_STANDALONE
         internal static DiscordBehaviour Instance { get; private set; }
         
         [Header("General")]
@@ -28,7 +29,6 @@ namespace Game.Scripts.Core.DiscordSDK
         [Header("Discord")]
         [SerializeField] private string clientID = "931459073143103538";
 
-#if UNITY_STANDALONE
         private DataPackStorageSO _dataPackStorage;
         private long _timeStart;
         

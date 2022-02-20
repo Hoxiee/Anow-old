@@ -7327,7 +7327,7 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: 3d2dc0cbd11df814e80b8087c5d625cf, type: 3}
-    m_FontSize: 18
+    m_FontSize: 20
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 1
@@ -7338,7 +7338,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: CONSOLE
+  m_Text: DEBUG
 --- !u!222 &1487317076
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -7927,7 +7927,7 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: 3d2dc0cbd11df814e80b8087c5d625cf, type: 3}
-    m_FontSize: 20
+    m_FontSize: 18
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 1
@@ -7938,7 +7938,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: DEBUG
+  m_Text: CONSOLE
 --- !u!222 &1547172223
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -8134,7 +8134,7 @@ GameObject:
   - component: {fileID: 1582876620}
   - component: {fileID: 1582876619}
   m_Layer: 0
-  m_Name: Button_ToggleConsole
+  m_Name: Button_ToggleDebugMenu
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -10821,7 +10821,7 @@ GameObject:
   - component: {fileID: 1886823815}
   - component: {fileID: 1886823814}
   m_Layer: 0
-  m_Name: Button_ToggleDebugMenu
+  m_Name: Button_ToggleConsole
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -11189,6 +11189,7 @@ MonoBehaviour:
   moduleCharacter: {fileID: 569677768}
   moduleManagers: {fileID: 2036255571}
   androidButtons: {fileID: 1826965208}
+  buttonToggleConsole: {fileID: 1582876619}
 --- !u!1 &2006982945
 GameObject:
   m_ObjectHideFlags: 0
