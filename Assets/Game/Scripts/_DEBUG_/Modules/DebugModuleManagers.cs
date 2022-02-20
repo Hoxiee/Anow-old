@@ -97,12 +97,12 @@ namespace Game.Scripts._DEBUG_.Modules
 
         private void InstantiateSceneButtons()
         {
-            foreach (var scene in EditorBuildSettings.scenes)
+            for (var i = 0; i < SceneManager.sceneCountInBuildSettings; i++)
             {
                 var sceneButton = Instantiate(sceneButtonPrefab, sceneContent.transform);
                 sceneButton.gameObject.SetActive(true);
-
-                var sceneName = Path.GetFileNameWithoutExtension(scene.path);
+                
+                var sceneName = Path.GetFileNameWithoutExtension(SceneUtility.GetScenePathByBuildIndex(i));
 
                 sceneButton.GetComponentInChildren<Text>().text = sceneName;
                 
