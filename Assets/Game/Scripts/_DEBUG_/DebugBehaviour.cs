@@ -2,6 +2,7 @@
 using Game.Scripts.UI.Base;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 namespace Game.Scripts._DEBUG_
 {
@@ -16,6 +17,9 @@ namespace Game.Scripts._DEBUG_
         [Header("Modules")]
         [SerializeField] private DebugModuleCharacter moduleCharacter;
         [SerializeField] private DebugModuleManagers moduleManagers;
+        
+        [Header("Android buttons")]
+        [SerializeField] private RectTransform androidButtons;
 
         public MenuManager MenuManager { get; private set; }
 
@@ -41,6 +45,17 @@ namespace Game.Scripts._DEBUG_
         private void Start()
         {
             debugMenu.gameObject.SetActive(false);
+            
+#if UNITY_STANDALONE
+            androidButtons.gameObject.SetActive(false);
+#else
+            androidButtons.gameObject.SetActive(true);
+            
+            if (debugConsole == null)
+            {
+                buttonToggleConsole.gameObject.SetActive(false);
+            }
+#endif
         }
 
         private void OnDestroy()
@@ -97,6 +112,18 @@ namespace Game.Scripts._DEBUG_
                 moduleCharacter.DeactivateInput();
             else
                 moduleCharacter.ActivateInput();
+        }
+
+        public void Button_Android_ToggleDebugMenu()
+        {
+            ToggleMenu();
+        }
+        
+        public void Button_Android_ToggleConsole()
+        {
+            if (debugConsole == null) return;
+            
+            debugConsole.ToggleConsole();
         }
 
         private void ChangeToSuitableState()

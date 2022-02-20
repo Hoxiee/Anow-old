@@ -28,6 +28,7 @@ namespace Game.Scripts.Core.DiscordSDK
         [Header("Discord")]
         [SerializeField] private string clientID = "931459073143103538";
 
+#if UNITY_STANDALONE
         private DataPackStorageSO _dataPackStorage;
         private long _timeStart;
         
@@ -37,15 +38,8 @@ namespace Game.Scripts.Core.DiscordSDK
 
         private Lobby _lobby;
 
-#if UNITY_STANDALONE
         private void Awake()
         {
-            if (EditorUserBuildSettings.activeBuildTarget == BuildTarget.Android)
-            {
-                Destroy(this);
-                return;
-            }
-            
             if (Instance == false)
             {
                 Instance = this;
@@ -74,12 +68,6 @@ namespace Game.Scripts.Core.DiscordSDK
 
             _discord?.Dispose();
         }
-#else
-        private void Awake()
-        {
-            Destroy(this);
-        }
-#endif
         
         public void SetState(string value)
         {
@@ -179,5 +167,11 @@ namespace Game.Scripts.Core.DiscordSDK
                 _discord = null;
             }
         }
+#else
+        private void Awake()
+        {
+            Destroy(gameObject);
+        }
+#endif
     }
 }
