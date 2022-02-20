@@ -36,7 +36,7 @@ namespace Game.Scripts.Gameplay.Player.States
         {
             base.Exit();
             
-            if (_skipAttack == false && Character.gameObject.activeSelf)
+            if (_skipAttack == false && Character.gameObject.activeSelf && Character)
                 Character.StartCoroutine(WaitingSequenceToContinue());
 
             Character.Input.actions["dash"].started -= OnDash;
