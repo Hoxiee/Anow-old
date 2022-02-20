@@ -37,6 +37,7 @@ namespace Game.Scripts.Core.DiscordSDK
 
         private Lobby _lobby;
 
+#if UNITY_STANDALONE
         private void Awake()
         {
             if (EditorUserBuildSettings.activeBuildTarget == BuildTarget.Android)
@@ -73,7 +74,13 @@ namespace Game.Scripts.Core.DiscordSDK
 
             _discord?.Dispose();
         }
-
+#else
+        private void Awake()
+        {
+            Destroy(this);
+        }
+#endif
+        
         public void SetState(string value)
         {
             state = value;
