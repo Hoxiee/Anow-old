@@ -2,7 +2,6 @@
 using Discord;
 using Game.Scripts.Core.DataPack;
 using Game.Scripts.Core.Settings;
-using UnityEditor;
 using UnityEngine;
 
 namespace Game.Scripts.Core.DiscordSDK
