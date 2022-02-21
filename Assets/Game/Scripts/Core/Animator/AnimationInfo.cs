@@ -15,7 +15,7 @@ namespace Game.Scripts.Core.Animator
         public string Folder { get; private set; }
         public List<Vector2> Offset { get; private set; }
         public List<Sprite> Frames { get; private set; }
-        public float Framerate { get; private set; } = GameConfig.DefaultFramerate;
+        public float Framerate { get; private set; } = GameConfig.DefaultAnimationFramerate;
 
         public void Init(string name, string componentPath)
         {

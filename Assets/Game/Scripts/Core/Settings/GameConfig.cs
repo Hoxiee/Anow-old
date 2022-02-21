@@ -18,7 +18,7 @@ namespace Game.Scripts.Core.Settings
             "Datapacks");
         internal static float DefaultSpeedModifier => 10f;
         internal static float DefaultDashingTime => 0.2f;
-        internal static float DefaultFramerate => 8f;
+        internal static float DefaultAnimationFramerate => 8f;
         #endregion
 
         internal static class Settings
