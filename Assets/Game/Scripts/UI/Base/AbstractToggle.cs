@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace Game.Scripts.UI.Base
@@ -23,29 +24,31 @@ namespace Game.Scripts.UI.Base
                 toggleGroup = GetComponentInParent<ToggleGroup>();
                 _toggle.group = toggleGroup;
             }
+            
+            _toggle.onValueChanged.AddListener(UpdateValue);
         }
 
         private void Start()
         {
             if (_toggle.isOn)
             {
-                UpdateSelection(_toggle.isOn);
+                UpdateValue(_toggle.isOn);
             }
         }
 
-        public void UpdateSelection(bool isOn)
+        public void UpdateValue(bool isOn)
         {
             if (isOn)
             {
-                OnSelected();
+                OnEnabled();
             }
             else
             {
-                OnDeselected();
+                OnDisabled();
             }
         }
         
-        protected abstract void OnSelected();
-        protected abstract void OnDeselected();
+        protected abstract void OnEnabled();
+        protected abstract void OnDisabled();
     }
 }

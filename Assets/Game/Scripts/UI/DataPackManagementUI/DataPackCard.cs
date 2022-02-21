@@ -26,7 +26,7 @@ namespace Game.Scripts.UI.DataPackManagementUI
 
         private DataPackManagementMenu _menu;
 
-        protected override void OnSelected()
+        protected override void OnEnabled()
         {
             _menu ??= FindObjectOfType<DataPackManagementMenu>();
             _menu.UpdateDataPackInfoUI(packInfo);
@@ -35,7 +35,7 @@ namespace Game.Scripts.UI.DataPackManagementUI
             backgroundImage.DOColor(_selectedColor, duration);
         }
 
-        protected override void OnDeselected()
+        protected override void OnDisabled()
         {
             transform.DOScale(_normalSize, duration);
             backgroundImage.DOColor(_normalColor, duration);

@@ -1,3 +1,4 @@
+using System;
 using Game.Scripts.Core.Settings;
 using Game.Scripts.UI.Base;
 using UnityEngine;
@@ -7,29 +8,47 @@ namespace Game.Scripts.UI.SettingsUI
 {
     public class SettingsMenu : Menu
     {
-        [SerializeField] private Toggle _toggleDiscordRichPresence;
-        [SerializeField] private Toggle _toggleFPSCounter;
+        [Header("General")]
+        [SerializeField] private Button buttonBackMenu;
+        
+        [Header("Settings Game")]
+        [SerializeField] private Toggle discordRP;
+        [SerializeField] private Toggle counterFPS;
 
+        private MenuManager _menuManager;
+        
         private void Awake()
         {
+            _menuManager = FindObjectOfType<MenuManager>();
+            
 #if UNITY_STANDALONE
-            _toggleDiscordRichPresence.isOn = GameConfig.Settings.DiscordRichPresence;
-            _toggleDiscordRichPresence.onValueChanged.AddListener(GameConfig.Settings.SetDiscordRichPresence);
+            discordRP.isOn = GameConfig.Settings.DiscordRichPresence;
+            discordRP.onValueChanged.AddListener(GameConfig.Settings.SetDiscordRichPresence);
 #else
             Destroy(_toggleDiscordRichPresence.transform.parent.gameObject);
 #endif
             
-            _toggleFPSCounter.isOn = GameConfig.Settings.FPSEnabled;
-            _toggleFPSCounter.onValueChanged.AddListener(GameConfig.Settings.SetFPSCounter);
+            counterFPS.isOn = GameConfig.Settings.FPSEnabled;
+            counterFPS.onValueChanged.AddListener(GameConfig.Settings.SetFPSCounter);
         }
 
         private void OnDestroy()
         {
 #if UNITY_STANDALONE
-            _toggleDiscordRichPresence.onValueChanged.RemoveListener(GameConfig.Settings.SetDiscordRichPresence);
+            discordRP.onValueChanged.RemoveListener(GameConfig.Settings.SetDiscordRichPresence);
 #endif
-            
-            _toggleFPSCounter.onValueChanged.RemoveListener(GameConfig.Settings.SetFPSCounter);
+
+            counterFPS.onValueChanged.RemoveListener(GameConfig.Settings.SetFPSCounter);
+        }
+
+        private void OnEnable()
+        {
+            buttonBackMenu.interactable = _menuManager != null && _menuManager.HasLast();
+        }
+
+        public void Button_Back()
+        {
+            _menuManager.ShowLast();
         }
     }
 }

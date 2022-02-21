@@ -21,7 +21,7 @@ namespace Game.Scripts.UI.CharacterSelectorUI
 
         private CharacterSelectorMenu _menu;
 
-        protected override void OnSelected()
+        protected override void OnEnabled()
         {
             _menu ??= FindObjectOfType<CharacterSelectorMenu>();
             _menu.SetCharacter(character);
@@ -29,7 +29,7 @@ namespace Game.Scripts.UI.CharacterSelectorUI
             transform.DOScale(_selectedSize, duration);
         }
 
-        protected override void OnDeselected()
+        protected override void OnDisabled()
         {
             transform.DOScale(_normalSize, duration);
         }

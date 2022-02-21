@@ -441,7 +441,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 634434137810666838}
         m_TargetAssemblyTypeName: Game.Scripts.UI.Base.AbstractToggle, Assembly-CSharp
-        m_MethodName: UpdateSelection
+        m_MethodName: UpdateValue
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

@@ -34,6 +34,11 @@ namespace Game.Scripts.UI.Base
             }
         }
 
+        public bool HasLast()
+        {
+            return _history.Count > 0;
+        }
+
         public T GetMenu<T>() where T : Menu
         {
             foreach (var menu in menus)

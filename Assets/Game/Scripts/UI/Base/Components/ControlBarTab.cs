@@ -15,42 +15,42 @@ namespace Game.Scripts.UI.Base.Components
         [Space]
         [SerializeField] private AnimationImage[] animationImage;
         [SerializeField] private AnimationText[] animationText;
-        
-        protected override void OnSelected()
+
+        protected override void OnEnabled()
         {
-            SelectAnimation();
+            EnableAnimation();
             
             controlBarWithTabs.SwitchSection(sectionName);
         }
 
-        protected override void OnDeselected()
+        protected override void OnDisabled()
         {
-            DeselectAnimation();
+            DisableAnimation();
         }
 
-        private void SelectAnimation()
+        private void EnableAnimation()
         {
             foreach (var anim in animationImage)
             {
-                anim.Image.DOColor(anim.SelectedColor, duration);
+                anim.Image.DOColor(anim.EnabledColor, duration);
             }
             
             foreach (var anim in animationText)
             {
-                anim.Text.DOColor(anim.SelectedColor, duration);
+                anim.Text.DOColor(anim.EnabledColor, duration);
             }
         }
 
-        private void DeselectAnimation()
+        private void DisableAnimation()
         {
             foreach (var anim in animationImage)
             {
-                anim.Image.DOColor(anim.NormalColor, duration);
+                anim.Image.DOColor(anim.DisabledColor, duration);
             }
             
             foreach (var anim in animationText)
             {
-                anim.Text.DOColor(anim.NormalColor, duration);
+                anim.Text.DOColor(anim.DisabledColor, duration);
             }
         }
 
@@ -59,8 +59,8 @@ namespace Game.Scripts.UI.Base.Components
         {
             public Image Image;
             [Space]
-            public Color NormalColor = new Color32(0xFE, 0xE0, 0xBC, 255);
-            public Color SelectedColor = new Color32(0x20, 0x20, 0x22, 192);
+            public Color DisabledColor;
+            public Color EnabledColor;
         }
 
         [System.Serializable]
@@ -68,8 +68,8 @@ namespace Game.Scripts.UI.Base.Components
         {
             public Text Text;
             [Space]
-            public Color NormalColor = new Color32(0x20, 0x20, 0x22, 192);
-            public Color SelectedColor = new Color32(0xFE, 0xE0, 0xBC, 255);
+            public Color DisabledColor;
+            public Color EnabledColor;
         }
     }
 }

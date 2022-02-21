@@ -129,7 +129,7 @@ namespace Game.Scripts._DEBUG_
 
         private void ChangeToSuitableState()
         {
-            if (MenuManager.CurrentMenu == null && moduleCharacter.CharacterExists())
+            if (MenuManager != null && MenuManager.CurrentMenu == null && moduleCharacter.CharacterExists())
             {
                 ChangeState(DebugMenuState.CharacterActive);
             }
@@ -146,6 +146,8 @@ namespace Game.Scripts._DEBUG_
 
         private void OnSceneChanged(Scene scene, LoadSceneMode loadSceneMode)
         {
+            MenuManager = FindObjectOfType<MenuManager>();
+            
             moduleCharacter.ModuleReload();
             moduleManagers.ModuleReload();
         }

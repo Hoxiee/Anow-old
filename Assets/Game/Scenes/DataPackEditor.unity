@@ -3863,7 +3863,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 341001771}
         m_TargetAssemblyTypeName: Game.Scripts.UI.Base.AbstractToggle, Assembly-CSharp
-        m_MethodName: UpdateSelection
+        m_MethodName: UpdateValue
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3892,12 +3892,12 @@ MonoBehaviour:
   duration: 0.25
   animationImage:
   - Image: {fileID: 6905895}
-    NormalColor: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 0.7529412}
-    SelectedColor: {r: 0.99607843, g: 0.8784314, b: 0.7372549, a: 1}
+    DisabledColor: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 0.7529412}
+    EnabledColor: {r: 0.99607843, g: 0.8784314, b: 0.7372549, a: 1}
   animationText:
   - Text: {fileID: 1049241095}
-    NormalColor: {r: 0.99607843, g: 0.8784314, b: 0.7372549, a: 1}
-    SelectedColor: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 0.7529412}
+    DisabledColor: {r: 0.99607843, g: 0.8784314, b: 0.7372549, a: 1}
+    EnabledColor: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 0.7529412}
 --- !u!1 &360969918
 GameObject:
   m_ObjectHideFlags: 0
@@ -6949,7 +6949,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 783460400}
         m_TargetAssemblyTypeName: Game.Scripts.UI.Base.AbstractToggle, Assembly-CSharp
-        m_MethodName: UpdateSelection
+        m_MethodName: UpdateValue
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -6978,12 +6978,12 @@ MonoBehaviour:
   duration: 0.25
   animationImage:
   - Image: {fileID: 1133373517}
-    NormalColor: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 0.7529412}
-    SelectedColor: {r: 0.99607843, g: 0.8784314, b: 0.7372549, a: 1}
+    DisabledColor: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 0.7529412}
+    EnabledColor: {r: 0.99607843, g: 0.8784314, b: 0.7372549, a: 1}
   animationText:
   - Text: {fileID: 1451955252}
-    NormalColor: {r: 0.99607843, g: 0.8784314, b: 0.7372549, a: 1}
-    SelectedColor: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 0.7529412}
+    DisabledColor: {r: 0.99607843, g: 0.8784314, b: 0.7372549, a: 1}
+    EnabledColor: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 0.7529412}
 --- !u!1 &805563965
 GameObject:
   m_ObjectHideFlags: 0
