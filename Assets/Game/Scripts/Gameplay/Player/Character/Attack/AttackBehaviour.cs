@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using Game.Scripts.Core.DataPack.Components;
+using Game.Scripts.Core.Mods.Components;
 using Game.Scripts.Gameplay.Entity;
 using UnityEngine;
 

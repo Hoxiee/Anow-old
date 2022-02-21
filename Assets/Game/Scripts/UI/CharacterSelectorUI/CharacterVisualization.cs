@@ -1,5 +1,5 @@
 ﻿using Game.Scripts.Core.Animator;
-using Game.Scripts.Core.DataPack.Components;
+using Game.Scripts.Core.Mods.Components;
 using UnityEngine;
 using UnityEngine.UI;
 

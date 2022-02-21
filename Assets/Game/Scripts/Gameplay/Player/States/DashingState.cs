@@ -1,4 +1,4 @@
-using Game.Scripts.Core.DataPack;
+using Game.Scripts.Core.Mods;
 using Game.Scripts.Core.Settings;
 using Game.Scripts.Gameplay.Player.Character;
 using UnityEngine;

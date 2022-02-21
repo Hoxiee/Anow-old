@@ -1,7 +1,7 @@
 ﻿using System;
 using Game.Scripts.UI.Base;
 using Game.Scripts.UI.CharacterSelectorUI;
-using Game.Scripts.UI.DataPackManagementUI;
+using Game.Scripts.UI.ModManagerUI;
 using Game.Scripts.UI.SettingsUI;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -22,9 +22,9 @@ namespace Game.Scripts.UI.MainMenu
             _menuManager.Show<CharacterSelectorMenu>();
         }
 
-        public void Button_DataPack()
+        public void Button_Mods()
         {
-            _menuManager.Show<DataPackManagementMenu>();
+            _menuManager.Show<ModManagerMenu>();
         }
         
         public void Button_Settings()
@@ -39,7 +39,7 @@ namespace Game.Scripts.UI.MainMenu
 
         public void Button_Editor()
         {
-            SceneManager.LoadSceneAsync("DataPackEditor", LoadSceneMode.Single);
+            SceneManager.LoadSceneAsync("ModEditor", LoadSceneMode.Single);
         }
     }
 }

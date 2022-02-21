@@ -1,0 +1,20 @@
+id: Example                     # [3-32] Id (only a-zA-Z and _)
+name: Example Mod               # [3-48] Visible mod name
+version: 1.0.0                  # Current mod version (1.23.45)
+game_version: 0.0.1             # Game compatible mod version (1.23.45)
+author: HoSHIZA                 # Visible author name
+author_link: コシュコデフカ#5438    # Link to author for communication
+description: Mod example        # Visible mod description
+icon: icon.png                  # Mod icon, preferably square (width=height)
+
+# Connected component files in mod (.yaml)
+components: 
+    characters:
+        - Characters/First/FirstCharacter.yaml
+        
+        - Characters/ExCharacter/Character.yaml
+        - Characters/OneStepFromEden/Character.yaml
+        - Characters/Test2/Char.yaml
+    weapon_parts:
+        - Parts/Weapon/Sword_Handle_1.yaml
+        - Parts/Weapon/Sword_Blade_1.yaml

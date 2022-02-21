@@ -901,7 +901,7 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: 2df88ce797d8ab449bbc1bdb08b473e3, type: 3}
-    m_FontSize: 34
+    m_FontSize: 32
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 0
@@ -912,9 +912,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: 'DATA
-
-    PACK'
+  m_Text: MODS
 --- !u!1 &5038338609269503788
 GameObject:
   m_ObjectHideFlags: 0
@@ -1159,7 +1157,7 @@ GameObject:
   - component: {fileID: 1578868878841807372}
   - component: {fileID: 477146003314405887}
   m_Layer: 5
-  m_Name: Button_DataPacks
+  m_Name: Button_Mods
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1232,7 +1230,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 7645379780449328227}
         m_TargetAssemblyTypeName: Game.Scripts.UI.MainMenu.MainMenuBehaviour, Assembly-CSharp
-        m_MethodName: Button_DataPack
+        m_MethodName: Button_Mods
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

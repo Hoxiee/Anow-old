@@ -1,6 +1,6 @@
 ﻿using System.Linq;
-using Game.Scripts.Core.DataPack;
-using Game.Scripts.Core.DataPack.Components;
+using Game.Scripts.Core.Mods;
+using Game.Scripts.Core.Mods.Components;
 using Game.Scripts.Gameplay.Player;
 using Game.Scripts.UI.Base;
 using UnityEngine;
@@ -24,7 +24,7 @@ namespace Game.Scripts.UI.CharacterSelectorUI
         [SerializeField] private Text characterWeaponDataText;
         [SerializeField] private Text characterDescriptionText;
 
-        private DataPackStorageSO _dataPackStorage;
+        private ModStorageSO _modStorage;
         private CharacterComponent _character;
         private PlayerSpawner _playerSpawner;
         private EventSystem _eventSystem;
@@ -32,7 +32,7 @@ namespace Game.Scripts.UI.CharacterSelectorUI
 
         private void Awake()
         {
-            _dataPackStorage ??= FindObjectOfType<DataPackLoader>().DataPackStorage;
+            _modStorage ??= FindObjectOfType<ModLoader>().ModStorage;
             _playerSpawner ??= FindObjectOfType<PlayerSpawner>();
             _player ??= FindObjectOfType<PlayerBehaviour>();
             _eventSystem ??= EventSystem.current;
@@ -82,9 +82,9 @@ namespace Game.Scripts.UI.CharacterSelectorUI
 
         private void InstantiateCharacterCards()
         {
-            if (_dataPackStorage.AllCharacters.Count == 0) return;
+            if (_modStorage.AllCharacters.Count == 0) return;
 
-            foreach (var character in _dataPackStorage.AllCharacters.OrderBy(ch => ch.Id).ToList())
+            foreach (var character in _modStorage.AllCharacters.OrderBy(ch => ch.Id).ToList())
             {
                 Instantiate(characterCardPrefab, contentGroup.transform).Init(character);
             }

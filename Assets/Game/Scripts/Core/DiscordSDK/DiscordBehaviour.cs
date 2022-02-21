@@ -1,6 +1,6 @@
 ﻿using System;
 using Discord;
-using Game.Scripts.Core.DataPack;
+using Game.Scripts.Core.Mods;
 using Game.Scripts.Core.Settings;
 using UnityEngine;
 
@@ -28,7 +28,7 @@ namespace Game.Scripts.Core.DiscordSDK
         [Header("Discord")]
         [SerializeField] private string clientID = "931459073143103538";
 
-        private DataPackStorageSO _dataPackStorage;
+        private ModStorageSO _modStorage;
         private long _timeStart;
         
         private Discord.Discord _discord;
@@ -52,18 +52,18 @@ namespace Game.Scripts.Core.DiscordSDK
 
         private void Start()
         {
-            _dataPackStorage = FindObjectOfType<DataPackLoader>().DataPackStorage;
+            _modStorage = FindObjectOfType<ModLoader>().ModStorage;
 
             _timeStart = DateTimeOffset.Now.ToUnixTimeSeconds();
 
             OnDiscordStatusUpdated();
             
-            GameConfig.Settings.DiscordRichPresenceUpdated += OnDiscordStatusUpdated;
+            GameConfig.Settings.DiscordRPUpdated += OnDiscordStatusUpdated;
         }
 
         private void OnDestroy()
         {
-            GameConfig.Settings.DiscordRichPresenceUpdated += OnDiscordStatusUpdated;
+            GameConfig.Settings.DiscordRPUpdated += OnDiscordStatusUpdated;
 
             _discord?.Dispose();
         }
@@ -124,8 +124,8 @@ namespace Game.Scripts.Core.DiscordSDK
                     LargeImage = largeImage,
                     LargeText = $"Anow v{Application.version}",
                     SmallImage = smallImage,
-                    SmallText = _dataPackStorage.DataPacks.Count > 0
-                        ? $"Loaded mods: {_dataPackStorage.DataPacks.Count}"
+                    SmallText = _modStorage.Mods.Count > 0
+                        ? $"Loaded mods: {_modStorage.Mods.Count}"
                         : "Not loaded mods"
                 },
                 Timestamps =

@@ -1,5 +1,5 @@
 ﻿using DG.Tweening;
-using Game.Scripts.Core.DataPack.Components;
+using Game.Scripts.Core.Mods.Components;
 using Game.Scripts.UI.Base;
 using UnityEngine;
 using UnityEngine.UI;

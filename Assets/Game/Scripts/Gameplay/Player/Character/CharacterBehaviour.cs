@@ -1,7 +1,7 @@
 using System;
 using Game.Scripts.Core.Animator;
-using Game.Scripts.Core.DataPack;
-using Game.Scripts.Core.DataPack.Components;
+using Game.Scripts.Core.Mods;
+using Game.Scripts.Core.Mods.Components;
 using Game.Scripts.Gameplay.Entity;
 using Game.Scripts.Gameplay.Player.Character.Attack;
 using Game.Scripts.Gameplay.Player.States;

@@ -1,5 +1,5 @@
 ﻿using System.Collections;
-using Game.Scripts.Core.DataPack.Components;
+using Game.Scripts.Core.Mods.Components;
 using Game.Scripts.Gameplay.Player.Character;
 using UnityEngine;
 using UnityEngine.InputSystem;

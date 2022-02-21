@@ -4976,7 +4976,7 @@ GameObject:
   - component: {fileID: 986095718}
   - component: {fileID: 986095719}
   m_Layer: 0
-  m_Name: '[DATAPACK]'
+  m_Name: '[MODS]'
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5008,7 +5008,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b20f667f598c42ec8bb1641ca69d8fbe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  dataPackStorage: {fileID: 11400000, guid: 1ddd6828ed6dc5a4c82c29f11e559fec, type: 2}
+  modStorage: {fileID: 11400000, guid: 1ddd6828ed6dc5a4c82c29f11e559fec, type: 2}
 --- !u!1 &999562420
 GameObject:
   m_ObjectHideFlags: 0
@@ -9117,8 +9117,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 986095719}
-        m_TargetAssemblyTypeName: Game.Scripts.Core.DataPack.DataPackLoader, Assembly-CSharp
-        m_MethodName: InitDataPacks
+        m_TargetAssemblyTypeName: Game.Scripts.Core.Mods.ModLoader, Assembly-CSharp
+        m_MethodName: InitMods
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -9132,8 +9132,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 986095719}
-        m_TargetAssemblyTypeName: Game.Scripts.Core.DataPack.DataPackLoader, Assembly-CSharp
-        m_MethodName: ClearDataPacks
+        m_TargetAssemblyTypeName: Game.Scripts.Core.Mods.ModLoader, Assembly-CSharp
+        m_MethodName: ClearMods
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -10146,7 +10146,7 @@ PrefabInstance:
     - target: {fileID: -8935745207755532666, guid: 1d19ad9094c10fe4cba3c662e7d9bc35,
         type: 3}
       propertyPath: visibleName
-      value: DataPack statue
+      value: Mod statue
       objectReference: {fileID: 0}
     - target: {fileID: -8935745207755532666, guid: 1d19ad9094c10fe4cba3c662e7d9bc35,
         type: 3}
