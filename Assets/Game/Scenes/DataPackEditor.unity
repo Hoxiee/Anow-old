@@ -1570,8 +1570,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0c5323e10ed7457598c1d0ea8aa2789d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sectionGeneral: {fileID: 46700440}
-  sectionComponents: {fileID: 2018621462}
+  sections:
+  - Name: General
+    Target: {fileID: 46700440}
+  - Name: Components
+    Target: {fileID: 2018621462}
 --- !u!1 &97985988
 GameObject:
   m_ObjectHideFlags: 0
@@ -3883,10 +3886,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   toggleGroup: {fileID: 0}
-  controlBar: {fileID: 92605295}
-  section: 1
-  backgroundImage: {fileID: 6905895}
-  nameText: {fileID: 1049241095}
+  controlBarWithTabs: {fileID: 92605295}
+  sectionName: Components
+  duration: 0.25
+  animationImage:
+  - Image: {fileID: 6905895}
+    NormalColor: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 0.7529412}
+    SelectedColor: {r: 0.99607843, g: 0.8784314, b: 0.7372549, a: 1}
+  animationText:
+  - Text: {fileID: 1049241095}
+    NormalColor: {r: 0.99607843, g: 0.8784314, b: 0.7372549, a: 1}
+    SelectedColor: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 0.7529412}
 --- !u!1 &360969918
 GameObject:
   m_ObjectHideFlags: 0
@@ -6887,10 +6897,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   toggleGroup: {fileID: 0}
-  controlBar: {fileID: 92605295}
-  section: 0
-  backgroundImage: {fileID: 1133373517}
-  nameText: {fileID: 1451955252}
+  controlBarWithTabs: {fileID: 92605295}
+  sectionName: General
+  duration: 0.25
+  animationImage:
+  - Image: {fileID: 1133373517}
+    NormalColor: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 0.7529412}
+    SelectedColor: {r: 0.99607843, g: 0.8784314, b: 0.7372549, a: 1}
+  animationText:
+  - Text: {fileID: 1451955252}
+    NormalColor: {r: 0.99607843, g: 0.8784314, b: 0.7372549, a: 1}
+    SelectedColor: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 0.7529412}
 --- !u!1 &805563965
 GameObject:
   m_ObjectHideFlags: 0

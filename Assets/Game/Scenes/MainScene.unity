@@ -864,92 +864,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 67564692}
   m_CullTransparentMesh: 1
---- !u!1001 &71117308
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 1737801848, guid: 76417764c0981c2478ef66f7a49cefd9, type: 3}
-      propertyPath: party
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1737801848, guid: 76417764c0981c2478ef66f7a49cefd9, type: 3}
-      propertyPath: state
-      value: In Lobby
-      objectReference: {fileID: 0}
-    - target: {fileID: 1737801848, guid: 76417764c0981c2478ef66f7a49cefd9, type: 3}
-      propertyPath: partySize
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 7066552845137749330, guid: 76417764c0981c2478ef66f7a49cefd9,
-        type: 3}
-      propertyPath: m_Name
-      value: Discord
-      objectReference: {fileID: 0}
-    - target: {fileID: 7066552845137749330, guid: 76417764c0981c2478ef66f7a49cefd9,
-        type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7066552845137749421, guid: 76417764c0981c2478ef66f7a49cefd9,
-        type: 3}
-      propertyPath: m_RootOrder
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 7066552845137749421, guid: 76417764c0981c2478ef66f7a49cefd9,
-        type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7066552845137749421, guid: 76417764c0981c2478ef66f7a49cefd9,
-        type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7066552845137749421, guid: 76417764c0981c2478ef66f7a49cefd9,
-        type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7066552845137749421, guid: 76417764c0981c2478ef66f7a49cefd9,
-        type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7066552845137749421, guid: 76417764c0981c2478ef66f7a49cefd9,
-        type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7066552845137749421, guid: 76417764c0981c2478ef66f7a49cefd9,
-        type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7066552845137749421, guid: 76417764c0981c2478ef66f7a49cefd9,
-        type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7066552845137749421, guid: 76417764c0981c2478ef66f7a49cefd9,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7066552845137749421, guid: 76417764c0981c2478ef66f7a49cefd9,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7066552845137749421, guid: 76417764c0981c2478ef66f7a49cefd9,
-        type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 76417764c0981c2478ef66f7a49cefd9, type: 3}
 --- !u!1 &92032260
 GameObject:
   m_ObjectHideFlags: 0
@@ -1465,7 +1379,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1737801848}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: Game.Scripts.Core.DiscordSDK.DiscordBehaviour,
           Assembly-CSharp
         m_MethodName: SetState
@@ -1671,7 +1585,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1737801848}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: Game.Scripts.Core.DiscordSDK.DiscordBehaviour,
           Assembly-CSharp
         m_MethodName: SetState
@@ -1992,6 +1906,75 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 174812597}
   m_CullTransparentMesh: 1
+--- !u!1001 &184024413
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 7066552845137749330, guid: 76417764c0981c2478ef66f7a49cefd9,
+        type: 3}
+      propertyPath: m_Name
+      value: Discord
+      objectReference: {fileID: 0}
+    - target: {fileID: 7066552845137749421, guid: 76417764c0981c2478ef66f7a49cefd9,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 7066552845137749421, guid: 76417764c0981c2478ef66f7a49cefd9,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7066552845137749421, guid: 76417764c0981c2478ef66f7a49cefd9,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7066552845137749421, guid: 76417764c0981c2478ef66f7a49cefd9,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7066552845137749421, guid: 76417764c0981c2478ef66f7a49cefd9,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7066552845137749421, guid: 76417764c0981c2478ef66f7a49cefd9,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7066552845137749421, guid: 76417764c0981c2478ef66f7a49cefd9,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7066552845137749421, guid: 76417764c0981c2478ef66f7a49cefd9,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7066552845137749421, guid: 76417764c0981c2478ef66f7a49cefd9,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7066552845137749421, guid: 76417764c0981c2478ef66f7a49cefd9,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7066552845137749421, guid: 76417764c0981c2478ef66f7a49cefd9,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 76417764c0981c2478ef66f7a49cefd9, type: 3}
 --- !u!1 &206600277
 GameObject:
   m_ObjectHideFlags: 0
@@ -8472,7 +8455,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1737801848}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: Game.Scripts.Core.DiscordSDK.DiscordBehaviour,
           Assembly-CSharp
         m_MethodName: SetState
@@ -9345,7 +9328,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1737801848}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: Game.Scripts.Core.DiscordSDK.DiscordBehaviour,
           Assembly-CSharp
         m_MethodName: SetState
@@ -9536,18 +9519,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1722963580}
   m_CullTransparentMesh: 1
---- !u!114 &1737801848 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1737801848, guid: 76417764c0981c2478ef66f7a49cefd9,
-    type: 3}
-  m_PrefabInstance: {fileID: 71117308}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f6ae0c168f8140bab62f8ae1a3680546, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &1742790673
 PrefabInstance:
   m_ObjectHideFlags: 0

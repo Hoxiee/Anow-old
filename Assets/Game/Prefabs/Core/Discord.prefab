@@ -47,6 +47,8 @@ MonoBehaviour:
   details: 
   largeImage: mem
   smallImage: sakurawtf
+  party: 0
+  partySize: 0
   repeatRate: 1
   discordCheckRate: 2
   clientID: 931459073143103538
