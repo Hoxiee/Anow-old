@@ -125,10 +125,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7132829530364937532}
-  - component: {fileID: 2708249931566289710}
-  - component: {fileID: 4084900707887800770}
+  - component: {fileID: 8455860233693719317}
+  - component: {fileID: 4088537627112880993}
   m_Layer: 5
-  m_Name: TabToggle_Control
+  m_Name: Tab_Control
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -156,7 +156,7 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &2708249931566289710
+--- !u!114 &8455860233693719317
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -165,44 +165,37 @@ MonoBehaviour:
   m_GameObject: {fileID: 202910619313124398}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9085046f02f69544eb97fd06b6048fe2, type: 3}
+  m_Script: {fileID: 11500000, guid: 99e7a29ff9484adc8634203479b7dd1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Navigation:
-    m_Mode: 0
-    m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 0}
-    m_SelectOnRight: {fileID: 0}
-  m_Transition: 0
-  m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
-    m_ColorMultiplier: 1
-    m_FadeDuration: 0.1
-  m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
-  m_AnimationTriggers:
-    m_NormalTrigger: Normal
-    m_HighlightedTrigger: Highlighted
-    m_PressedTrigger: Pressed
-    m_SelectedTrigger: Selected
-    m_DisabledTrigger: Disabled
-  m_Interactable: 1
-  m_TargetGraphic: {fileID: 0}
-  toggleTransition: 1
-  graphic: {fileID: 0}
-  m_Group: {fileID: 7040032160827134871}
-  onValueChanged:
+  tabGroup: {fileID: 4041271473359021822}
+  OnTabSelected:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 1241135731404966582}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 4088537627112880993}
+        m_TargetAssemblyTypeName: Game.Scripts.UI.Base.Components.TabAnimation, Assembly-CSharp
+        m_MethodName: Run_ActivationAnimation
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 6778576984209584236}
         m_TargetAssemblyTypeName: UnityEngine.UI.ScrollRect, UnityEngine.UI
         m_MethodName: set_content
@@ -215,8 +208,34 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  m_IsOn: 0
---- !u!114 &4084900707887800770
+  OnTabDeselected:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 1241135731404966582}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 4088537627112880993}
+        m_TargetAssemblyTypeName: Game.Scripts.UI.Base.Components.TabAnimation, Assembly-CSharp
+        m_MethodName: Run_DeactivationAnimation
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &4088537627112880993
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -225,20 +244,17 @@ MonoBehaviour:
   m_GameObject: {fileID: 202910619313124398}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 299628b0772544e5a92c8f9d76110e3a, type: 3}
+  m_Script: {fileID: 11500000, guid: 0a4c2f4a2bd144848dc1e3719ee7db52, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  toggleGroup: {fileID: 0}
-  sectionName: Control
-  duration: 0.25
-  animationImage:
-  - Image: {fileID: 2751258735184081723}
-    DisabledColor: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 0.7529412}
-    EnabledColor: {r: 0.99607843, g: 0.8784314, b: 0.7372549, a: 1}
-  animationText:
-  - Text: {fileID: 8010403681686798771}
-    DisabledColor: {r: 0.99607843, g: 0.8784314, b: 0.7372549, a: 1}
-    EnabledColor: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 0.7529412}
+  image:
+  - image: {fileID: 2751258735184081723}
+    duration: 0.25
+    activeColor: {r: 0.99607843, g: 0.8784314, b: 0.7372549, a: 1}
+  text:
+  - text: {fileID: 8010403681686798771}
+    duration: 0.25
+    activeColor: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 0.7529412}
 --- !u!1 &296915569444739379
 GameObject:
   m_ObjectHideFlags: 0
@@ -405,7 +421,7 @@ GameObject:
   - component: {fileID: 6778576984209584236}
   - component: {fileID: 6233976634130607503}
   m_Layer: 5
-  m_Name: Sections
+  m_Name: Pages
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -663,10 +679,10 @@ RectTransform:
   m_Father: {fileID: 7909671211545167718}
   m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 64}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 768, y: -248}
+  m_SizeDelta: {x: 1536, y: 64}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1073726069374488617
 GameObject:
@@ -1213,10 +1229,10 @@ RectTransform:
   m_Father: {fileID: 7909671211545167718}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 64}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 768, y: -176}
+  m_SizeDelta: {x: 1536, y: 64}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1235746386431421984
 CanvasRenderer:
@@ -1314,7 +1330,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 0.7529412}
+  m_Color: {r: 0.99607843, g: 0.8784314, b: 0.7372549, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -1367,10 +1383,10 @@ RectTransform:
   m_Father: {fileID: 7909671211545167718}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 64}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 768, y: -32}
+  m_SizeDelta: {x: 1536, y: 64}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1762965562042576359
 GameObject:
@@ -1554,10 +1570,10 @@ RectTransform:
   m_Father: {fileID: 7909671211545167718}
   m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 64}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 768, y: -320}
+  m_SizeDelta: {x: 1536, y: 64}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &2350628123132588234
 GameObject:
@@ -1568,10 +1584,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3199666753804665478}
-  - component: {fileID: 2035152435971995958}
-  - component: {fileID: 1040020525921170897}
+  - component: {fileID: 1618592310761420844}
+  - component: {fileID: 8491366659467200857}
   m_Layer: 5
-  m_Name: TabToggle_Mods
+  m_Name: Tab_Mods
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1599,7 +1615,7 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &2035152435971995958
+--- !u!114 &1618592310761420844
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1608,44 +1624,37 @@ MonoBehaviour:
   m_GameObject: {fileID: 2350628123132588234}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9085046f02f69544eb97fd06b6048fe2, type: 3}
+  m_Script: {fileID: 11500000, guid: 99e7a29ff9484adc8634203479b7dd1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Navigation:
-    m_Mode: 0
-    m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 0}
-    m_SelectOnRight: {fileID: 0}
-  m_Transition: 0
-  m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
-    m_ColorMultiplier: 1
-    m_FadeDuration: 0.1
-  m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
-  m_AnimationTriggers:
-    m_NormalTrigger: Normal
-    m_HighlightedTrigger: Highlighted
-    m_PressedTrigger: Pressed
-    m_SelectedTrigger: Selected
-    m_DisabledTrigger: Disabled
-  m_Interactable: 1
-  m_TargetGraphic: {fileID: 0}
-  toggleTransition: 1
-  graphic: {fileID: 0}
-  m_Group: {fileID: 7040032160827134871}
-  onValueChanged:
+  tabGroup: {fileID: 4041271473359021822}
+  OnTabSelected:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 6275105261729791272}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 8491366659467200857}
+        m_TargetAssemblyTypeName: Game.Scripts.UI.Base.Components.TabAnimation, Assembly-CSharp
+        m_MethodName: Run_ActivationAnimation
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 6778576984209584236}
         m_TargetAssemblyTypeName: UnityEngine.UI.ScrollRect, UnityEngine.UI
         m_MethodName: set_content
@@ -1658,8 +1667,34 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  m_IsOn: 0
---- !u!114 &1040020525921170897
+  OnTabDeselected:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 6275105261729791272}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 8491366659467200857}
+        m_TargetAssemblyTypeName: Game.Scripts.UI.Base.Components.TabAnimation, Assembly-CSharp
+        m_MethodName: Run_DeactivationAnimation
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &8491366659467200857
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -1668,20 +1703,17 @@ MonoBehaviour:
   m_GameObject: {fileID: 2350628123132588234}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 299628b0772544e5a92c8f9d76110e3a, type: 3}
+  m_Script: {fileID: 11500000, guid: 0a4c2f4a2bd144848dc1e3719ee7db52, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  toggleGroup: {fileID: 0}
-  sectionName: Mods
-  duration: 0.25
-  animationImage:
-  - Image: {fileID: 333542305678169342}
-    DisabledColor: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 0.7529412}
-    EnabledColor: {r: 0.99607843, g: 0.8784314, b: 0.7372549, a: 1}
-  animationText:
-  - Text: {fileID: 4929207668024296882}
-    DisabledColor: {r: 0.99607843, g: 0.8784314, b: 0.7372549, a: 1}
-    EnabledColor: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 0.7529412}
+  image:
+  - image: {fileID: 333542305678169342}
+    duration: 0.25
+    activeColor: {r: 0.99607843, g: 0.8784314, b: 0.7372549, a: 1}
+  text:
+  - text: {fileID: 4929207668024296882}
+    duration: 0.25
+    activeColor: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 0.7529412}
 --- !u!1 &2369502873998875091
 GameObject:
   m_ObjectHideFlags: 0
@@ -1776,7 +1808,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7909671211545167718
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1799,7 +1831,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: -440}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &7754583460406544101
 CanvasRenderer:
@@ -2010,9 +2042,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 733330280f0c5b34193a014074eacbd9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  controlBar: {fileID: 5686571392352991109}
   buttonBackMenu: {fileID: 23009685952439127}
-  _game:
+  _gameSettings:
     discordRP: {fileID: 3963962120995044493}
     counterFPS: {fileID: 8401144879525109694}
 --- !u!1 &3064177800801595841
@@ -2144,10 +2175,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4734149286146671099}
-  - component: {fileID: 8189897314422586244}
-  - component: {fileID: 4384065224808975801}
+  - component: {fileID: 7493801897522001212}
+  - component: {fileID: 2648856591797017893}
   m_Layer: 5
-  m_Name: TabToggle_Game
+  m_Name: Tab_Game
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2175,7 +2206,7 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &8189897314422586244
+--- !u!114 &7493801897522001212
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2184,44 +2215,37 @@ MonoBehaviour:
   m_GameObject: {fileID: 3348207980666927061}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9085046f02f69544eb97fd06b6048fe2, type: 3}
+  m_Script: {fileID: 11500000, guid: 99e7a29ff9484adc8634203479b7dd1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Navigation:
-    m_Mode: 0
-    m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 0}
-    m_SelectOnRight: {fileID: 0}
-  m_Transition: 0
-  m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
-    m_ColorMultiplier: 1
-    m_FadeDuration: 0.1
-  m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
-  m_AnimationTriggers:
-    m_NormalTrigger: Normal
-    m_HighlightedTrigger: Highlighted
-    m_PressedTrigger: Pressed
-    m_SelectedTrigger: Selected
-    m_DisabledTrigger: Disabled
-  m_Interactable: 1
-  m_TargetGraphic: {fileID: 0}
-  toggleTransition: 1
-  graphic: {fileID: 0}
-  m_Group: {fileID: 7040032160827134871}
-  onValueChanged:
+  tabGroup: {fileID: 4041271473359021822}
+  OnTabSelected:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 2765586535525525318}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 2648856591797017893}
+        m_TargetAssemblyTypeName: Game.Scripts.UI.Base.Components.TabAnimation, Assembly-CSharp
+        m_MethodName: Run_ActivationAnimation
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 6778576984209584236}
         m_TargetAssemblyTypeName: UnityEngine.UI.ScrollRect, UnityEngine.UI
         m_MethodName: set_content
@@ -2234,8 +2258,34 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  m_IsOn: 1
---- !u!114 &4384065224808975801
+  OnTabDeselected:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2765586535525525318}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 2648856591797017893}
+        m_TargetAssemblyTypeName: Game.Scripts.UI.Base.Components.TabAnimation, Assembly-CSharp
+        m_MethodName: Run_DeactivationAnimation
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &2648856591797017893
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2244,20 +2294,17 @@ MonoBehaviour:
   m_GameObject: {fileID: 3348207980666927061}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 299628b0772544e5a92c8f9d76110e3a, type: 3}
+  m_Script: {fileID: 11500000, guid: 0a4c2f4a2bd144848dc1e3719ee7db52, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  toggleGroup: {fileID: 0}
-  sectionName: Game
-  duration: 0.25
-  animationImage:
-  - Image: {fileID: 3854257383425962067}
-    DisabledColor: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 0.7529412}
-    EnabledColor: {r: 0.99607843, g: 0.8784314, b: 0.7372549, a: 1}
-  animationText:
-  - Text: {fileID: 3771158257496046897}
-    DisabledColor: {r: 0.99607843, g: 0.8784314, b: 0.7372549, a: 1}
-    EnabledColor: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 0.7529412}
+  image:
+  - image: {fileID: 3854257383425962067}
+    duration: 0.25
+    activeColor: {r: 0.99607843, g: 0.8784314, b: 0.7372549, a: 1}
+  text:
+  - text: {fileID: 3771158257496046897}
+    duration: 0.25
+    activeColor: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 0.7529412}
 --- !u!1 &3456203179525746524
 GameObject:
   m_ObjectHideFlags: 0
@@ -2367,10 +2414,10 @@ RectTransform:
   m_Father: {fileID: 7909671211545167718}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 64}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 768, y: -104}
+  m_SizeDelta: {x: 1536, y: 64}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4004229123469271608
 CanvasRenderer:
@@ -2420,10 +2467,9 @@ GameObject:
   m_Component:
   - component: {fileID: 1979467023219195468}
   - component: {fileID: 2903666023578586204}
-  - component: {fileID: 7040032160827134871}
-  - component: {fileID: 5686571392352991109}
+  - component: {fileID: 4041271473359021822}
   m_Layer: 5
-  m_Name: Section_ControlBar
+  m_Name: General_TabGroup
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2479,7 +2525,7 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
---- !u!114 &7040032160827134871
+--- !u!114 &4041271473359021822
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2488,39 +2534,19 @@ MonoBehaviour:
   m_GameObject: {fileID: 3873312929227891258}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2fafe2cfe61f6974895a912c3755e8f1, type: 3}
+  m_Script: {fileID: 11500000, guid: 79fc42665a4946b79ef66ed9f494baca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_AllowSwitchOff: 0
---- !u!114 &5686571392352991109
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3873312929227891258}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0c5323e10ed7457598c1d0ea8aa2789d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  resetOnDisabled: 1
-  sections:
-  - Name: Game
-    Tab: {fileID: 4384065224808975801}
-    Content: {fileID: 7909671211545167718}
-  - Name: Control
-    Tab: {fileID: 4084900707887800770}
-    Content: {fileID: 6724285767325401162}
-  - Name: Video
-    Tab: {fileID: 7118648906906875544}
-    Content: {fileID: 7815075714496120664}
-  - Name: Sound
-    Tab: {fileID: 1398353733619556636}
-    Content: {fileID: 2638262631926142229}
-  - Name: Mods
-    Tab: {fileID: 1040020525921170897}
-    Content: {fileID: 197632937669299530}
+  resetOnDisable: 1
+  selectFirstTab: 1
+  allowOFF: 0
+  selectedTab: {fileID: 0}
+  tabButtons:
+  - {fileID: 7493801897522001212}
+  - {fileID: 8455860233693719317}
+  - {fileID: 5107234613648841895}
+  - {fileID: 6663332044619305833}
+  - {fileID: 1618592310761420844}
 --- !u!1 &3928054589788600748
 GameObject:
   m_ObjectHideFlags: 0
@@ -2567,10 +2593,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 11329794092382829}
-  - component: {fileID: 6808934002155489861}
-  - component: {fileID: 1398353733619556636}
+  - component: {fileID: 6663332044619305833}
+  - component: {fileID: 2128391065645615622}
   m_Layer: 5
-  m_Name: TabToggle_Sound
+  m_Name: Tab_Sound
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2598,7 +2624,7 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &6808934002155489861
+--- !u!114 &6663332044619305833
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2607,44 +2633,37 @@ MonoBehaviour:
   m_GameObject: {fileID: 4320265554197104435}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9085046f02f69544eb97fd06b6048fe2, type: 3}
+  m_Script: {fileID: 11500000, guid: 99e7a29ff9484adc8634203479b7dd1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Navigation:
-    m_Mode: 0
-    m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 0}
-    m_SelectOnRight: {fileID: 0}
-  m_Transition: 0
-  m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
-    m_ColorMultiplier: 1
-    m_FadeDuration: 0.1
-  m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
-  m_AnimationTriggers:
-    m_NormalTrigger: Normal
-    m_HighlightedTrigger: Highlighted
-    m_PressedTrigger: Pressed
-    m_SelectedTrigger: Selected
-    m_DisabledTrigger: Disabled
-  m_Interactable: 1
-  m_TargetGraphic: {fileID: 0}
-  toggleTransition: 1
-  graphic: {fileID: 0}
-  m_Group: {fileID: 7040032160827134871}
-  onValueChanged:
+  tabGroup: {fileID: 4041271473359021822}
+  OnTabSelected:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 6745551279992049723}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 2128391065645615622}
+        m_TargetAssemblyTypeName: Game.Scripts.UI.Base.Components.TabAnimation, Assembly-CSharp
+        m_MethodName: Run_ActivationAnimation
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 6778576984209584236}
         m_TargetAssemblyTypeName: UnityEngine.UI.ScrollRect, UnityEngine.UI
         m_MethodName: set_content
@@ -2657,8 +2676,34 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  m_IsOn: 0
---- !u!114 &1398353733619556636
+  OnTabDeselected:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 6745551279992049723}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 2128391065645615622}
+        m_TargetAssemblyTypeName: Game.Scripts.UI.Base.Components.TabAnimation, Assembly-CSharp
+        m_MethodName: Run_DeactivationAnimation
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &2128391065645615622
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2667,20 +2712,17 @@ MonoBehaviour:
   m_GameObject: {fileID: 4320265554197104435}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 299628b0772544e5a92c8f9d76110e3a, type: 3}
+  m_Script: {fileID: 11500000, guid: 0a4c2f4a2bd144848dc1e3719ee7db52, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  toggleGroup: {fileID: 0}
-  sectionName: Sound
-  duration: 0.25
-  animationImage:
-  - Image: {fileID: 2559714909336724921}
-    DisabledColor: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 0.7529412}
-    EnabledColor: {r: 0.99607843, g: 0.8784314, b: 0.7372549, a: 1}
-  animationText:
-  - Text: {fileID: 1418761998885843442}
-    DisabledColor: {r: 0.99607843, g: 0.8784314, b: 0.7372549, a: 1}
-    EnabledColor: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 0.7529412}
+  image:
+  - image: {fileID: 2559714909336724921}
+    duration: 0.25
+    activeColor: {r: 0.99607843, g: 0.8784314, b: 0.7372549, a: 1}
+  text:
+  - text: {fileID: 1418761998885843442}
+    duration: 0.25
+    activeColor: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 0.7529412}
 --- !u!1 &4526379988783558251
 GameObject:
   m_ObjectHideFlags: 0
@@ -4292,10 +4334,10 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 576447443756506920}
-  - component: {fileID: 5851276162463055106}
-  - component: {fileID: 7118648906906875544}
+  - component: {fileID: 5107234613648841895}
+  - component: {fileID: 7177210437515940350}
   m_Layer: 5
-  m_Name: TabToggle_Video
+  m_Name: Tab_Video
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4323,7 +4365,7 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &5851276162463055106
+--- !u!114 &5107234613648841895
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4332,44 +4374,37 @@ MonoBehaviour:
   m_GameObject: {fileID: 7164597338668086762}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9085046f02f69544eb97fd06b6048fe2, type: 3}
+  m_Script: {fileID: 11500000, guid: 99e7a29ff9484adc8634203479b7dd1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Navigation:
-    m_Mode: 0
-    m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 0}
-    m_SelectOnRight: {fileID: 0}
-  m_Transition: 0
-  m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
-    m_ColorMultiplier: 1
-    m_FadeDuration: 0.1
-  m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
-  m_AnimationTriggers:
-    m_NormalTrigger: Normal
-    m_HighlightedTrigger: Highlighted
-    m_PressedTrigger: Pressed
-    m_SelectedTrigger: Selected
-    m_DisabledTrigger: Disabled
-  m_Interactable: 1
-  m_TargetGraphic: {fileID: 0}
-  toggleTransition: 1
-  graphic: {fileID: 0}
-  m_Group: {fileID: 7040032160827134871}
-  onValueChanged:
+  tabGroup: {fileID: 4041271473359021822}
+  OnTabSelected:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 3064177800801595841}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 7177210437515940350}
+        m_TargetAssemblyTypeName: Game.Scripts.UI.Base.Components.TabAnimation, Assembly-CSharp
+        m_MethodName: Run_ActivationAnimation
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 6778576984209584236}
         m_TargetAssemblyTypeName: UnityEngine.UI.ScrollRect, UnityEngine.UI
         m_MethodName: set_content
@@ -4382,8 +4417,34 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  m_IsOn: 0
---- !u!114 &7118648906906875544
+  OnTabDeselected:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 3064177800801595841}
+        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+        m_MethodName: SetActive
+        m_Mode: 6
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 7177210437515940350}
+        m_TargetAssemblyTypeName: Game.Scripts.UI.Base.Components.TabAnimation, Assembly-CSharp
+        m_MethodName: Run_DeactivationAnimation
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &7177210437515940350
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -4392,20 +4453,17 @@ MonoBehaviour:
   m_GameObject: {fileID: 7164597338668086762}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 299628b0772544e5a92c8f9d76110e3a, type: 3}
+  m_Script: {fileID: 11500000, guid: 0a4c2f4a2bd144848dc1e3719ee7db52, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  toggleGroup: {fileID: 0}
-  sectionName: Video
-  duration: 0.25
-  animationImage:
-  - Image: {fileID: 220209398160252620}
-    DisabledColor: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 0.7529412}
-    EnabledColor: {r: 0.99607843, g: 0.8784314, b: 0.7372549, a: 1}
-  animationText:
-  - Text: {fileID: 4193763816312967268}
-    DisabledColor: {r: 0.99607843, g: 0.8784314, b: 0.7372549, a: 1}
-    EnabledColor: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 0.7529412}
+  image:
+  - image: {fileID: 220209398160252620}
+    duration: 0.25
+    activeColor: {r: 0.99607843, g: 0.8784314, b: 0.7372549, a: 1}
+  text:
+  - text: {fileID: 4193763816312967268}
+    duration: 0.25
+    activeColor: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 0.7529412}
 --- !u!1 &7264000663977493336
 GameObject:
   m_ObjectHideFlags: 0
@@ -5338,7 +5396,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 0.99607843, g: 0.8784314, b: 0.7372549, a: 1}
+  m_Color: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 0.7529412}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1

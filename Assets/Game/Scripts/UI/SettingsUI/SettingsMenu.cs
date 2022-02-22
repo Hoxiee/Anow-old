@@ -1,6 +1,5 @@
 using Game.Scripts.Core.Settings;
 using Game.Scripts.UI.Base;
-using Game.Scripts.UI.Base.Components;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -9,24 +8,23 @@ namespace Game.Scripts.UI.SettingsUI
     public class SettingsMenu : Menu
     {
         [Header("General")]
-        [SerializeField] private ControlBarWithTabs controlBar;
         [SerializeField] private Button buttonBackMenu;
 
         [Header("Settings")]
-        [SerializeField] private SettingsGame _game;
+        [SerializeField] private SettingsGame _gameSettings;
 
         private MenuManager _menuManager;
-        
+
         private void Awake()
         {
             _menuManager = FindObjectOfType<MenuManager>();
             
-            _game.Enable();
+            _gameSettings.Enable();
         }
 
         private void OnDestroy()
         {
-            _game.Disable();
+            _gameSettings.Disable();
         }
 
         private void OnEnable()
