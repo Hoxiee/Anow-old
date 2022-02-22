@@ -1,4 +1,5 @@
-﻿using DG.Tweening;
+﻿using System;
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -7,7 +8,6 @@ namespace Game.Scripts.UI.Base.Components
     public class ControlBarTab : AbstractToggle
     {
         [Header("Main")]
-        [SerializeField] private ControlBarWithTabs controlBarWithTabs;
         [SerializeField] private string sectionName;
 
         [Header("Animations")]
@@ -16,16 +16,28 @@ namespace Game.Scripts.UI.Base.Components
         [SerializeField] private AnimationImage[] animationImage;
         [SerializeField] private AnimationText[] animationText;
 
+        public Action<string> Enabled;
+
         protected override void OnEnabled()
         {
             EnableAnimation();
             
-            controlBarWithTabs.SwitchSection(sectionName);
+            Enabled?.Invoke(sectionName);
         }
 
         protected override void OnDisabled()
         {
             DisableAnimation();
+        }
+
+        public void Enable()
+        {
+            Toggle.isOn = true;
+        }
+
+        public void Disable()
+        {
+            Toggle.isOn = false;
         }
 
         private void EnableAnimation()

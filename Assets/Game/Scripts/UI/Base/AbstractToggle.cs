@@ -1,5 +1,5 @@
-﻿using UnityEngine;
-using UnityEngine.EventSystems;
+﻿using System;
+using UnityEngine;
 using UnityEngine.UI;
 
 namespace Game.Scripts.UI.Base
@@ -8,32 +8,31 @@ namespace Game.Scripts.UI.Base
     public abstract class AbstractToggle : MonoBehaviour
     {
         [SerializeField] private ToggleGroup toggleGroup;
-        
-        private Toggle _toggle;
+
+        protected Toggle Toggle { get; private set; }
 
         private void Awake()
         {
-            _toggle = GetComponent<Toggle>();
+            Toggle = GetComponent<Toggle>();
 
             if (toggleGroup != null)
             {
-                _toggle.group = toggleGroup;
+                Toggle.group = toggleGroup;
             }
-            else if (_toggle.group == null)
+            else if (Toggle.group == null)
             {
                 toggleGroup = GetComponentInParent<ToggleGroup>();
-                _toggle.group = toggleGroup;
+                Toggle.group = toggleGroup;
             }
-            
-            _toggle.onValueChanged.AddListener(UpdateValue);
-        }
 
-        private void Start()
-        {
-            if (_toggle.isOn)
+            if (Toggle.isOn)
             {
-                UpdateValue(_toggle.isOn);
+                UpdateValue(Toggle.isOn);
             }
+
+            Toggle.onValueChanged.AddListener(UpdateValue);
+
+            OnAwake();
         }
 
         public void UpdateValue(bool isOn)
@@ -50,5 +49,7 @@ namespace Game.Scripts.UI.Base
         
         protected abstract void OnEnabled();
         protected abstract void OnDisabled();
+        
+        protected virtual void OnAwake() {}
     }
 }
