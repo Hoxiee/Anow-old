@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Game.Scripts.UI.Base.Components
@@ -39,7 +40,7 @@ namespace Game.Scripts.UI.Base.Components
             selectedTab.Deselect();
             OnTabSelected(tabButtons[0]);
         }
-
+        
         public void Subscribe(TabButton button)
         {
             if (tabButtons.Contains(button) == false)
