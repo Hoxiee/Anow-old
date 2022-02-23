@@ -1,9 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
 namespace Game.Scripts.UI.Base.Components
 {
+    [AddComponentMenu("Anow/UI/Tab Group", 38)]
     public class TabGroup : MonoBehaviour
     {
         [Header("General")]
@@ -17,13 +17,15 @@ namespace Game.Scripts.UI.Base.Components
 
         private void Start()
         {
+            if (tabButtons.Count <= 0) return;
+
             for (var i = 0; i < tabButtons.Count; i++)
             {
                 if (selectFirstTab && selectedTab == null)
                 {
                     OnTabSelected(tabButtons[i]);
                 }
-                else
+                else if (tabButtons[i] != selectedTab)
                 {
                     tabButtons[i].Deselect();
                 }
@@ -44,15 +46,18 @@ namespace Game.Scripts.UI.Base.Components
             {
                 tabButtons.Add(button);
             }
+            else
+            {
+                return;
+            }
 
             if (selectFirstTab && selectedTab == null)
             {
                 OnTabSelected(button);
+                return;
             }
-            else if (button != selectedTab)
-            {
-                button.Deselect();
-            }
+            
+            button.Deselect();
         }
 
         public void OnTabEnter(TabButton button)

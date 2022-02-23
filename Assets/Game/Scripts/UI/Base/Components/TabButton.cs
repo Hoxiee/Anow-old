@@ -4,6 +4,7 @@ using UnityEngine.EventSystems;
 
 namespace Game.Scripts.UI.Base.Components
 {
+    [AddComponentMenu("Anow/UI/Tab Button", 38)]
     public class TabButton : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler, IPointerExitHandler
     {
         [Header("General")]
