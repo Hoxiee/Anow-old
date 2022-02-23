@@ -1,0 +1,41 @@
+﻿using System.Collections.Generic;
+using UnityEngine;
+
+namespace Game.Scripts.UI.Base.Components
+{
+    [AddComponentMenu("Anow/UI/UI Tweener", 38)]
+    public class UITweener : MonoBehaviour
+    {
+        [Header("General")]
+        [SerializeField] private bool skipAnimation;
+
+        [Header("Animations")]
+        [SerializeField] private List<AnimationClip> clips;
+
+        private void Awake()
+        {
+            foreach (var clip in clips)
+            {
+                clip.UpdateDefaultValues();
+            }
+        }
+
+        public void RunAnimation(string animationName)
+        {
+            clips.Find(anim => anim.Name == animationName)?.RunAnimation(skipAnimation);
+        }
+
+        public void RollbackAnimation(string animationName)
+        {
+            clips.Find(anim => anim.Name == animationName)?.RunAnimation(skipAnimation, true);
+        }
+
+        public void RollbackAnimations()
+        {
+            foreach (var clip in clips)
+            {
+                clip.RunAnimation(skipAnimation, true);
+            }
+        }
+    }
+}
