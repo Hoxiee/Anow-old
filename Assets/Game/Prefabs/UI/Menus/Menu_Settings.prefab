@@ -168,73 +168,81 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 99e7a29ff9484adc8634203479b7dd1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  interactable: 1
   tabGroup: {fileID: 4041271473359021822}
-  OnTabSelected:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1241135731404966582}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
-      - m_Target: {fileID: 4088537627112880993}
-        m_TargetAssemblyTypeName: Game.Scripts.UI.Base.Components.TabAnimation, Assembly-CSharp
-        m_MethodName: Run_ActivationAnimation
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 6778576984209584236}
-        m_TargetAssemblyTypeName: UnityEngine.UI.ScrollRect, UnityEngine.UI
-        m_MethodName: set_content
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 6724285767325401162}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.RectTransform, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  OnTabDeselected:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1241135731404966582}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 4088537627112880993}
-        m_TargetAssemblyTypeName: Game.Scripts.UI.Base.Components.TabAnimation, Assembly-CSharp
-        m_MethodName: Run_DeactivationAnimation
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+  events:
+    OnTabSelected:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 4088537627112880993}
+          m_TargetAssemblyTypeName: Game.Scripts.UI.Base.Components.UITweener, Assembly-CSharp
+          m_MethodName: RunAnimation
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: Selected
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 1241135731404966582}
+          m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_MethodName: SetActive
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
+        - m_Target: {fileID: 6778576984209584236}
+          m_TargetAssemblyTypeName: UnityEngine.UI.ScrollRect, UnityEngine.UI
+          m_MethodName: set_content
+          m_Mode: 2
+          m_Arguments:
+            m_ObjectArgument: {fileID: 6724285767325401162}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.RectTransform, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
+    OnTabDeselected:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 4088537627112880993}
+          m_TargetAssemblyTypeName: Game.Scripts.UI.Base.Components.UITweener, Assembly-CSharp
+          m_MethodName: RollbackAnimation
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: Selected
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 1241135731404966582}
+          m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_MethodName: SetActive
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+    OnHighlight:
+      m_PersistentCalls:
+        m_Calls: []
+    OnHighlightCanceled:
+      m_PersistentCalls:
+        m_Calls: []
 --- !u!114 &4088537627112880993
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -247,15 +255,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a4c2f4a2bd144848dc1e3719ee7db52, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  image:
-  - image: {fileID: 2751258735184081723}
-    duration: 0.25
-    activeColor: {r: 0.99607843, g: 0.8784314, b: 0.7372549, a: 1}
-  text:
-  - text: {fileID: 8010403681686798771}
-    duration: 0.25
-    activeColor: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 0.7529412}
-  rectTransform: []
+  skipAnimation: 0
+  clips:
+  - clipName: Selected
+    graphic:
+    - graphic: {fileID: 2751258735184081723}
+      delay: 0
+      duration: 0.25
+      targetColor: {r: 0.99607843, g: 0.8784314, b: 0.7372549, a: 1}
+    - graphic: {fileID: 8010403681686798771}
+      delay: 0
+      duration: 0.25
+      targetColor: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 0.7529412}
+    rectTransform: []
 --- !u!1 &296915569444739379
 GameObject:
   m_ObjectHideFlags: 0
@@ -1040,7 +1052,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 5365217623285308958}
   m_HandleRect: {fileID: 403548242227519993}
   m_Direction: 2
-  m_Value: 1
+  m_Value: 0
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -1516,73 +1528,81 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 99e7a29ff9484adc8634203479b7dd1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  interactable: 1
   tabGroup: {fileID: 4041271473359021822}
-  OnTabSelected:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 6275105261729791272}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
-      - m_Target: {fileID: 8491366659467200857}
-        m_TargetAssemblyTypeName: Game.Scripts.UI.Base.Components.TabAnimation, Assembly-CSharp
-        m_MethodName: Run_ActivationAnimation
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 6778576984209584236}
-        m_TargetAssemblyTypeName: UnityEngine.UI.ScrollRect, UnityEngine.UI
-        m_MethodName: set_content
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 197632937669299530}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.RectTransform, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  OnTabDeselected:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 6275105261729791272}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 8491366659467200857}
-        m_TargetAssemblyTypeName: Game.Scripts.UI.Base.Components.TabAnimation, Assembly-CSharp
-        m_MethodName: Run_DeactivationAnimation
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+  events:
+    OnTabSelected:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 8491366659467200857}
+          m_TargetAssemblyTypeName: Game.Scripts.UI.Base.Components.UITweener, Assembly-CSharp
+          m_MethodName: RunAnimation
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: Selected
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 6275105261729791272}
+          m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_MethodName: SetActive
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
+        - m_Target: {fileID: 6778576984209584236}
+          m_TargetAssemblyTypeName: UnityEngine.UI.ScrollRect, UnityEngine.UI
+          m_MethodName: set_content
+          m_Mode: 2
+          m_Arguments:
+            m_ObjectArgument: {fileID: 197632937669299530}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.RectTransform, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
+    OnTabDeselected:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 8491366659467200857}
+          m_TargetAssemblyTypeName: Game.Scripts.UI.Base.Components.UITweener, Assembly-CSharp
+          m_MethodName: RollbackAnimation
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: Selected
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 6275105261729791272}
+          m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_MethodName: SetActive
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+    OnHighlight:
+      m_PersistentCalls:
+        m_Calls: []
+    OnHighlightCanceled:
+      m_PersistentCalls:
+        m_Calls: []
 --- !u!114 &8491366659467200857
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1595,15 +1615,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a4c2f4a2bd144848dc1e3719ee7db52, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  image:
-  - image: {fileID: 333542305678169342}
-    duration: 0.25
-    activeColor: {r: 0.99607843, g: 0.8784314, b: 0.7372549, a: 1}
-  text:
-  - text: {fileID: 4929207668024296882}
-    duration: 0.25
-    activeColor: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 0.7529412}
-  rectTransform: []
+  skipAnimation: 0
+  clips:
+  - clipName: Selected
+    graphic:
+    - graphic: {fileID: 333542305678169342}
+      delay: 0
+      duration: 0.25
+      targetColor: {r: 0.99607843, g: 0.8784314, b: 0.7372549, a: 1}
+    - graphic: {fileID: 4929207668024296882}
+      delay: 0
+      duration: 0.25
+      targetColor: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 0.7529412}
+    rectTransform: []
 --- !u!1 &2369502873998875091
 GameObject:
   m_ObjectHideFlags: 0
@@ -2107,73 +2131,81 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 99e7a29ff9484adc8634203479b7dd1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  interactable: 1
   tabGroup: {fileID: 4041271473359021822}
-  OnTabSelected:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2765586535525525318}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
-      - m_Target: {fileID: 2648856591797017893}
-        m_TargetAssemblyTypeName: Game.Scripts.UI.Base.Components.TabAnimation, Assembly-CSharp
-        m_MethodName: Run_ActivationAnimation
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 6778576984209584236}
-        m_TargetAssemblyTypeName: UnityEngine.UI.ScrollRect, UnityEngine.UI
-        m_MethodName: set_content
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 7909671211545167718}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.RectTransform, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  OnTabDeselected:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2765586535525525318}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 2648856591797017893}
-        m_TargetAssemblyTypeName: Game.Scripts.UI.Base.Components.TabAnimation, Assembly-CSharp
-        m_MethodName: Run_DeactivationAnimation
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+  events:
+    OnTabSelected:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 2648856591797017893}
+          m_TargetAssemblyTypeName: Game.Scripts.UI.Base.Components.UITweener, Assembly-CSharp
+          m_MethodName: RunAnimation
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: Selected
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 2765586535525525318}
+          m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_MethodName: SetActive
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
+        - m_Target: {fileID: 6778576984209584236}
+          m_TargetAssemblyTypeName: UnityEngine.UI.ScrollRect, UnityEngine.UI
+          m_MethodName: set_content
+          m_Mode: 2
+          m_Arguments:
+            m_ObjectArgument: {fileID: 7909671211545167718}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.RectTransform, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
+    OnTabDeselected:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 2648856591797017893}
+          m_TargetAssemblyTypeName: Game.Scripts.UI.Base.Components.UITweener, Assembly-CSharp
+          m_MethodName: RollbackAnimation
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: Selected
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 2765586535525525318}
+          m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_MethodName: SetActive
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+    OnHighlight:
+      m_PersistentCalls:
+        m_Calls: []
+    OnHighlightCanceled:
+      m_PersistentCalls:
+        m_Calls: []
 --- !u!114 &2648856591797017893
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2186,15 +2218,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a4c2f4a2bd144848dc1e3719ee7db52, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  image:
-  - image: {fileID: 3854257383425962067}
-    duration: 0.25
-    activeColor: {r: 0.99607843, g: 0.8784314, b: 0.7372549, a: 1}
-  text:
-  - text: {fileID: 3771158257496046897}
-    duration: 0.25
-    activeColor: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 0.7529412}
-  rectTransform: []
+  skipAnimation: 0
+  clips:
+  - clipName: Selected
+    graphic:
+    - graphic: {fileID: 3854257383425962067}
+      delay: 0
+      duration: 0.25
+      targetColor: {r: 0.99607843, g: 0.8784314, b: 0.7372549, a: 1}
+    - graphic: {fileID: 3771158257496046897}
+      delay: 0
+      duration: 0.25
+      targetColor: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 0.7529412}
+    rectTransform: []
 --- !u!1 &3456203179525746524
 GameObject:
   m_ObjectHideFlags: 0
@@ -2526,73 +2562,81 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 99e7a29ff9484adc8634203479b7dd1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  interactable: 1
   tabGroup: {fileID: 4041271473359021822}
-  OnTabSelected:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 6745551279992049723}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
-      - m_Target: {fileID: 2128391065645615622}
-        m_TargetAssemblyTypeName: Game.Scripts.UI.Base.Components.TabAnimation, Assembly-CSharp
-        m_MethodName: Run_ActivationAnimation
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 6778576984209584236}
-        m_TargetAssemblyTypeName: UnityEngine.UI.ScrollRect, UnityEngine.UI
-        m_MethodName: set_content
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 2638262631926142229}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.RectTransform, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  OnTabDeselected:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 6745551279992049723}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 2128391065645615622}
-        m_TargetAssemblyTypeName: Game.Scripts.UI.Base.Components.TabAnimation, Assembly-CSharp
-        m_MethodName: Run_DeactivationAnimation
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+  events:
+    OnTabSelected:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 2128391065645615622}
+          m_TargetAssemblyTypeName: Game.Scripts.UI.Base.Components.UITweener, Assembly-CSharp
+          m_MethodName: RunAnimation
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: Selected
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 6745551279992049723}
+          m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_MethodName: SetActive
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
+        - m_Target: {fileID: 6778576984209584236}
+          m_TargetAssemblyTypeName: UnityEngine.UI.ScrollRect, UnityEngine.UI
+          m_MethodName: set_content
+          m_Mode: 2
+          m_Arguments:
+            m_ObjectArgument: {fileID: 2638262631926142229}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.RectTransform, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
+    OnTabDeselected:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 2128391065645615622}
+          m_TargetAssemblyTypeName: Game.Scripts.UI.Base.Components.UITweener, Assembly-CSharp
+          m_MethodName: RollbackAnimation
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: Selected
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 6745551279992049723}
+          m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_MethodName: SetActive
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+    OnHighlight:
+      m_PersistentCalls:
+        m_Calls: []
+    OnHighlightCanceled:
+      m_PersistentCalls:
+        m_Calls: []
 --- !u!114 &2128391065645615622
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2605,15 +2649,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a4c2f4a2bd144848dc1e3719ee7db52, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  image:
-  - image: {fileID: 2559714909336724921}
-    duration: 0.25
-    activeColor: {r: 0.99607843, g: 0.8784314, b: 0.7372549, a: 1}
-  text:
-  - text: {fileID: 1418761998885843442}
-    duration: 0.25
-    activeColor: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 0.7529412}
-  rectTransform: []
+  skipAnimation: 0
+  clips:
+  - clipName: Selected
+    graphic:
+    - graphic: {fileID: 2559714909336724921}
+      delay: 0
+      duration: 0.25
+      targetColor: {r: 0.99607843, g: 0.8784314, b: 0.7372549, a: 1}
+    - graphic: {fileID: 1418761998885843442}
+      delay: 0
+      duration: 0.25
+      targetColor: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 0.7529412}
+    rectTransform: []
 --- !u!1 &4526379988783558251
 GameObject:
   m_ObjectHideFlags: 0
@@ -4268,73 +4316,81 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 99e7a29ff9484adc8634203479b7dd1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  interactable: 1
   tabGroup: {fileID: 4041271473359021822}
-  OnTabSelected:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 3064177800801595841}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
-      - m_Target: {fileID: 7177210437515940350}
-        m_TargetAssemblyTypeName: Game.Scripts.UI.Base.Components.TabAnimation, Assembly-CSharp
-        m_MethodName: Run_ActivationAnimation
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 6778576984209584236}
-        m_TargetAssemblyTypeName: UnityEngine.UI.ScrollRect, UnityEngine.UI
-        m_MethodName: set_content
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 7815075714496120664}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.RectTransform, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  OnTabDeselected:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 3064177800801595841}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 7177210437515940350}
-        m_TargetAssemblyTypeName: Game.Scripts.UI.Base.Components.TabAnimation, Assembly-CSharp
-        m_MethodName: Run_DeactivationAnimation
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+  events:
+    OnTabSelected:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 7177210437515940350}
+          m_TargetAssemblyTypeName: Game.Scripts.UI.Base.Components.UITweener, Assembly-CSharp
+          m_MethodName: RunAnimation
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: Selected
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 3064177800801595841}
+          m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_MethodName: SetActive
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
+        - m_Target: {fileID: 6778576984209584236}
+          m_TargetAssemblyTypeName: UnityEngine.UI.ScrollRect, UnityEngine.UI
+          m_MethodName: set_content
+          m_Mode: 2
+          m_Arguments:
+            m_ObjectArgument: {fileID: 7815075714496120664}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.RectTransform, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
+    OnTabDeselected:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 7177210437515940350}
+          m_TargetAssemblyTypeName: Game.Scripts.UI.Base.Components.UITweener, Assembly-CSharp
+          m_MethodName: RollbackAnimation
+          m_Mode: 5
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: Selected
+            m_BoolArgument: 0
+          m_CallState: 2
+        - m_Target: {fileID: 3064177800801595841}
+          m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_MethodName: SetActive
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+    OnHighlight:
+      m_PersistentCalls:
+        m_Calls: []
+    OnHighlightCanceled:
+      m_PersistentCalls:
+        m_Calls: []
 --- !u!114 &7177210437515940350
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4347,15 +4403,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0a4c2f4a2bd144848dc1e3719ee7db52, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  image:
-  - image: {fileID: 220209398160252620}
-    duration: 0.25
-    activeColor: {r: 0.99607843, g: 0.8784314, b: 0.7372549, a: 1}
-  text:
-  - text: {fileID: 4193763816312967268}
-    duration: 0.25
-    activeColor: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 0.7529412}
-  rectTransform: []
+  skipAnimation: 0
+  clips:
+  - clipName: Selected
+    graphic:
+    - graphic: {fileID: 220209398160252620}
+      delay: 0
+      duration: 0.25
+      targetColor: {r: 0.99607843, g: 0.8784314, b: 0.7372549, a: 1}
+    - graphic: {fileID: 4193763816312967268}
+      delay: 0
+      duration: 0.25
+      targetColor: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 0.7529412}
+    rectTransform: []
 --- !u!1 &7264000663977493336
 GameObject:
   m_ObjectHideFlags: 0

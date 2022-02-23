@@ -10,7 +10,7 @@ namespace Game.Scripts.UI.Base.Components
         [SerializeField] private bool skipAnimation;
 
         [Header("Animations")]
-        [SerializeField] private List<AnimationClip> clips;
+        [SerializeField] private List<UITweenerClip> clips;
 
         private void Awake()
         {

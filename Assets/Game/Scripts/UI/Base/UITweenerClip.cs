@@ -6,24 +6,18 @@ using UnityEngine.UI;
 namespace Game.Scripts.UI.Base
 {
     [System.Serializable]
-    public class AnimationClip
+    public class UITweenerClip
     {
         [SerializeField] private string clipName;
-        [Space]
-        [SerializeField] private List<ImageAnimation> image;
-        [SerializeField] private List<TextAnimation> text;
+        [Space] 
+        [SerializeField] private List<GraphicAnimation> graphic;
         [SerializeField] private List<RectTransformAnimation> rectTransform;
 
         public string Name => clipName;
 
         public void UpdateDefaultValues()
         {
-            foreach (var anim in image)
-            {
-                anim.UpdateDefaultValues();
-            }
-
-            foreach (var anim in text)
+            foreach (var anim in graphic)
             {
                 anim.UpdateDefaultValues();
             }
@@ -36,12 +30,7 @@ namespace Game.Scripts.UI.Base
 
         public void RunAnimation(bool skipAnimation = false, bool rollback = false)
         {
-            foreach (var anim in image)
-            {
-                anim.RunAnimation(skipAnimation, rollback);
-            }
-
-            foreach (var anim in text)
+            foreach (var anim in graphic)
             {
                 anim.RunAnimation(skipAnimation, rollback);
             }
@@ -52,82 +41,50 @@ namespace Game.Scripts.UI.Base
             }
         }
 
-        public abstract class AbstractAnimation
-        {
-            public abstract void UpdateDefaultValues();
-            public abstract void RunAnimation(bool skip = false, bool rollback = false);
-        }
-
         [System.Serializable]
-        public class ImageAnimation : AbstractAnimation
+        public class GraphicAnimation
         {
-            [SerializeField] private Image image;
-            [Space] [SerializeField] private float delay;
+            [SerializeField] private Graphic graphic;
+            [Space]
+            [SerializeField] private float delay;
             [SerializeField] private float duration;
             [SerializeField] private Color targetColor;
 
             private Color _defaultColor;
 
-            public override void UpdateDefaultValues()
+            public void UpdateDefaultValues()
             {
-                _defaultColor = image.color;
+                _defaultColor = graphic.color;
             }
 
-            public override void RunAnimation(bool skip = false, bool rollback = false)
+            public void RunAnimation(bool skip = false, bool rollback = false)
             {
                 if (skip)
                 {
-                    image.color = rollback ? _defaultColor : targetColor;
+                    graphic.color = rollback ? _defaultColor : targetColor;
                 }
                 else
                 {
-                    image.DOColor(rollback ? _defaultColor : targetColor, duration).SetDelay(delay);
+                    graphic.DOColor(rollback ? _defaultColor : targetColor, duration).SetDelay(delay);
                 }
             }
         }
 
         [System.Serializable]
-        public class TextAnimation : AbstractAnimation
-        {
-            [SerializeField] private Text text;
-            [Space] [SerializeField] private float delay;
-            [SerializeField] private float duration;
-            [SerializeField] private Color targetColor;
-
-            private Color _defaultColor;
-
-            public override void UpdateDefaultValues()
-            {
-                _defaultColor = text.color;
-            }
-
-            public override void RunAnimation(bool skip = false, bool rollback = false)
-            {
-                if (skip)
-                {
-                    text.color = rollback ? _defaultColor : targetColor;
-                }
-                else
-                {
-                    text.DOColor(rollback ? _defaultColor : targetColor, duration).SetDelay(delay);
-                }
-            }
-        }
-
-        [System.Serializable]
-        public class RectTransformAnimation : AbstractAnimation
+        public class RectTransformAnimation
         {
             [SerializeField] private RectTransform rect;
-            [Space] [SerializeField] private AnchoredAnimation anchored;
+            [Space]
+            [SerializeField] private AnchoredAnimation anchored;
             [SerializeField] private SizeAnimation size;
 
-            public override void UpdateDefaultValues()
+            public void UpdateDefaultValues()
             {
                 anchored.SetDefault(rect.anchoredPosition);
                 size.SetDefault(rect.sizeDelta);
             }
 
-            public override void RunAnimation(bool skip = false, bool rollback = false)
+            public void RunAnimation(bool skip = false, bool rollback = false)
             {
                 if (anchored.enabled)
                 {

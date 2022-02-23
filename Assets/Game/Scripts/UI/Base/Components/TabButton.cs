@@ -1,6 +1,7 @@
 ﻿using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 namespace Game.Scripts.UI.Base.Components
 {
@@ -8,11 +9,10 @@ namespace Game.Scripts.UI.Base.Components
     public class TabButton : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler, IPointerExitHandler
     {
         [Header("General")]
+        [SerializeField] private bool interactable = true;
         [SerializeField] private TabGroup tabGroup;
-
-        [Header("Events")]
-        [SerializeField] private UnityEvent OnTabSelected;
-        [SerializeField] private UnityEvent OnTabDeselected;
+        [Space]
+        [SerializeField] private Events events;
 
         private void Start()
         {
@@ -24,29 +24,51 @@ namespace Game.Scripts.UI.Base.Components
             tabGroup.Subscribe(this);
         }
 
+        private void Update()
+        {
+            if (interactable) return;
+
+            
+        }
+
         public void OnPointerEnter(PointerEventData eventData)
         {
-            tabGroup.OnTabEnter(this);
+            if (interactable == false || tabGroup.SelectedTab == this) return;
+            
+            events.OnHighlight?.Invoke();
         }
 
         public void OnPointerClick(PointerEventData eventData)
         {
+            if (interactable == false) return;
+            
             tabGroup.OnTabSelected(this);
         }
 
         public void OnPointerExit(PointerEventData eventData)
         {
-            tabGroup.OnTabExit(this);
+            if (interactable == false || tabGroup.SelectedTab == this) return;
+            
+            events.OnHighlightCanceled?.Invoke();
         }
 
         public void Select()
         {
-            OnTabSelected?.Invoke();
+            events.OnTabSelected?.Invoke();
         }
 
         public void Deselect()
         {
-            OnTabDeselected?.Invoke();
+            events.OnTabDeselected?.Invoke();
+        }
+
+        [System.Serializable]
+        private struct Events
+        {
+            public UnityEvent OnTabSelected;
+            public UnityEvent OnTabDeselected;
+            public UnityEvent OnHighlight;
+            public UnityEvent OnHighlightCanceled;
         }
     }
 }

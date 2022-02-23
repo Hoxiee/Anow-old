@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using DG.Tweening;
 using UnityEngine;
 
 namespace Game.Scripts.UI.Base.Components
@@ -14,6 +15,8 @@ namespace Game.Scripts.UI.Base.Components
         [Header("Info")]
         [SerializeField] private TabButton selectedTab;
         [SerializeField] private List<TabButton> tabButtons = new List<TabButton>();
+
+        public TabButton SelectedTab => selectedTab;
 
         private void Start()
         {
@@ -34,18 +37,9 @@ namespace Game.Scripts.UI.Base.Components
 
         private void OnDisable()
         {
-            if (!resetOnDisable || selectedTab == tabButtons[0]) return;
-            
-            selectedTab.Deselect();
-            OnTabSelected(tabButtons[0]);
-        }
+            if (resetOnDisable == false || selectedTab == tabButtons[0]) return;
 
-        private void OnDestroy()
-        {
-            foreach (var tab in tabButtons)
-            {
-                Destroy(tab);
-            }
+            OnTabSelected(tabButtons[0]);
         }
 
         public void Subscribe(TabButton button)
@@ -67,12 +61,7 @@ namespace Game.Scripts.UI.Base.Components
             
             button.Deselect();
         }
-
-        public void OnTabEnter(TabButton button)
-        {
-            if (selectedTab == button) return;
-        }
-
+        
         public void OnTabSelected(TabButton button)
         {
             if (selectedTab == button)
@@ -93,11 +82,6 @@ namespace Game.Scripts.UI.Base.Components
             
             selectedTab = button;
             selectedTab.Select();
-        }
-
-        public void OnTabExit(TabButton button)
-        {
-            
         }
     }
 }
