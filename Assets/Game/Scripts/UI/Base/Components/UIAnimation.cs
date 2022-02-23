@@ -8,6 +8,9 @@ namespace Game.Scripts.UI.Base.Components
     [AddComponentMenu("Anow/UI/UI Animation", 38)]
     public class UIAnimation : MonoBehaviour
     {
+        [Header("General")]
+        [SerializeField] private bool skipAnimation;
+        
         [Header("Animations")]
         [SerializeField] private List<ImageAnimation> image;
         [SerializeField] private List<TextAnimation> text;
@@ -33,37 +36,26 @@ namespace Game.Scripts.UI.Base.Components
 
         private void OnDestroy()
         {
-            foreach (var anim in image)
-            {
-                anim.StopAnimation();
-            }
+            skipAnimation = true;
             
-            foreach (var anim in text)
-            {
-                anim.StopAnimation();
-            }
-            
-            foreach (var anim in rectTransform)
-            {
-                anim.StopAnimation();
-            }
+            StopAllAnimations();
         }
 
         public void Run_ActivationAnimation()
         {
             foreach (var anim in image)
             {
-                anim.RunActivationAnimation();
+                anim.RunActivationAnimation(skipAnimation);
             }
             
             foreach (var anim in text)
             {
-                anim.RunActivationAnimation();
+                anim.RunActivationAnimation(skipAnimation);
             }
             
             foreach (var anim in rectTransform)
             {
-                anim.RunActivationAnimation();
+                anim.RunActivationAnimation(skipAnimation);
             }
         }
 
@@ -71,17 +63,35 @@ namespace Game.Scripts.UI.Base.Components
         {
             foreach (var anim in image)
             {
-                anim.RunDeactivationAnimation();
+                anim.RunDeactivationAnimation(skipAnimation);
             }
             
             foreach (var anim in text)
             {
-                anim.RunDeactivationAnimation();
+                anim.RunDeactivationAnimation(skipAnimation);
             }
             
             foreach (var anim in rectTransform)
             {
-                anim.RunDeactivationAnimation();
+                anim.RunDeactivationAnimation(skipAnimation);
+            }
+        }
+
+        private void StopAllAnimations()
+        {
+            foreach (var anim in image)
+            {
+                anim.StopAnimation();
+            }
+            
+            foreach (var anim in text)
+            {
+                anim.StopAnimation();
+            }
+            
+            foreach (var anim in rectTransform)
+            {
+                anim.StopAnimation();
             }
         }
 
@@ -100,14 +110,28 @@ namespace Game.Scripts.UI.Base.Components
                 _normalColor = image.color;
             }
 
-            public void RunActivationAnimation()
+            public void RunActivationAnimation(bool skip)
             {
-                image.DOColor(activeColor, duration);
+                if (skip)
+                {
+                    image.color = activeColor;
+                }
+                else
+                {
+                    image.DOColor(activeColor, duration);
+                }
             }
 
-            public void RunDeactivationAnimation()
+            public void RunDeactivationAnimation(bool skip)
             {
-                image.DOColor(_normalColor, duration);
+                if (skip)
+                {
+                    image.color = _normalColor;
+                }
+                else
+                {
+                    image.DOColor(_normalColor, duration);
+                }
             }
 
             public void StopAnimation()
@@ -131,14 +155,28 @@ namespace Game.Scripts.UI.Base.Components
                 _normalColor = text.color;
             }
 
-            public void RunActivationAnimation()
+            public void RunActivationAnimation(bool skip)
             {
-                text.DOColor(activeColor, duration);
+                if (skip)
+                {
+                    text.color = activeColor;
+                }
+                else
+                {
+                    text.DOColor(activeColor, duration);
+                }
             }
 
-            public void RunDeactivationAnimation()
+            public void RunDeactivationAnimation(bool skip)
             {
-                text.DOColor(_normalColor, duration);
+                if (skip)
+                {
+                    text.color = _normalColor;
+                }
+                else
+                {
+                    text.DOColor(_normalColor, duration);
+                }
             }
 
             public void StopAnimation()
@@ -161,29 +199,57 @@ namespace Game.Scripts.UI.Base.Components
                 size.SetNormal(rect.sizeDelta);
             }
             
-            public void RunActivationAnimation()
+            public void RunActivationAnimation(bool skip)
             {
                 if (anchored.enabled)
                 {
-                    rect.DOAnchorPos(anchored.activePos, anchored.duration);
+                    if (skip)
+                    {
+                        rect.anchoredPosition = anchored.activePos;
+                    }
+                    else
+                    {
+                        rect.DOAnchorPos(anchored.activePos, anchored.duration);
+                    }
                 }
 
                 if (size.enabled)
                 {
-                    rect.DOSizeDelta(size.activeSize, size.duration);
+                    if (skip)
+                    {
+                        rect.sizeDelta = size.activeSize;
+                    }
+                    else
+                    {
+                        rect.DOSizeDelta(size.activeSize, size.duration);
+                    }
                 }
             }
 
-            public void RunDeactivationAnimation()
+            public void RunDeactivationAnimation(bool skip)
             {
                 if (anchored.enabled)
                 {
-                    rect.DOAnchorPos(anchored.normalPos, anchored.duration);
+                    if (skip)
+                    {
+                        rect.anchoredPosition = anchored.normalPos;
+                    }
+                    else
+                    {
+                        rect.DOAnchorPos(anchored.normalPos, anchored.duration);
+                    }
                 }
 
                 if (size.enabled)
                 {
-                    rect.DOSizeDelta(size.normalSize, size.duration);
+                    if (skip)
+                    {
+                        rect.sizeDelta = size.normalSize;
+                    }
+                    else
+                    {
+                        rect.DOSizeDelta(size.normalSize, size.duration);
+                    }
                 }
             }
 
