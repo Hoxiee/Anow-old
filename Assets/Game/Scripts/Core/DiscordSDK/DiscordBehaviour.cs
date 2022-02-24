@@ -149,7 +149,7 @@ namespace Game.Scripts.Core.DiscordSDK
                 Invoke(nameof(CreateClient), discordCheckRate);
             }
         }
-        
+
         private void OnDiscordStatusUpdated()
         {
             if (GameConfig.Settings.DiscordRichPresence)
