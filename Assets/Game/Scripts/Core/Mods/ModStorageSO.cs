@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace Game.Scripts.Core.Mods
 {
-    [CreateAssetMenu(menuName = "Game/Mods/ModStorage", fileName = "ModStorage", order = 0)]
+    [CreateAssetMenu(menuName = "Anow/Mods/ModStorage", fileName = "ModStorage", order = 0)]
     public class ModStorageSO : ScriptableObject
     {
         [SerializeField] private List<ModInfo> mods = new List<ModInfo>();

@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 namespace Game.Scripts.UI.ModManagerUI
 {
-    public class ModCard : AbstractToggle
+    public class ModCardObsolete : AbstractToggle
     {
         [SerializeField] private ModInfo modInfo;
         
@@ -24,12 +24,12 @@ namespace Game.Scripts.UI.ModManagerUI
         private readonly Color _normalColor = new Color32(100, 100, 100, 162);
         private readonly Color _selectedColor = new Color32(128, 128, 128, 190);
 
-        private ModManagerMenu _menu;
+        private ModManagerMenuObsolete _menuObsolete;
 
         protected override void OnEnabled()
         {
-            _menu ??= FindObjectOfType<ModManagerMenu>();
-            _menu.UpdateDataPackInfoUI(modInfo);
+            _menuObsolete ??= FindObjectOfType<ModManagerMenuObsolete>();
+            _menuObsolete.UpdateDataPackInfoUI(modInfo);
             
             transform.DOScale(_selectedSize, duration);
             backgroundImage.DOColor(_selectedColor, duration);

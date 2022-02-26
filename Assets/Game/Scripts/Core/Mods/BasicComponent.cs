@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using Game.Scripts.Core.Localization;
 using Game.Scripts.Core.Settings;
 using Game.Scripts.Core.Tools;
 using UnityEngine;
@@ -17,7 +18,7 @@ namespace Game.Scripts.Core.Mods
         [YamlIgnore] public Sprite Icon { get; private set; }
 
         public Dictionary<string, AnimationInfo> Animations = new Dictionary<string, AnimationInfo>();
-        public Dictionary<string, Dictionary<string, string>> Localization;
+        public Dictionary<GameLocalization.Locale, Dictionary<string, string>> Localization;
 
         [YamlMember(Alias = "icon")]
         public string IconPath;
@@ -29,7 +30,7 @@ namespace Game.Scripts.Core.Mods
         {
             ModId = modId;
 
-            Localization ??= new Dictionary<string, Dictionary<string, string>>();
+            Localization ??= new Dictionary<GameLocalization.Locale, Dictionary<string, string>>();
 
             var absComponentPath = Path.Combine(GameConfig.Settings.ModFolder, modPath, componentPath);
 
@@ -83,18 +84,18 @@ namespace Game.Scripts.Core.Mods
                     return Localization[GameConfig.Settings.Language][key];
                 }
             }
-            else if (Localization.ContainsKey(GameConfig.DefaultLanguage))
+            else if (Localization.ContainsKey(GameLocalization.Locale.En))
             {
-                if (Localization[GameConfig.DefaultLanguage].ContainsKey(key))
+                if (Localization[GameLocalization.Locale.En].ContainsKey(key))
                 {
-                    return Localization[GameConfig.DefaultLanguage][key];
+                    return Localization[GameLocalization.Locale.En][key];
                 }
             }
             else if (Localization.FirstOrDefault().Value != null && Localization.First().Value.ContainsKey(key))
             {
                 return Localization.First().Value[key];
             }
-            
+
             return $"key:{key}";
         }
 
