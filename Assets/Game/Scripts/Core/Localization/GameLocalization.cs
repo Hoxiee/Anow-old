@@ -50,7 +50,6 @@ namespace Game.Scripts.Core.Localization
 
         private void OnLanguageUpdated()
         {
-            // CurrentLanguage = Languages.Find(locale => locale.LanguageLocale == GameConfig.Settings.Language);
             CurrentLanguage = Languages.Find(locale => locale.LanguageName == GameConfig.Settings.Language);
         }
 
