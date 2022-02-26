@@ -18,7 +18,7 @@ namespace Game.Scripts.Core.Mods
         [YamlIgnore] public Sprite Icon { get; private set; }
 
         public Dictionary<string, AnimationInfo> Animations = new Dictionary<string, AnimationInfo>();
-        public Dictionary<GameLocalization.Locale, Dictionary<string, string>> Localization;
+        public Dictionary<string, Dictionary<string, string>> Localization;
 
         [YamlMember(Alias = "icon")]
         public string IconPath;
@@ -30,7 +30,7 @@ namespace Game.Scripts.Core.Mods
         {
             ModId = modId;
 
-            Localization ??= new Dictionary<GameLocalization.Locale, Dictionary<string, string>>();
+            Localization ??= new Dictionary<string, Dictionary<string, string>>();
 
             var absComponentPath = Path.Combine(GameConfig.Settings.ModFolder, modPath, componentPath);
 
@@ -84,11 +84,11 @@ namespace Game.Scripts.Core.Mods
                     return Localization[GameConfig.Settings.Language][key];
                 }
             }
-            else if (Localization.ContainsKey(GameLocalization.Locale.En))
+            else if (Localization.ContainsKey("English"))
             {
-                if (Localization[GameLocalization.Locale.En].ContainsKey(key))
+                if (Localization["English"].ContainsKey(key))
                 {
-                    return Localization[GameLocalization.Locale.En][key];
+                    return Localization["English"][key];
                 }
             }
             else if (Localization.FirstOrDefault().Value != null && Localization.First().Value.ContainsKey(key))

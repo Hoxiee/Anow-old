@@ -19,15 +19,15 @@ MonoBehaviour:
     value: BACK
   - key: Menu_ModManager:MenuName
     value: MODS
-  - key: Menu_Settings:TabGame
+  - key: Menu_Settings:Tab_Game
     value: GAME
-  - key: Menu_Settings:TabControl
+  - key: Menu_Settings:Tab_Control
     value: CONTROL
-  - key: Menu_Settings:TabVideo
+  - key: Menu_Settings:Tab_Video
     value: VIDEO
-  - key: Menu_Settings:TabSound
+  - key: Menu_Settings:Tab_Sound
     value: SOUND
-  - key: Menu_Settings:TabMods
+  - key: Menu_Settings:Tab_Mods
     value: MODS
   - key: Menu_Settings:Field_Header_Game
     value: GAME

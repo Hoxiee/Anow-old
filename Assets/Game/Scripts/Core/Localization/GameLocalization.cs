@@ -38,7 +38,7 @@ namespace Game.Scripts.Core.Localization
             Languages.Remove(locale);
         }
 
-        public static List<string> GetAvailableLanguageNames()
+        public static List<string> GetAvailableLanguages()
         {
             return Languages.Select(locale => locale.LanguageName).ToList();
         }
@@ -50,7 +50,8 @@ namespace Game.Scripts.Core.Localization
 
         private void OnLanguageUpdated()
         {
-            CurrentLanguage = Languages.Find(locale => locale.LanguageLocale == GameConfig.Settings.Language);
+            // CurrentLanguage = Languages.Find(locale => locale.LanguageLocale == GameConfig.Settings.Language);
+            CurrentLanguage = Languages.Find(locale => locale.LanguageName == GameConfig.Settings.Language);
         }
 
         public enum Locale

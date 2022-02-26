@@ -1,3 +1,4 @@
+using Game.Scripts.Core.Localization;
 using Game.Scripts.Core.Settings;
 using Game.Scripts.UI.Base;
 using UnityEngine;
@@ -42,9 +43,12 @@ namespace Game.Scripts.UI.SettingsUI
         {
             [SerializeField] private Toggle discordRP;
             [SerializeField] private Toggle counterFPS;
+            [SerializeField] private Dropdown languages;
 
             public void Enable()
             {
+                languages.AddOptions(GameLocalization.GetAvailableLanguages());
+
                 #region Toggles
 #if UNITY_STANDALONE
                 discordRP.isOn = GameConfig.Settings.DiscordRichPresence;
@@ -60,6 +64,7 @@ namespace Game.Scripts.UI.SettingsUI
                 discordRP.onValueChanged.AddListener(GameConfig.Settings.SetDiscordRichPresence);
 #endif
                 counterFPS.onValueChanged.AddListener(GameConfig.Settings.SetFPSCounter);
+                languages.onValueChanged.AddListener(SetLanguageById);
                 #endregion
             }
 
@@ -70,6 +75,12 @@ namespace Game.Scripts.UI.SettingsUI
 #endif
 
                 counterFPS.onValueChanged.RemoveListener(GameConfig.Settings.SetFPSCounter);
+                languages.onValueChanged.RemoveListener(SetLanguageById);
+            }
+
+            private void SetLanguageById(int id)
+            {
+                GameConfig.Settings.SetLanguage(GameLocalization.Languages[id].LanguageName);
             }
         }
 

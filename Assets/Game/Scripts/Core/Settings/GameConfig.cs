@@ -1,6 +1,5 @@
 ﻿using System;
 using System.IO;
-using Game.Scripts.Core.Localization;
 using UnityEngine;
 
 namespace Game.Scripts.Core.Settings
@@ -22,17 +21,17 @@ namespace Game.Scripts.Core.Settings
                     ? Application.persistentDataPath
                     : Application.dataPath,
                 "Mods");
-            internal static GameLocalization.Locale Language { get; private set; } = GameLocalization.Locale.Ru;
+            internal static string Language { get; private set; } = "English";
             internal static bool DiscordRichPresence { get; private set; } = true;
             internal static bool FPSEnabled { get; private set; } = true;
 
-            internal static void SetLanguage(GameLocalization.Locale lang)
+            internal static void SetLanguage(string lang)
             {
                 Language = lang;
                 
                 LanguageUpdated?.Invoke();
             }
-            
+
             internal static void SetDiscordRichPresence(bool enabled)
             {
                 DiscordRichPresence = enabled;
