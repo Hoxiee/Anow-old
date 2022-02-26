@@ -1,10 +1,10 @@
-﻿using System;
-using Game.Scripts.UI.Base;
+﻿using Game.Scripts.UI.Base;
 using Game.Scripts.UI.CharacterSelectorUI;
 using Game.Scripts.UI.ModManagerUI;
 using Game.Scripts.UI.SettingsUI;
-using UnityEngine;
+using UnityEditor;
 using UnityEngine.SceneManagement;
+using Menu = Game.Scripts.UI.Base.Menu;
 
 namespace Game.Scripts.UI.MainMenu
 {
@@ -34,7 +34,11 @@ namespace Game.Scripts.UI.MainMenu
 
         public void Button_Exit()
         {
+#if UNITY_EDITOR
+            EditorApplication.ExitPlaymode();
+#else
             Application.Quit();
+#endif
         }
 
         public void Button_Editor()

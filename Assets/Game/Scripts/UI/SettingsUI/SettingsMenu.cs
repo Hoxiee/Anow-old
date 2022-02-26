@@ -47,7 +47,13 @@ namespace Game.Scripts.UI.SettingsUI
 
             public void Enable()
             {
-                languages.AddOptions(GameLocalization.GetAvailableLanguages());
+                if (GameLocalization.Languages != null && GameLocalization.Languages.Count > 0)
+                {
+                    languages.AddOptions(GameLocalization.GetAvailableLanguages());
+
+                    languages.value = GameLocalization.Languages
+                        .FindIndex(locale => locale == GameLocalization.CurrentLanguage);
+                }
 
                 #region Toggles
 #if UNITY_STANDALONE
@@ -87,8 +93,6 @@ namespace Game.Scripts.UI.SettingsUI
         [System.Serializable]
         private class SettingsMods
         {
-            [SerializeField] private Dropdown language;
-
             public void Enable()
             {
                 

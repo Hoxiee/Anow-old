@@ -12,7 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c1fbe54cb664bff9834229eaa2c221e, type: 3}
   m_Name: en_EN
   m_EditorClassIdentifier: 
-  languageLocale: 0
   languageName: English
   keys:
   - key: Menu_ModManager:Back
@@ -31,6 +30,8 @@ MonoBehaviour:
     value: MODS
   - key: Menu_Settings:Field_Header_Game
     value: GAME
+  - key: Menu_Settings:Field_Header_Online
+    value: ONLINE
   - key: Menu_Settings:Field_Header_Movement
     value: MOVEMENT
   - key: Menu_Settings:Field_Header_Display
@@ -41,3 +42,27 @@ MonoBehaviour:
     value: SOUNDS
   - key: Menu_Settings:Field_Header_Mods
     value: MODS
+  - key: Menu_Settings:Field_Language
+    value: Language
+  - key: Menu_Settings:Field_FPSCounter
+    value: FPS Counter
+  - key: Editor:ControlPanel_General
+    value: GENERAL
+  - key: Editor:ControlPanel_Components
+    value: COMPONENTS
+  - key: Editor:ControlPanel_Save
+    value: SAVE
+  - key: Editor:ControlPanel_Exit
+    value: EXIT
+  - key: Editor:Page_General_Header_MainInfo
+    value: MAIN INFORMATION
+  - key: Editor:Page_General_Header_Description
+    value: DESCRIPTION
+  - key: Editor:Page_General_Field_Name
+    value: NAME
+  - key: Editor:Page_General_Field_Version
+    value: VERSION
+  - key: Editor:Page_General_Field_Author
+    value: AUTHOR
+  - key: Editor:Page_General_Field_AuthorLink
+    value: AUTHOR LINK

@@ -14,10 +14,13 @@ namespace Game.Scripts.Core.Localization
         private void Awake()
         {
             _text = GetComponent<Text>();
-            
-            Localize();
-            
+
             GameConfig.Settings.LanguageUpdated += Localize;
+        }
+
+        private void Start()
+        {
+            Localize();
         }
 
         private void OnDestroy()
