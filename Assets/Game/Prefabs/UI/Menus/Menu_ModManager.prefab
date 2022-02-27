@@ -925,7 +925,7 @@ MonoBehaviour:
   m_HorizontalScrollbarVisibility: 0
   m_VerticalScrollbarVisibility: 1
   m_HorizontalScrollbarSpacing: 0
-  m_VerticalScrollbarSpacing: 0
+  m_VerticalScrollbarSpacing: -3
   m_OnValueChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -2636,7 +2636,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: -7, y: 0}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &7354270943549063866
 MonoBehaviour:
@@ -2650,7 +2650,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 79fc42665a4946b79ef66ed9f494baca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  resetOnDisable: 0
+  resetOnDisable: 1
   selectFirstTab: 0
   allowOFF: 1
   selectedTab: {fileID: 0}

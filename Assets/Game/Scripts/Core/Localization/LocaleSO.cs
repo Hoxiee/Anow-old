@@ -10,6 +10,12 @@ namespace Game.Scripts.Core.Localization
         [SerializeField] private List<LocaleItem> keys;
 
         public string LanguageName => languageName;
+        public List<LocaleItem> Items => keys;
+
+        public void AddItem(string key, string value)
+        {
+            keys.Add(new LocaleItem(key, value));
+        }
 
         public string GetString(string key)
         {
@@ -24,6 +30,12 @@ namespace Game.Scripts.Core.Localization
 
             public string Key => key;
             public string Value => value;
+
+            public LocaleItem(string newKey, string newValue)
+            {
+                key = newKey;
+                value = newValue;
+            }
         }
     }
 }
