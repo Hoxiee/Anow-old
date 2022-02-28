@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
 
@@ -39,9 +40,12 @@ namespace Game.Scripts.UI.Base.Components
         {
             if (resetOnDisable == false || selectedTab == tabButtons[0]) return;
 
-            OnTabSelected(tabButtons[0]);
+            if (tabButtons[0])
+            {
+                OnTabSelected(tabButtons[0]);
+            }
         }
-
+        
         public void Subscribe(TabButton button)
         {
             if (tabButtons.Contains(button) == false)
@@ -60,8 +64,9 @@ namespace Game.Scripts.UI.Base.Components
             }
             
             button.Deselect();
+            button.DOComplete();
         }
-        
+
         public void OnTabSelected(TabButton button)
         {
             if (selectedTab == button)

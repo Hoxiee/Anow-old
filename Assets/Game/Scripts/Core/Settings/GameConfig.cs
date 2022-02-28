@@ -16,14 +16,23 @@ namespace Game.Scripts.Core.Settings
         {
             internal static Action LanguageUpdated, DiscordRPUpdated, FPSCounterUpdated;
 
-            internal static string ModFolder { get; } = Path.Combine(
-                Application.platform == RuntimePlatform.Android
+            #region GAME
+            
+            internal static string ModFolder { get; } = Path.Combine(Application.platform == RuntimePlatform.Android 
                     ? Application.persistentDataPath
                     : Application.dataPath,
                 "Mods");
             internal static string Language { get; private set; } = "English";
             internal static bool DiscordRichPresence { get; private set; } = true;
             internal static bool FPSEnabled { get; private set; } = true;
+            
+            #endregion
+
+            #region VIDEO
+
+            
+
+            #endregion
 
             internal static void SetLanguage(string lang)
             {

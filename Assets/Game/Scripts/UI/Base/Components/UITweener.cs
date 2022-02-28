@@ -20,6 +20,11 @@ namespace Game.Scripts.UI.Base.Components
             }
         }
 
+        public void SetSkipAnimation(bool skip)
+        {
+            skipAnimation = skip;
+        }
+
         public void RunAnimation(string animationName)
         {
             clips.Find(anim => anim.Name == animationName)?.RunAnimation(skipAnimation);

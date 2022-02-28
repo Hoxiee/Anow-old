@@ -46,6 +46,10 @@ MonoBehaviour:
     value: Language
   - key: Menu_Settings:Field_FPSCounter
     value: FPS Counter
+  - key: Menu_Settings:Video_Field_DisplayMode
+    value: Display Mode
+  - key: Menu_Settings:Video_Field_Resolution
+    value: Resolution
   - key: Editor:ControlPanel_General
     value: GENERAL
   - key: Editor:ControlPanel_Components

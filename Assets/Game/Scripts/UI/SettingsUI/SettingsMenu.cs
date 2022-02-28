@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using Game.Scripts.Core.Localization;
 using Game.Scripts.Core.Settings;
 using Game.Scripts.UI.Base;
@@ -13,6 +15,10 @@ namespace Game.Scripts.UI.SettingsUI
 
         [Header("Settings")]
         [SerializeField] private SettingsGame _gameSettings;
+        [SerializeField] private SettingsControl _controlSettings;
+        [SerializeField] private SettingsVideo _videoSettings;
+        [SerializeField] private SettingsSound _soundSettings;
+        [SerializeField] private SettingsMods _modsSettings;
 
         private MenuManager _menuManager;
 
@@ -21,11 +27,19 @@ namespace Game.Scripts.UI.SettingsUI
             _menuManager = FindObjectOfType<MenuManager>();
             
             _gameSettings.Enable();
+            _controlSettings.Enable();
+            _videoSettings.Enable();
+            _soundSettings.Enable();
+            _modsSettings.Enable();
         }
 
         private void OnDestroy()
         {
             _gameSettings.Disable();
+            _controlSettings.Disable();
+            _videoSettings.Disable();
+            _soundSettings.Disable();
+            _modsSettings.Disable();
         }
 
         private void OnEnable()
@@ -54,24 +68,21 @@ namespace Game.Scripts.UI.SettingsUI
                     languages.value = GameLocalization.Languages
                         .FindIndex(locale => locale == GameLocalization.CurrentLanguage);
                 }
+                
 
-                #region Toggles
 #if UNITY_STANDALONE
                 discordRP.isOn = GameConfig.Settings.DiscordRichPresence;
 #else
-                discordRP.isOn = false;
                 Destroy(discordRP.transform.parent.gameObject);
 #endif
                 counterFPS.isOn = GameConfig.Settings.FPSEnabled;
-                #endregion
-
-                #region Actions
+                
+                
 #if UNITY_STANDALONE
                 discordRP.onValueChanged.AddListener(GameConfig.Settings.SetDiscordRichPresence);
 #endif
                 counterFPS.onValueChanged.AddListener(GameConfig.Settings.SetFPSCounter);
                 languages.onValueChanged.AddListener(SetLanguageById);
-                #endregion
             }
 
             public void Disable()
@@ -87,6 +98,59 @@ namespace Game.Scripts.UI.SettingsUI
             private void SetLanguageById(int id)
             {
                 GameConfig.Settings.SetLanguage(GameLocalization.Languages[id].LanguageName);
+            }
+        }
+
+        [System.Serializable]
+        private class SettingsControl
+        {
+            public void Enable()
+            {
+                
+            }
+            
+            public void Disable()
+            {
+                
+            }
+        }
+
+        [System.Serializable]
+        private class SettingsVideo
+        {
+            [SerializeField] private Dropdown dropdownDisplayModes;
+            [SerializeField] private Dropdown dropdownResolutions;
+            
+            public void Enable()
+            {
+                var resolutionsString = Screen.resolutions
+                    .Reverse()
+                    .Select(resolution => $"{resolution.width}x{resolution.height}")
+                    .ToList();
+                dropdownResolutions.AddOptions(resolutionsString);
+                dropdownResolutions.value = resolutionsString.FindIndex(res =>
+                    res == $"{Screen.currentResolution.width}x{Screen.currentResolution.height}");
+                
+                // dropdownResolutions.onValueChanged.AddListener(SetResolutionById);
+            }
+            
+            public void Disable()
+            {
+                // dropdownResolutions.onValueChanged.RemoveListener(SetResolutionById);
+            }
+        }
+
+        [System.Serializable]
+        private class SettingsSound
+        {
+            public void Enable()
+            {
+                
+            }
+            
+            public void Disable()
+            {
+                
             }
         }
 
