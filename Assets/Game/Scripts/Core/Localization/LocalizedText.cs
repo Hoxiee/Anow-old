@@ -1,4 +1,5 @@
-﻿using Game.Scripts.Core.Settings;
+﻿using System;
+using Game.Scripts.Core.Settings;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -8,6 +9,8 @@ namespace Game.Scripts.Core.Localization
     public class LocalizedText : MonoBehaviour
     {
         [SerializeField] private string key;
+        [Space]
+        [SerializeField] private TextType textType;
         
         private Text _text;
 
@@ -18,7 +21,7 @@ namespace Game.Scripts.Core.Localization
             GameConfig.Settings.LanguageUpdated += Localize;
         }
 
-        private void Start()
+        private void OnEnable()
         {
             Localize();
         }
@@ -28,12 +31,31 @@ namespace Game.Scripts.Core.Localization
             GameConfig.Settings.LanguageUpdated -= Localize;
         }
 
+        public void ChangeKey(string newKey)
+        {
+            key = newKey;
+            
+            Localize();
+        }
+
         private void Localize()
         {
             if (string.IsNullOrEmpty(GameLocalization.GetLocalizedString(key)) == false)
             {
-                _text.text = GameLocalization.GetLocalizedString(key);
+                _text.text = textType switch
+                {
+                    TextType.Lower => GameLocalization.GetLocalizedString(key).ToLowerInvariant(),
+                    TextType.Upper => GameLocalization.GetLocalizedString(key).ToUpperInvariant(),
+                    _ => GameLocalization.GetLocalizedString(key)
+                };
             }
+        }
+
+        private enum TextType
+        {
+            Normal,
+            Lower,
+            Upper
         }
     }
 }

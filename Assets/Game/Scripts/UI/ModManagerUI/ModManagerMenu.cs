@@ -1,33 +1,179 @@
-﻿using Game.Scripts.UI.Base;
+﻿using System.Collections.Generic;
+using System.Linq;
+using Game.Scripts.Core.Localization;
+using Game.Scripts.Core.Mods;
+using Game.Scripts.Core.Settings;
+using Game.Scripts.UI.Base;
+using UnityEngine;
+using UnityEngine.UI;
 
 namespace Game.Scripts.UI.ModManagerUI
 {
     public class ModManagerMenu : Menu
     {
+        [Header("General")]
+        [SerializeField] private RectTransform sectionLoadedMods;
+        [SerializeField] private RectTransform sectionNoLoadedMods;
+
+        [Header("Mod list")]
+        [SerializeField] private RectTransform modTabGroupContent;
+        [SerializeField] private ModTab modTabPrefab;
+
+        [Header("Mod details")]
+        [SerializeField] private RectTransform sectionDetails;
+        [Space]
+        [SerializeField] private Text headerModNameText;
+        [SerializeField] private Text headerModAuthorText;
+        [Space]
+        [SerializeField] private Text descriptionText;
+        [SerializeField] private Text componentsText;
+        [Space]
+        [SerializeField] private RectTransform controlLayout;
+        [SerializeField] private Text controlEnableButton;
+
         private MenuManager _menuManager;
+        private ModStorageSO _modStorage;
+        private ModInfo _currentModInfo;
+
+        private void Awake()
+        {
+            GameConfig.Settings.LanguageUpdated += Localize;
+        }
 
         private void Start()
         {
             _menuManager = FindObjectOfType<MenuManager>();
+
+            LayoutRebuilder.ForceRebuildLayoutImmediate(controlLayout);
+            
+            DestroyModTabs();
+            InstantiateModTabs();
+        }
+
+        private void OnDestroy()
+        {
+            GameConfig.Settings.LanguageUpdated -= Localize;
         }
 
         public override void Show()
         {
             base.Show();
             
+            _modStorage ??= FindObjectOfType<ModLoader>().ModStorage;
+
+            if (_modStorage != null && _modStorage.Mods.Count > 0)
+            {
+                sectionLoadedMods.gameObject.SetActive(true);
+                sectionNoLoadedMods.gameObject.SetActive(false);
+            }
+            else
+            {
+                sectionLoadedMods.gameObject.SetActive(false);
+                sectionNoLoadedMods.gameObject.SetActive(true);
+            }
             
+            LayoutRebuilder.ForceRebuildLayoutImmediate(controlLayout);
         }
 
-        public override void Hide()
+        private void InstantiateModTabs()
         {
-            base.Hide();
-            
-            
+            if (ModLoader.Instance.ModStorage.Mods.Count == 0) return;
+
+            foreach (var mod in ModLoader.Instance.ModStorage.Mods.OrderBy(mod => mod.Name).ToList())
+            {
+                Instantiate(modTabPrefab, modTabGroupContent.transform).Init(this, mod);
+            }
+        }
+
+        private void DestroyModTabs()
+        {
+            foreach (var modCard in modTabGroupContent.GetComponentsInChildren<ModTab>())
+            {
+                Destroy(modCard.gameObject);
+            }
         }
 
         public void Button_Back()
         {
             _menuManager.ShowLast();
+        }
+        
+        public void Button_Control_Enable()
+        {
+            
+        }
+
+        public void UpdateDetails(ModInfo mod)
+        {
+            _currentModInfo = mod;
+
+            if (_currentModInfo == null)
+            {
+                sectionDetails.gameObject.SetActive(false);
+                return;
+            }
+
+            descriptionText.gameObject.SetActive(componentsText.gameObject.activeSelf == false);
+            componentsText.gameObject.SetActive(descriptionText.gameObject.activeSelf == false);
+            
+            sectionDetails.gameObject.SetActive(true);
+            
+            controlEnableButton.gameObject.SetActive(true);
+
+            headerModNameText.text = $"{mod.Name} <color=#888>v{mod.Version}</color>";
+            headerModAuthorText.text = string.IsNullOrEmpty(mod.Author) == false
+                ? $"{GameLocalization.GetLocalizedString("Menu_ModManager:By")} <color=#CDB022>{mod.Author}</color>"
+                : $"{GameLocalization.GetLocalizedString("Menu_ModManager:By")} " +
+                  $"<color=#8E8984>{GameLocalization.GetLocalizedString("Base:Unknown")}</color>";
+
+            var description = string.Empty;
+
+            if (string.IsNullOrEmpty(mod.Description) == false)
+                description += $"{mod.Description}";
+
+            var components = string.Empty;
+
+            #region Components display
+            components += ComponentDisplay("Characters", mod.Characters);
+            components += ComponentDisplay("Companions", mod.Companions);
+            components += ComponentDisplay("Enemies", mod.Enemies);
+            components += ComponentDisplay("Items", mod.Items);
+            components += ComponentDisplay("Weapon parts", mod.WeaponParts);
+            #endregion
+
+            if (mod.NotLoadedComponents.Count > 0)
+            {
+                components += $"\nNot loaded ({mod.NotLoadedComponents.Count}):\n";
+                mod.NotLoadedComponents.ForEach(x => description +=
+                    $"  > <color=red>{x.Path}</color> <size=22>({x.Description})</size>\n");
+            }
+
+            descriptionText.text = description;
+            componentsText.text = components;
+            
+            LayoutRebuilder.ForceRebuildLayoutImmediate(controlLayout);
+        }
+
+        public void DisableDetails(ModInfo mod)
+        {
+            sectionDetails.gameObject.SetActive(false);
+        }
+
+        private void Localize()
+        {
+            UpdateDetails(_currentModInfo);
+        }
+
+        private string ComponentDisplay<T>(string title, List<T> components) where T: BasicComponent
+        {
+            var text = string.Empty;
+
+            if (components.Count <= 0) return text;
+            
+            text += $"{title} ({components.Count}):\n";
+            components.ForEach(x => text += $"  > <color=lime>{x.Id}</color>\n");
+
+            return text;
         }
     }
 }
