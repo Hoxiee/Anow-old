@@ -28,7 +28,7 @@ namespace Game.Scripts.UI.ModManagerUI
 
         public void DisableModDetails()
         {
-            _menu.DisableDetails(_modInfo);
+            _menu.DisableDetails();
         }
     }
 }

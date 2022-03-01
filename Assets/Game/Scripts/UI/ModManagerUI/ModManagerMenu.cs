@@ -1,10 +1,12 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Game.Scripts.Core.Localization;
 using Game.Scripts.Core.Mods;
 using Game.Scripts.Core.Settings;
 using Game.Scripts.UI.Base;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace Game.Scripts.UI.ModManagerUI
@@ -29,6 +31,8 @@ namespace Game.Scripts.UI.ModManagerUI
         [SerializeField] private Text componentsText;
         [Space]
         [SerializeField] private RectTransform controlLayout;
+        [SerializeField] private Button descriptionButton;
+        [SerializeField] private Button componentsButton;
         [SerializeField] private Text controlEnableButton;
 
         private MenuManager _menuManager;
@@ -48,11 +52,28 @@ namespace Game.Scripts.UI.ModManagerUI
             
             DestroyModTabs();
             InstantiateModTabs();
+            
+            descriptionText.gameObject.SetActive(true);
         }
 
         private void OnDestroy()
         {
             GameConfig.Settings.LanguageUpdated -= Localize;
+        }
+
+        private void Update()
+        {
+            if (Input.GetKeyDown(KeyCode.C))
+            {
+                if (descriptionButton.transform.parent.gameObject.activeSelf)
+                {
+                    descriptionButton.onClick?.Invoke();
+                }
+                else if (componentsText.transform.parent.gameObject.activeSelf)
+                {
+                    componentsButton.onClick?.Invoke();
+                }
+            }
         }
 
         public override void Show()
@@ -107,45 +128,38 @@ namespace Game.Scripts.UI.ModManagerUI
         {
             _currentModInfo = mod;
 
-            if (_currentModInfo == null)
-            {
-                sectionDetails.gameObject.SetActive(false);
-                return;
-            }
-
-            descriptionText.gameObject.SetActive(componentsText.gameObject.activeSelf == false);
-            componentsText.gameObject.SetActive(descriptionText.gameObject.activeSelf == false);
-            
-            sectionDetails.gameObject.SetActive(true);
+            if (_currentModInfo == null) return;
             
             controlEnableButton.gameObject.SetActive(true);
+            sectionDetails.gameObject.SetActive(true);
 
-            headerModNameText.text = $"{mod.Name} <color=#888>v{mod.Version}</color>";
-            headerModAuthorText.text = string.IsNullOrEmpty(mod.Author) == false
-                ? $"{GameLocalization.GetLocalizedString("Menu_ModManager:By")} <color=#CDB022>{mod.Author}</color>"
+            headerModNameText.text = $"{_currentModInfo.Name} <color=#888>v{_currentModInfo.Version}</color>";
+            headerModAuthorText.text = string.IsNullOrEmpty(_currentModInfo.Author) == false
+                ? $"{GameLocalization.GetLocalizedString("Menu_ModManager:By")} <color=#CDB022>{_currentModInfo.Author}</color>"
                 : $"{GameLocalization.GetLocalizedString("Menu_ModManager:By")} " +
                   $"<color=#8E8984>{GameLocalization.GetLocalizedString("Base:Unknown")}</color>";
 
             var description = string.Empty;
 
-            if (string.IsNullOrEmpty(mod.Description) == false)
-                description += $"{mod.Description}";
+            if (string.IsNullOrEmpty(_currentModInfo.Description) == false)
+                description += $"{_currentModInfo.Description}";
 
             var components = string.Empty;
 
             #region Components display
-            components += ComponentDisplay("Characters", mod.Characters);
-            components += ComponentDisplay("Companions", mod.Companions);
-            components += ComponentDisplay("Enemies", mod.Enemies);
-            components += ComponentDisplay("Items", mod.Items);
-            components += ComponentDisplay("Weapon parts", mod.WeaponParts);
+            components += ComponentDisplay("Characters", _currentModInfo.Characters);
+            components += ComponentDisplay("Companions", _currentModInfo.Companions);
+            components += ComponentDisplay("Enemies", _currentModInfo.Enemies);
+            components += ComponentDisplay("Items", _currentModInfo.Items);
+            components += ComponentDisplay("Weapon parts", _currentModInfo.WeaponParts);
             #endregion
 
-            if (mod.NotLoadedComponents.Count > 0)
+            if (_currentModInfo.NotLoadedComponents.Count > 0)
             {
-                components += $"\nNot loaded ({mod.NotLoadedComponents.Count}):\n";
-                mod.NotLoadedComponents.ForEach(x => description +=
-                    $"  > <color=red>{x.Path}</color> <size=22>({x.Description})</size>\n");
+                components += $"\n{GameLocalization.GetLocalizedString("Menu_ModManager:NotLoaded")} " +
+                              $"({mod.NotLoadedComponents.Count}):\n";
+                _currentModInfo.NotLoadedComponents.ForEach(x =>
+                    description += $"  > <color=red>{x.Path}</color> <size=22>({x.Description})</size>\n");
             }
 
             descriptionText.text = description;
@@ -154,8 +168,9 @@ namespace Game.Scripts.UI.ModManagerUI
             LayoutRebuilder.ForceRebuildLayoutImmediate(controlLayout);
         }
 
-        public void DisableDetails(ModInfo mod)
+        public void DisableDetails()
         {
+            _currentModInfo = null;
             sectionDetails.gameObject.SetActive(false);
         }
 

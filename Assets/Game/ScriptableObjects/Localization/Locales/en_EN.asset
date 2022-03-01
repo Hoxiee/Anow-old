@@ -19,13 +19,19 @@ MonoBehaviour:
   - key: Base:Disable
     value: Disable
   - key: Base:Back
-    value: "\u041D\u0430\u0437\u0430\u0434"
-  - key: Menu_ModManager:Back
-    value: BACK
+    value: Back
+  - key: Base:Unknown
+    value: Unknown
+  - key: Menu_ModManager:By
+    value: By
+  - key: Menu_ModManager:NotLoaded
+    value: Not loaded
   - key: Menu_ModManager:MenuName
     value: MODS
   - key: Menu_ModManager:Control_B_Edit
     value: EDIT
+  - key: Menu_ModManager:Control_B_Description
+    value: Description
   - key: Menu_ModManager:Control_B_Components
     value: COMPONENTS
   - key: Menu_Settings:Tab_Game
