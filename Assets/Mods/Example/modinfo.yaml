@@ -10,11 +10,10 @@ icon: icon.png                  # Mod icon, preferably square (width=height)
 # Connected component files in mod (.yaml)
 components: 
     characters:
-        - Characters/First/FirstCharacter.yaml
-        
-        - Characters/ExCharacter/Character.yaml
-        - Characters/OneStepFromEden/Character.yaml
-        - Characters/Test2/Char.yaml
+        - Components/Characters/First/FirstCharacter.yaml
+        - Components/Characters/ExCharacter/Character.yaml
+        - Components/Characters/OneStepFromEden/Character.yaml
+        - Components/Characters/Test2/Char.yaml
     weapon_parts:
-        - Parts/Weapon/Sword_Handle_1.yaml
-        - Parts/Weapon/Sword_Blade_1.yaml
+        - Components/Parts/Weapon/Sword_Handle_1.yaml
+        - Components/Parts/Weapon/Sword_Blade_1.yaml

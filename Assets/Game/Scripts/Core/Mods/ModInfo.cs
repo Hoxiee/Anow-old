@@ -4,6 +4,7 @@ using Game.Scripts.Core.Mods.Components;
 using Game.Scripts.Core.Settings;
 using Game.Scripts.Core.Tools;
 using UnityEngine;
+using UnityEngine.UI;
 using YamlDotNet.Serialization;
 
 namespace Game.Scripts.Core.Mods
@@ -20,6 +21,7 @@ namespace Game.Scripts.Core.Mods
         [field: SerializeField] internal string AuthorLink { get; private set; }
         [field: SerializeField] internal string Description { get; private set; }
         [field: SerializeField] [YamlIgnore] internal Sprite Icon { get; private set; }
+        [field: SerializeField] internal List<Sprite> Images { get; private set; } = new List<Sprite>();
         #endregion
 
         #region COMPONENT FIELDS AND PROPERTIES
@@ -58,10 +60,26 @@ namespace Game.Scripts.Core.Mods
             ModFolderName = path;
             
             if (!string.IsNullOrEmpty(ModIconPath))
+            {
                 Icon = SpriteLoader.TryLoadSprite(
                     Path.Combine(GameConfig.Settings.ModFolder, ModFolderName, ModIconPath),
                     FilterMode.Bilinear);
-            
+            }
+
+            if (Directory.Exists(Path.Combine(GameConfig.Settings.ModFolder, ModFolderName, "Images")))
+            {
+                var images = Directory.GetFiles(
+                    Path.Combine(GameConfig.Settings.ModFolder, ModFolderName, "Images"),
+                    "*.png");
+                if (images.Length > 0)
+                {
+                    foreach (var image in images)
+                    {
+                        Images.Add(SpriteLoader.TryLoadSprite(image));
+                    }
+                }
+            }
+
             var loader = new ComponentLoader(ModFolderName, ref NotLoadedComponents);
 
             characters = loader.LoadComponents<CharacterComponent>(Id, ComponentPaths.Characters);

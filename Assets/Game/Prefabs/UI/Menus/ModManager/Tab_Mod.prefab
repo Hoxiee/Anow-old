@@ -111,7 +111,7 @@ MonoBehaviour:
           m_CallState: 2
         - m_Target: {fileID: 8788172358249283822}
           m_TargetAssemblyTypeName: Game.Scripts.UI.ModManagerUI.ModTab, Assembly-CSharp
-          m_MethodName: DisableModDetails
+          m_MethodName: ClearModDetails
           m_Mode: 1
           m_Arguments:
             m_ObjectArgument: {fileID: 0}

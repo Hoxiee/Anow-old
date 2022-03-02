@@ -6,7 +6,6 @@ using Game.Scripts.Core.Mods;
 using Game.Scripts.Core.Settings;
 using Game.Scripts.UI.Base;
 using UnityEngine;
-using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace Game.Scripts.UI.ModManagerUI
@@ -29,6 +28,9 @@ namespace Game.Scripts.UI.ModManagerUI
         [Space]
         [SerializeField] private Text descriptionText;
         [SerializeField] private Text componentsText;
+        [SerializeField] private RectTransform sectionDescription;
+        [SerializeField] private RectTransform sectionThumbnails;
+        [SerializeField] private Image thumbnailPrefab;
         [Space]
         [SerializeField] private RectTransform controlLayout;
         [SerializeField] private Button descriptionButton;
@@ -63,7 +65,7 @@ namespace Game.Scripts.UI.ModManagerUI
 
         private void Update()
         {
-            if (Input.GetKeyDown(KeyCode.C))
+            if (_currentModInfo != null && Input.GetKeyDown(KeyCode.C))
             {
                 if (descriptionButton.transform.parent.gameObject.activeSelf)
                 {
@@ -130,12 +132,26 @@ namespace Game.Scripts.UI.ModManagerUI
 
             if (_currentModInfo == null) return;
             
-            controlEnableButton.gameObject.SetActive(true);
             sectionDetails.gameObject.SetActive(true);
+            controlLayout.gameObject.SetActive(true);
+            controlEnableButton.gameObject.SetActive(true);
+
+            if (mod.Images.Count > 0)
+            {
+                sectionThumbnails.gameObject.SetActive(true);
+                sectionDescription.anchoredPosition = new Vector2(0, 80);
+                sectionDescription.sizeDelta = new Vector2(0, -160);
+                foreach (var image in mod.Images)
+                {
+                    var imageObject = Instantiate(thumbnailPrefab, sectionThumbnails.GetComponent<ScrollRect>().content);
+                    imageObject.sprite = image;
+                }
+            }
 
             headerModNameText.text = $"{_currentModInfo.Name} <color=#888>v{_currentModInfo.Version}</color>";
             headerModAuthorText.text = string.IsNullOrEmpty(_currentModInfo.Author) == false
-                ? $"{GameLocalization.GetLocalizedString("Menu_ModManager:By")} <color=#CDB022>{_currentModInfo.Author}</color>"
+                ? $"{GameLocalization.GetLocalizedString("Menu_ModManager:By")} " +
+                  $"<color=#CDB022>{_currentModInfo.Author}</color>"
                 : $"{GameLocalization.GetLocalizedString("Menu_ModManager:By")} " +
                   $"<color=#8E8984>{GameLocalization.GetLocalizedString("Base:Unknown")}</color>";
 
@@ -168,14 +184,28 @@ namespace Game.Scripts.UI.ModManagerUI
             LayoutRebuilder.ForceRebuildLayoutImmediate(controlLayout);
         }
 
-        public void DisableDetails()
+        public void ClearDetails(bool clearModInfo = true)
         {
-            _currentModInfo = null;
-            sectionDetails.gameObject.SetActive(false);
+            if (clearModInfo) _currentModInfo = null;
+            componentsText.text = string.Empty;
+            descriptionText.text = string.Empty;
+            headerModNameText.text = string.Empty;
+            headerModAuthorText.text = string.Empty;
+            controlLayout.gameObject.SetActive(false);
+            
+            sectionThumbnails.gameObject.SetActive(false);
+            sectionDescription.anchoredPosition = Vector2.zero;
+            sectionDescription.sizeDelta = Vector2.zero;
+            
+            foreach (var image in sectionThumbnails.GetComponent<ScrollRect>().content.GetComponentsInChildren<Image>())
+            {
+                Destroy(image.gameObject);
+            }
         }
 
         private void Localize()
         {
+            ClearDetails(false);
             UpdateDetails(_currentModInfo);
         }
 
