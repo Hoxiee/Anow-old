@@ -49,10 +49,9 @@ namespace Game.Scripts.Core.Mods
             modStorage.Clear();
         }
 
-        private void TryLoadMod(string modDir)
+        private void TryLoadMod(string modDirectory)
         {
-            var fullModDirection = Path.Combine(GameConfig.Settings.ModFolder, modDir);
-            var modInfoPath = Path.Combine(fullModDirection, "modinfo.yaml");
+            var modInfoPath = Path.Combine(GameConfig.Settings.ModFolder, modDirectory, "modinfo.yaml");
             
             if (!File.Exists(modInfoPath))
                 return;
@@ -68,7 +67,7 @@ namespace Game.Scripts.Core.Mods
                 return;
             }
             
-            modInfo.Init(modDir);
+            modInfo.Init(modDirectory);
             modStorage.AddMod(modInfo);
         }
     }

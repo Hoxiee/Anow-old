@@ -3,6 +3,7 @@ using System.IO;
 using System.Linq;
 using Game.Scripts.Core.Settings;
 using Game.Scripts.Core.Tools;
+using UnityEngine;
 
 namespace Game.Scripts.Core.Mods
 {
@@ -29,13 +30,13 @@ namespace Game.Scripts.Core.Mods
             foreach (var componentPath in componentPathList)
             {
                 var yamlFilePath =
-                    Path.Combine(GameConfig.Settings.ModFolder, _modPath, componentPath);
+                    Path.Combine(GameConfig.Settings.ModFolder, _modPath, "Components", componentPath);
 
                 if (!File.Exists(yamlFilePath))
                 {
-                    _notLoaded.Add(
-                        new ModInfo.LoadingException(
-                            componentPath, $"Not found yaml file at the specified path"));
+                    _notLoaded.Add(new ModInfo.LoadingException(
+                        componentPath,
+                        $"Not found yaml file at the specified path"));
                     continue;
                 }
 
@@ -43,9 +44,9 @@ namespace Game.Scripts.Core.Mods
 
                 if (deserialized == null)
                 {
-                    _notLoaded.Add(
-                        new ModInfo.LoadingException(
-                            componentPath, $"Deserialization error"));
+                    _notLoaded.Add(new ModInfo.LoadingException(
+                        componentPath,
+                        $"Deserialization error"));
                     continue;
                 }
 

@@ -8,12 +8,13 @@ description: Mod example        # Visible mod description
 icon: icon.png                  # Mod icon, preferably square (width=height)
 
 # Connected component files in mod (.yaml)
+# All components must be in the Components/ folder in the root of the mod
 components: 
     characters:
-        - Components/Characters/First/FirstCharacter.yaml
-        - Components/Characters/ExCharacter/Character.yaml
-        - Components/Characters/OneStepFromEden/Character.yaml
-        - Components/Characters/Test2/Char.yaml
+        - Characters/First/FirstCharacter.yaml
+        - Characters/ExCharacter/Character.yaml
+        - Characters/OneStepFromEden/Character.yaml
+        - Characters/Test2/Char.yaml
     weapon_parts:
-        - Components/Parts/Weapon/Sword_Handle_1.yaml
-        - Components/Parts/Weapon/Sword_Blade_1.yaml
+        - Parts/Weapon/Sword_Handle_1.yaml
+        - Parts/Weapon/Sword_Blade_1.yaml

@@ -32,7 +32,7 @@ namespace Game.Scripts.Core.Mods
 
             Localization ??= new Dictionary<string, Dictionary<string, string>>();
 
-            var absComponentPath = Path.Combine(GameConfig.Settings.ModFolder, modPath, componentPath);
+            var absComponentPath = Path.Combine(GameConfig.Settings.ModFolder, modPath, "Components", componentPath);
 
             if (Id.Length < 3 || Id.Length > 48)
             {
