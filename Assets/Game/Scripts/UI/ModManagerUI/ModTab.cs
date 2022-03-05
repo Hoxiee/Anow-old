@@ -1,11 +1,16 @@
 ﻿using Game.Scripts.Core.Mods;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Game.Scripts.UI.ModManagerUI
 {
     public class ModTab : MonoBehaviour
     {
         [SerializeField] private bool enabledMod;
+
+        [Header("Visual")]
+        [SerializeField] private Image tabImage;
+        [SerializeField] private Text tabText;
         
         private ModManagerMenu _menu;
         private ModInfo _modInfo;
@@ -14,6 +19,12 @@ namespace Game.Scripts.UI.ModManagerUI
         {
             _menu = menu;
             _modInfo = modInfo;
+
+            if (_modInfo.Icon != null)
+            {
+                tabImage.sprite = _modInfo.Icon;
+            }
+            tabText.text = _modInfo.Name;
         }
 
         public void SetEnable(bool value)

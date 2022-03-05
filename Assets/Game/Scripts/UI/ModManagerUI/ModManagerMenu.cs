@@ -148,7 +148,10 @@ namespace Game.Scripts.UI.ModManagerUI
                 }
             }
 
-            headerModNameText.text = $"{_currentModInfo.Name} <color=#888>v{_currentModInfo.Version}</color>";
+            headerModNameText.text = $"{_currentModInfo.Name} " +
+                                     $"<color=#888>v{_currentModInfo.Version}</color>  " + 
+                                     $"<size=30><color=#B8B8B8>ID: {_currentModInfo.Id}</color></size>";
+            
             headerModAuthorText.text = string.IsNullOrEmpty(_currentModInfo.Author) == false
                 ? $"{GameLocalization.GetLocalizedString("Menu_ModManager:By")} " +
                   $"<color=#CDB022>{_currentModInfo.Author}</color>"
@@ -156,7 +159,7 @@ namespace Game.Scripts.UI.ModManagerUI
                   $"<color=#8E8984>{GameLocalization.GetLocalizedString("Base:Unknown")}</color>";
 
             var description = string.Empty;
-
+            
             if (string.IsNullOrEmpty(_currentModInfo.Description) == false)
                 description += $"{_currentModInfo.Description}";
 
@@ -175,7 +178,7 @@ namespace Game.Scripts.UI.ModManagerUI
                 components += $"\n{GameLocalization.GetLocalizedString("Menu_ModManager:NotLoaded")} " +
                               $"({mod.NotLoadedComponents.Count}):\n";
                 _currentModInfo.NotLoadedComponents.ForEach(x =>
-                    description += $"  > <color=red>{x.Path}</color> <size=22>({x.Description})</size>\n");
+                    components += $"  > <color=red>{x.Path}</color> <size=22>({x.Description})</size>\n");
             }
 
             descriptionText.text = description;
