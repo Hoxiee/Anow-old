@@ -13,5 +13,13 @@
             public int? Cost;
             public bool CanDrop = true;
         }
+        
+        public enum ItemType
+        {
+            Craft,
+            Quest,
+            Consumable,
+            Collectible
+        }
     }
 }

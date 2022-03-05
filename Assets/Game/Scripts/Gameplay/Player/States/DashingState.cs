@@ -1,4 +1,5 @@
 using Game.Scripts.Core.Mods;
+using Game.Scripts.Core.Mods.Components;
 using Game.Scripts.Core.Settings;
 using Game.Scripts.Gameplay.Player.Character;
 using UnityEngine;
@@ -43,9 +44,9 @@ namespace Game.Scripts.Gameplay.Player.States
 
             switch (Character.Stats.Data.Dash.Type)
             {
-                case CharacterDashType.None:
+                case CharacterComponent.CharacterDashType.None:
                     return;
-                case CharacterDashType.Dash:
+                case CharacterComponent.CharacterDashType.Dash:
                 {
                     Character.Rigidbody.MovePosition(Character.Rigidbody.position + _direction * _currentDashingTime);
                     break;

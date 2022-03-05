@@ -197,7 +197,7 @@ namespace Game.Scripts.Core.Mods.Components
             public CharacterObtainingType Method = CharacterObtainingType.None;
             
             // recruitment
-            public CurrencyType Currency = CurrencyType.Coin;
+            public Currency Currency = Currency.Coin;
             public int Cost;
             
             // salvation
@@ -264,6 +264,31 @@ namespace Game.Scripts.Core.Mods.Components
             None,
             Color,
             Shadows,
+        }
+
+        public enum CharacterObtainingType
+        {
+            None,
+            FreeForStart,
+            Recruitment,
+            Salvation,
+            Summon
+        }
+
+        public enum CharacterDashType
+        {
+            None,
+            Dash
+        }
+
+        public enum WeaponType
+        {
+            None,
+            Gauntlet,
+            Sword,
+            Spear,
+            Staff,
+            Claw,
         }
     }
 }

@@ -8,56 +8,9 @@
         Legendary
     }
 
-    public enum CurrencyType
+    public enum Currency
     {
         Coin,
         Gold,
-    }
-
-    public enum ItemType
-    {
-        Craft,
-        Quest,
-        Consumable,
-        Collectible
-    }
-
-    public enum WeaponType
-    {
-        None,
-        Gauntlet,
-        Sword,
-        Spear,
-        Staff,
-        Claw,
-    }
-
-    public enum WeaponPartType
-    {
-        SwordHandle,
-        SwordBlade,
-    }
-
-    public enum EnemyAttackType
-    {
-        Melee,
-        Range,
-        Combined
-    }
-
-
-    public enum CharacterObtainingType
-    {
-        None,
-        FreeForStart,
-        Recruitment,
-        Salvation,
-        Summon
-    }
-
-    public enum CharacterDashType
-    {
-        None,
-        Dash
     }
 }

@@ -12,4 +12,10 @@
     {
         public Rare Rare;
     }
+
+    public enum WeaponPartType
+    {
+        SwordHandle,
+        SwordBlade,
+    }
 }

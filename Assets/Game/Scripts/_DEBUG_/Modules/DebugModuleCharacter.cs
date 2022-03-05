@@ -1,5 +1,6 @@
 ﻿using System;
 using Game.Scripts.Core.Mods;
+using Game.Scripts.Core.Mods.Components;
 using Game.Scripts.Gameplay.Camera;
 using Game.Scripts.Gameplay.Player;
 using UnityEngine;
@@ -90,7 +91,7 @@ namespace Game.Scripts._DEBUG_.Modules
         private void UpdateCheatPanel()
         {
             buttonResetStamina.gameObject
-                .SetActive(_player.CurrentCharacter.Stats.Data.Dash.Type != CharacterDashType.None);
+                .SetActive(_player.CurrentCharacter.Stats.Data.Dash.Type != CharacterComponent.CharacterDashType.None);
 
             textButtonHeal.text = _player.CurrentCharacter.Hp > 0 ? "heal" : "resurrect";
 

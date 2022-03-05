@@ -13,5 +13,12 @@
             public EnemyAttackType AttackType = EnemyAttackType.Melee;
             public float Speed = 1.0f;
         }
+        
+        public enum EnemyAttackType
+        {
+            Melee,
+            Range,
+            Combined
+        }
     }
 }

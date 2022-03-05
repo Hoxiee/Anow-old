@@ -113,7 +113,7 @@ namespace Game.Scripts.UI.CharacterSelectorUI
             characterData += $"\n----------------------\n" +
                              $"speed: <color=lime>{_character.Data.Speed:F1}</color>";
             
-            if (_character.Data.Dash.Type != CharacterDashType.None)
+            if (_character.Data.Dash.Type != CharacterComponent.CharacterDashType.None)
                 characterData += 
                     $"\n----------------------\n" +
                     $"stamina: <color=cyan>{_character.Data.Dash.Stamina}</color>\n" +

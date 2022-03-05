@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using Game.Scripts.Core.Mods;
+using Game.Scripts.Core.Mods.Components;
 using Game.Scripts.Gameplay.Player;
 using UnityEngine;
 using UnityEngine.UI;
@@ -50,7 +51,7 @@ namespace Game.Scripts.UI.HUD
 
         private void Update()
         {
-            if (_player != null && _player.CurrentCharacter.Stats.Data.Dash.Type != CharacterDashType.None)
+            if (_player != null && _player.CurrentCharacter.Stats.Data.Dash.Type != CharacterComponent.CharacterDashType.None)
             {
                 if (_player.CurrentCharacter.StaminaRegenCooldown >= _player.CurrentCharacter.Stats.Data.Dash.Regen)
                     regenTimerText.text = string.Empty;
@@ -127,7 +128,7 @@ namespace Game.Scripts.UI.HUD
             }
             _dashBarImagePool.Clear();
             
-            if (_player.CurrentCharacter.Stats.Data.Dash.Type != CharacterDashType.None &&
+            if (_player.CurrentCharacter.Stats.Data.Dash.Type != CharacterComponent.CharacterDashType.None &&
                 _player.CurrentCharacter.Stats.Data.Dash.Stamina > 0)
             {
                 dashContent.transform.parent.gameObject.SetActive(true);

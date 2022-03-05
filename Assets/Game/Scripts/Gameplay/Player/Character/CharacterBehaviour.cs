@@ -1,6 +1,5 @@
 using System;
 using Game.Scripts.Core.Animator;
-using Game.Scripts.Core.Mods;
 using Game.Scripts.Core.Mods.Components;
 using Game.Scripts.Gameplay.Entity;
 using Game.Scripts.Gameplay.Player.Character.Attack;
@@ -214,7 +213,7 @@ namespace Game.Scripts.Gameplay.Player.Character
 
         public bool CanDash()
         {
-            return Stats.Data.Dash.Type != CharacterDashType.None &&
+            return Stats.Data.Dash.Type != CharacterComponent.CharacterDashType.None &&
                    Stamina > 0 &&
                    _cooldownBetweenDash <= 0;
         }
