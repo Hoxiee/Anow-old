@@ -14,11 +14,11 @@ namespace Game.Scripts.Gameplay.Player.Character.Attack
 
         internal IEnumerable<GameObject> Targets => _targets;
         
-        internal void Attack(int damage)
+        internal void Attack(int damage, bool isCritical = false)
         {
             foreach (var target in _targets)
             {
-                target.GetComponent<IDamageable>().ApplyDamage(damage);
+                target.GetComponent<IDamageable>().ApplyDamage(damage, isCritical);
             }
         }
 

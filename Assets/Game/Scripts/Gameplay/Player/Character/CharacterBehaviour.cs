@@ -48,6 +48,9 @@ namespace Game.Scripts.Gameplay.Player.Character
         internal float DefRegenCooldown { get; private set; }
         internal int Stamina { get; private set; }
         internal float StaminaRegenCooldown { get; private set; }
+        internal float DamageModifier { get; private set; }
+        internal float Critical { get; private set; }
+        internal float CriticalChance { get; private set; }
         #endregion
 
         #region STATES
@@ -138,6 +141,8 @@ namespace Game.Scripts.Gameplay.Player.Character
             Stamina = character.Data.Dash.Stamina;
             StaminaRegenCooldown = Stats.Data.Dash.Regen;
             DefRegenCooldown = Stats.Data.DefRegen;
+            Critical = Stats.Attack.Critical;
+            CriticalChance = Stats.Attack.CriticalChance;
 
             switch (Stats.Visual.Trail)
             {
@@ -166,7 +171,7 @@ namespace Game.Scripts.Gameplay.Player.Character
             }
         }
 
-        public void ApplyDamage(int damage)
+        public void ApplyDamage(int damage, bool isCritical = false)
         {
             if (Hp <= 0) return;
             

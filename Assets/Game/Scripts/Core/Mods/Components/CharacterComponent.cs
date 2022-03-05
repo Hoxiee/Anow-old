@@ -102,6 +102,9 @@ namespace Game.Scripts.Core.Mods.Components
             #endregion
             
             #region ATTACK
+            Attack.Critical = Attack.Critical < 0.5f || Attack.Critical > 100 ? 0.5f : Attack.Critical;
+            Attack.CriticalChance = Attack.CriticalChance < 0 || Attack.CriticalChance > 1 ? 0.05f : Attack.CriticalChance;
+            
             foreach (var keyValuePair in Attack.Sequence)
             {
                 if (!Animations.ContainsKey(keyValuePair.Key.ToString().ToLower()))
@@ -173,6 +176,8 @@ namespace Game.Scripts.Core.Mods.Components
         public class CharacterAttack
         {
             public WeaponType Weapon;
+            public float Critical;
+            public float CriticalChance;
             public Dictionary<AttackNumber, AttackData> Sequence = new Dictionary<AttackNumber, AttackData>();
         }
 

@@ -1,8 +1,10 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using Game.Scripts.Core.Mods.Components;
 using Game.Scripts.Gameplay.Player.Character;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Random = System.Random;
 
 namespace Game.Scripts.Gameplay.Player.States
 {
@@ -88,7 +90,12 @@ namespace Game.Scripts.Gameplay.Player.States
         {
             if (frame + 1 == Character.Stats.Attack.Sequence[_attackSequence].Frame)
             {
-                Character.AttackBehaviour.Attack(Character.Stats.Attack.Sequence[_attackSequence].Damage);
+                var isCritical = new Random().NextDouble() < Character.CriticalChance;
+                float damage = Character.Stats.Attack.Sequence[_attackSequence].Damage;
+                
+                damage = isCritical ? damage + damage * Character.Critical : damage;
+                
+                Character.AttackBehaviour.Attack((int)damage, isCritical);
             }
         }
 

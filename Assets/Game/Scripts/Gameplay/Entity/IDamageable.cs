@@ -2,6 +2,6 @@
 {
     public interface IDamageable
     {
-        public void ApplyDamage(int damage);
+        public void ApplyDamage(int damage, bool isCritical = false);
     }
 }

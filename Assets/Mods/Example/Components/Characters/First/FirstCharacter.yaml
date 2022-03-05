@@ -29,8 +29,10 @@ data:
 # Each attack duration depends on animation frames count
 # Important for declaration
 attack:
-    weapon: Sword   # [Gauntlet, Sword, Spear, Staff, Claw]
-    sequence:       # attack[1-6] # Attacks in sequence
+    weapon: Sword           # [Gauntlet, Sword, Spear, Staff, Claw]
+    critical: 0.5           # [0.5-100] {0.5}   # Critical hit damage modifier
+    critical_chance: 0.05   # [0-1.0] {0.05}    # Critical hit chance
+    sequence:               # attack[1-6]       # Attacks in sequence
         attack1:                            # === Attack number ===
             damage: 64                      # [1-1000] {5}              # Attack power
             frame: 3                        # [1-lastFrame]             # Frame where the damage is done
