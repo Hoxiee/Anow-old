@@ -149,7 +149,7 @@ namespace Game.Scripts.UI.ModManagerUI
             }
 
             headerModNameText.text = $"{_currentModInfo.Name} " +
-                                     $"<color=#888>v{_currentModInfo.Version}</color>  " + 
+                                     $"<color=#888>v{_currentModInfo.Version}</color> " + 
                                      $"<size=30><color=#B8B8B8>ID: {_currentModInfo.Id}</color></size>";
             
             headerModAuthorText.text = string.IsNullOrEmpty(_currentModInfo.Author) == false
