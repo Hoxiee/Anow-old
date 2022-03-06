@@ -1,4 +1,5 @@
 using Game.Scripts.Gameplay.Player.Character;
+using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace Game.Scripts.Gameplay.Player.States
@@ -23,7 +24,7 @@ namespace Game.Scripts.Gameplay.Player.States
         internal override void Exit()
         {
             base.Exit();
-            
+
             Character.StopAnimation();
             
             Character.Input.actions["attack"].started -= OnAttack;
@@ -34,9 +35,11 @@ namespace Game.Scripts.Gameplay.Player.States
         internal override void Update()
         {
             base.Update();
-            
+
             if (Character.Input.actions["walk"].IsPressed())
+            {
                 StateMachine.ChangeState(Character.WalkingState);
+            }
         }
 
         private void OnAttack(InputAction.CallbackContext context)

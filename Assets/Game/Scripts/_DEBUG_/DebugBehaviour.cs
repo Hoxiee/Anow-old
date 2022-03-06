@@ -1,4 +1,6 @@
 ﻿using Game.Scripts._DEBUG_.Modules;
+using Game.Scripts.Core.Mods;
+using Game.Scripts.Gameplay.Player;
 using Game.Scripts.UI.Base;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -66,6 +68,12 @@ namespace Game.Scripts._DEBUG_
 
         private void Update()
         {
+            if (Input.GetKeyDown(KeyCode.X))
+            {
+                var playerSpawner = FindObjectOfType<PlayerSpawner>();
+                playerSpawner.SpawnPlayer().ChangeCharacter(ModLoader.Instance.ModStorage.AllCharacters[0]);
+            } // ! 
+            
             if (Input.GetKeyDown(KeyCode.Tab))
             {
                 ToggleMenu();

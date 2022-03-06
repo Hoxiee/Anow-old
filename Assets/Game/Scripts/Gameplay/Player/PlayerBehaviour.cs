@@ -18,7 +18,7 @@ namespace Game.Scripts.Gameplay.Player
         internal Action CharacterChanged;
         internal CharacterBehaviour CurrentCharacter { get; private set; }
 
-        public void Init(CameraFollowing cameraFollowing)
+        internal void Init(CameraFollowing cameraFollowing)
         {
             camera = cameraFollowing;
         }
@@ -38,7 +38,10 @@ namespace Game.Scripts.Gameplay.Player
             
             CurrentCharacter.Init(characterComponent, GetComponent<PlayerInput>());
 
-            camera.ChangeTarget(CurrentCharacter.transform);
+            if (camera != null)
+            {
+                camera.ChangeTarget(CurrentCharacter.transform);
+            }
             
             CharacterChanged?.Invoke();
         }

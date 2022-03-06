@@ -9,24 +9,24 @@ namespace Game.Scripts.Gameplay.Player
     {
         [SerializeField] private PlayerBehaviour playerPrefab;
         [SerializeField] private HUDUpdater hudPrefab;
-#pragma warning disable 108,114
-        [SerializeField] private CameraFollowing camera;
-#pragma warning restore 108,114
+        [SerializeField] private CameraFollowing cameraFollowing;
 
         public Action<PlayerBehaviour> PlayerSpawned;
 
-        public void SpawnPlayer()
+        public PlayerBehaviour SpawnPlayer()
         {
             var player = Instantiate(playerPrefab);
-            player.Init(camera);
-            
+            player.Init(cameraFollowing);
+
             var canvas = GameObject.FindGameObjectWithTag("UICanvas").GetComponent<Canvas>();
-            
+
             var hud = Instantiate(hudPrefab, Vector3.zero, Quaternion.identity, canvas.transform);
             hud.transform.SetAsFirstSibling();
             hud.Init(player);
-            
+
             PlayerSpawned?.Invoke(player);
+
+            return player;
         }
     }
 }

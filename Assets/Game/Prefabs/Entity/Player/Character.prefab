@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3822215822842728852}
   - component: {fileID: 3706993590705400251}
   - component: {fileID: 1883137571108801437}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Visual
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -107,7 +107,7 @@ GameObject:
   - component: {fileID: 5511155261900804478}
   - component: {fileID: 4688353733392749139}
   - component: {fileID: 6876264824062521868}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Interaction
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -170,7 +170,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2969790575359401092}
   - component: {fileID: 8120043976596212801}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Attack
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -217,7 +217,7 @@ GameObject:
   - component: {fileID: 8714713381477010690}
   - component: {fileID: 7209239935458576553}
   - component: {fileID: 230324256940085905}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Character
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -255,7 +255,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   character:
     Id: 
-    DataPackId: 
+    ModId: 
     IconPath: 
     Data:
       Hp: 5
@@ -270,6 +270,8 @@ MonoBehaviour:
         Regen: 3
     Attack:
       Weapon: 0
+      Critical: 0
+      CriticalChance: 0
     Obtaining:
       Method: 0
       Currency: 0
@@ -280,14 +282,13 @@ MonoBehaviour:
       PortalLevel: 1
     Visual:
       Trail: 0
+      ColorHtml: '#00000000'
       Color: {r: 1, g: 1, b: 1, a: 1}
       Width: 0.9
     Art: {fileID: 0}
     CharacterPixelHeight: 0
     CharacterHeight: 0
     ArtPath: 
-  attackPrefab: {fileID: 2860070866487869032, guid: 7ae4c59bb215bf64fbdb179cf15b8455,
-    type: 3}
   trailColorMaterial: {fileID: 2100000, guid: 3db9329223d584945b3d0ddd637789c4, type: 2}
   trailShadowPrefab: {fileID: 8467591062516488370, guid: 72b65ecbee27b0c4c8da5a4f563a01df,
     type: 3}
@@ -302,8 +303,8 @@ Rigidbody2D:
   m_BodyType: 0
   m_Simulated: 1
   m_UseFullKinematicContacts: 1
-  m_UseAutoMass: 1
-  m_Mass: 1.7853982
+  m_UseAutoMass: 0
+  m_Mass: 100
   m_LinearDrag: 0
   m_AngularDrag: 0.05
   m_GravityScale: 0

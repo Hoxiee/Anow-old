@@ -14,12 +14,16 @@ namespace Game.Scripts.Gameplay.Player.States
             
             Character.StartAnimation("die", false);
 
+            Character.Rigidbody.isKinematic = true;
+
             Character.OnResurrected += OnResurrected;
         }
         
         internal override void Exit()
         {
-            base.Enter();
+            base.Exit();
+            
+            Character.Rigidbody.isKinematic = false;
 
             Character.OnResurrected -= OnResurrected;
         }

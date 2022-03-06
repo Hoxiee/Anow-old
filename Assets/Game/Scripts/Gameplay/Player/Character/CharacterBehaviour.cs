@@ -60,7 +60,7 @@ namespace Game.Scripts.Gameplay.Player.Character
         internal State StandingState { get; private set; }
         internal State WalkingState { get; private set; }
         #endregion
-        
+
         #region PRIVATE FIELDS
         private float _cooldownBetweenDash;
         #endregion
@@ -100,6 +100,11 @@ namespace Game.Scripts.Gameplay.Player.Character
         private void Update()
         {
             _stateMachine.CurrentState.Update();
+
+            if (_stateMachine.CurrentState != WalkingState && _stateMachine.CurrentState != DashingState)
+            {
+                Rigidbody.velocity = Vector2.zero;
+            }
         }
 
         private void FixedUpdate()

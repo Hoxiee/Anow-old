@@ -1,4 +1,6 @@
-﻿using Game.Scripts.UI.Base;
+﻿using System;
+using DG.Tweening;
+using Game.Scripts.UI.Base;
 using Game.Scripts.UI.CharacterSelectorUI;
 using Game.Scripts.UI.ModManagerUI;
 using Game.Scripts.UI.SettingsUI;
@@ -11,16 +13,40 @@ namespace Game.Scripts.UI.MainMenu
 {
     public class MainMenuBehaviour : Menu
     {
-        private MenuManager _menuManager;
+        [SerializeField] private RectTransform startContent;
         
+        private MenuManager _menuManager;
+
         private void Start()
         {
             _menuManager = FindObjectOfType<MenuManager>();
+
+            startContent.anchoredPosition = new Vector2(-600, 0);
+            startContent.gameObject.SetActive(false);
         }
 
         public void Button_Start()
         {
+            if (startContent.gameObject.activeSelf == false)
+            {
+                startContent.gameObject.SetActive(true);
+                startContent.DOAnchorPos(Vector2.zero, 0.25f);
+            }
+            else
+            {
+                var tweener = startContent.DOAnchorPos(new Vector2(-600, 0), 0.25f);
+                tweener.onComplete += () => startContent.gameObject.SetActive(false);
+            }
+        }
+
+        public void Button_Start_SinglePlayer()
+        {
             _menuManager.Show<CharacterSelectorMenu>();
+        }
+
+        public void Button_Start_MultiPlayer()
+        {
+            Debug.Log("<color=red>[NOT WORK]</color> Work In Progress");
         }
 
         public void Button_Mods()

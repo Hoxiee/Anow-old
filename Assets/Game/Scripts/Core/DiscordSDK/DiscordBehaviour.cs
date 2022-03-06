@@ -28,7 +28,6 @@ namespace Game.Scripts.Core.DiscordSDK
         [Header("Discord")]
         [SerializeField] private string clientID = "931459073143103538";
 
-        private ModStorageSO _modStorage;
         private long _timeStart;
         
         private Discord.Discord _discord;
@@ -52,8 +51,6 @@ namespace Game.Scripts.Core.DiscordSDK
 
         private void Start()
         {
-            _modStorage = FindObjectOfType<ModLoader>().ModStorage;
-
             _timeStart = DateTimeOffset.Now.ToUnixTimeSeconds();
 
             OnDiscordStatusUpdated();
@@ -124,8 +121,8 @@ namespace Game.Scripts.Core.DiscordSDK
                     LargeImage = largeImage,
                     LargeText = $"Anow v{Application.version}",
                     SmallImage = smallImage,
-                    SmallText = _modStorage.Mods.Count > 0
-                        ? $"Loaded mods: {_modStorage.Mods.Count}"
+                    SmallText = ModLoader.Instance.ModStorage.Mods.Count > 0
+                        ? $"Loaded mods: {ModLoader.Instance.ModStorage.Mods.Count}"
                         : "Not loaded mods"
                 },
                 Timestamps =

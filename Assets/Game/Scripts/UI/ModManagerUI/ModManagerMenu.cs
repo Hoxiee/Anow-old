@@ -41,7 +41,6 @@ namespace Game.Scripts.UI.ModManagerUI
         [SerializeField] private Text controlEnableButton;
 
         private MenuManager _menuManager;
-        private ModStorageSO _modStorage;
         private ModInfo _currentModInfo;
 
         private void Awake()
@@ -86,10 +85,8 @@ namespace Game.Scripts.UI.ModManagerUI
         public override void Show()
         {
             base.Show();
-            
-            _modStorage ??= FindObjectOfType<ModLoader>().ModStorage;
 
-            if (_modStorage != null && _modStorage.Mods.Count > 0)
+            if (ModLoader.Instance != null && ModLoader.Instance.ModStorage.Mods.Count > 0)
             {
                 sectionLoadedMods.gameObject.SetActive(true);
                 sectionNoLoadedMods.gameObject.SetActive(false);

@@ -24,7 +24,6 @@ namespace Game.Scripts.UI.CharacterSelectorUI
         [SerializeField] private Text characterWeaponDataText;
         [SerializeField] private Text characterDescriptionText;
 
-        private ModStorageSO _modStorage;
         private CharacterComponent _character;
         private PlayerSpawner _playerSpawner;
         private EventSystem _eventSystem;
@@ -32,7 +31,6 @@ namespace Game.Scripts.UI.CharacterSelectorUI
 
         private void Awake()
         {
-            _modStorage ??= FindObjectOfType<ModLoader>().ModStorage;
             _playerSpawner ??= FindObjectOfType<PlayerSpawner>();
             _player ??= FindObjectOfType<PlayerBehaviour>();
             _eventSystem ??= EventSystem.current;
@@ -75,16 +73,15 @@ namespace Game.Scripts.UI.CharacterSelectorUI
                 return;
             }
             
-            _playerSpawner.SpawnPlayer();
-            _player = FindObjectOfType<PlayerBehaviour>();
+            _player = _playerSpawner.SpawnPlayer();
             _player.ChangeCharacter(_character);
         }
 
         private void InstantiateCharacterCards()
         {
-            if (_modStorage.AllCharacters.Count == 0) return;
+            if (ModLoader.Instance.ModStorage.AllCharacters.Count == 0) return;
 
-            foreach (var character in _modStorage.AllCharacters.OrderBy(ch => ch.Id).ToList())
+            foreach (var character in ModLoader.Instance.ModStorage.AllCharacters.OrderBy(ch => ch.Id).ToList())
             {
                 Instantiate(characterCardPrefab, contentGroup.transform).Init(character);
             }

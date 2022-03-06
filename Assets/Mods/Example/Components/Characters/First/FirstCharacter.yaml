@@ -34,7 +34,7 @@ attack:
     critical_chance: 0.05   # [0-1.0] {0.05}    # Critical hit chance
     sequence:               # attack[1-6]       # Attacks in sequence
         attack1:                            # === Attack number ===
-            damage: 64                      # [1-1000] {5}              # Attack power
+            damage: 5                       # [1-1000] {5}              # Attack power
             frame: 3                        # [1-lastFrame]             # Frame where the damage is done
             triggers:                       # [1-10]                    # Trigger's list
                 - shape: Cube               # [Cube, Capsule] {Cube}    # Trigger shape
@@ -47,7 +47,7 @@ attack:
                   rotation: 0               # [0-360]                   # Trigger rotation
 
         attack2:                            # === Attack number ===
-            damage: 128                     # [1-1000] {5}              # Attack power
+            damage: 4                       # [1-1000] {5}              # Attack power
             frame: 4                        # [1-lastFrame]             # Frame where the damage is done
             triggers:                       # [1-10]                    # Trigger's list
                 - shape: Capsule            # [Cube, Capsule] {Cube}    # Trigger shape
@@ -56,7 +56,7 @@ attack:
                   rotation: 0               # [0-360]                   # Trigger rotation
 
         attack3:                            # === Attack number ===
-            damage: 256                     # [1-1000] {5}              # Attack power
+            damage: 7                       # [1-1000] {5}              # Attack power
             frame: 3                        # [1-lastFrame]             # Frame where the damage is done
             triggers:                       # [1-10]                    # Trigger's list
                 - shape: Cube               # [Cube, Capsule] {Cube}    # Trigger shape
