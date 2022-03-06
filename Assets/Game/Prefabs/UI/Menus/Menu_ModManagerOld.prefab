@@ -1019,7 +1019,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   contentGroup: {fileID: 5412306790955247663}
-  cardPrefab: {fileID: 634434137810666838, guid: ed137abf386fb60498335f363f851e2f,
+  cardObsoletePrefab: {fileID: 634434137810666838, guid: ed137abf386fb60498335f363f851e2f,
     type: 3}
   headerText: {fileID: 5412306789749504348}
   infoText: {fileID: 5412306791418606925}
