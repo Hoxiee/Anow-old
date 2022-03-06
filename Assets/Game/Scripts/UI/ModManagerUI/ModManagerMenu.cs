@@ -29,8 +29,11 @@ namespace Game.Scripts.UI.ModManagerUI
         [SerializeField] private Text descriptionText;
         [SerializeField] private Text componentsText;
         [SerializeField] private RectTransform sectionDescription;
+        [Space]
         [SerializeField] private RectTransform sectionThumbnails;
         [SerializeField] private Image thumbnailPrefab;
+        [SerializeField] private RectTransform thumbnailView;
+        [SerializeField] private Image thumbnailImage;
         [Space]
         [SerializeField] private RectTransform controlLayout;
         [SerializeField] private Button descriptionButton;
@@ -65,6 +68,8 @@ namespace Game.Scripts.UI.ModManagerUI
 
         private void Update()
         {
+            if (thumbnailView.gameObject.activeSelf) return;
+
             if (_currentModInfo != null && Input.GetKeyDown(KeyCode.C))
             {
                 if (descriptionButton.transform.parent.gameObject.activeSelf)
@@ -116,6 +121,12 @@ namespace Game.Scripts.UI.ModManagerUI
             }
         }
 
+        public void OpenThumbnailView(Sprite sprite)
+        {
+            thumbnailView.gameObject.SetActive(true);
+            thumbnailImage.sprite = sprite;
+        }
+
         public void Button_Back()
         {
             _menuManager.ShowLast();
@@ -145,6 +156,7 @@ namespace Game.Scripts.UI.ModManagerUI
                 {
                     var imageObject = Instantiate(thumbnailPrefab, sectionThumbnails.GetComponent<ScrollRect>().content);
                     imageObject.sprite = image;
+                    imageObject.GetComponent<Button>().onClick.AddListener(() => OpenThumbnailView(imageObject.sprite));
                 }
             }
 
