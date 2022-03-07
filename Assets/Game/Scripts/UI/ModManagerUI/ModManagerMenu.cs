@@ -40,7 +40,6 @@ namespace Game.Scripts.UI.ModManagerUI
         [SerializeField] private Button componentsButton;
         [SerializeField] private Text controlEnableButton;
 
-        private MenuManager _menuManager;
         private ModInfo _currentModInfo;
 
         private void Awake()
@@ -50,8 +49,6 @@ namespace Game.Scripts.UI.ModManagerUI
 
         private void Start()
         {
-            _menuManager = FindObjectOfType<MenuManager>();
-
             LayoutRebuilder.ForceRebuildLayoutImmediate(controlLayout);
             
             DestroyModTabs();
@@ -126,7 +123,7 @@ namespace Game.Scripts.UI.ModManagerUI
 
         public void Button_Back()
         {
-            _menuManager.ShowLast();
+            FindObjectOfType<MenuManager>()?.ShowLast();
         }
         
         public void Button_Control_Enable()

@@ -77,8 +77,7 @@ namespace Game.Scripts._DEBUG_.Modules
                 var menuButton = Instantiate(menuButtonPrefab, menuContent.transform);
                 menuButton.gameObject.SetActive(true);
                 menuButton.GetComponentInChildren<Text>().text = Regex
-                    .Replace(menu.GetType().Name, @"([A-Z])", @" $1")
-                    .Replace("Behaviour", "");
+                    .Replace(menu.GetType().Name, @"([A-Z])", @" $1");
                 
                 menuButton.onClick.AddListener(() =>
                 {

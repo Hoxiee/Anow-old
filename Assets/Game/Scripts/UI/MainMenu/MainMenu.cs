@@ -2,6 +2,7 @@
 using DG.Tweening;
 using Game.Scripts.UI.Base;
 using Game.Scripts.UI.CharacterSelectorUI;
+using Game.Scripts.UI.LobbyUI;
 using Game.Scripts.UI.ModManagerUI;
 using Game.Scripts.UI.SettingsUI;
 using UnityEditor;
@@ -11,7 +12,7 @@ using Menu = Game.Scripts.UI.Base.Menu;
 
 namespace Game.Scripts.UI.MainMenu
 {
-    public class MainMenuBehaviour : Menu
+    public class MainMenu : Menu
     {
         [SerializeField] private RectTransform startContent;
         
@@ -21,7 +22,12 @@ namespace Game.Scripts.UI.MainMenu
         {
             _menuManager = FindObjectOfType<MenuManager>();
 
-            startContent.anchoredPosition = new Vector2(-600, 0);
+            OnDisable();
+        }
+
+        private void OnDisable()
+        {
+            startContent.anchoredPosition = new Vector2(-384, 0);
             startContent.gameObject.SetActive(false);
         }
 
@@ -34,7 +40,7 @@ namespace Game.Scripts.UI.MainMenu
             }
             else
             {
-                var tweener = startContent.DOAnchorPos(new Vector2(-600, 0), 0.25f);
+                var tweener = startContent.DOAnchorPos(new Vector2(-384, 0), 0.25f);
                 tweener.onComplete += () => startContent.gameObject.SetActive(false);
             }
         }
@@ -46,7 +52,7 @@ namespace Game.Scripts.UI.MainMenu
 
         public void Button_Start_MultiPlayer()
         {
-            Debug.Log("<color=red>[NOT WORK]</color> Work In Progress");
+            _menuManager.Show<LobbyMenu>();
         }
 
         public void Button_Mods()

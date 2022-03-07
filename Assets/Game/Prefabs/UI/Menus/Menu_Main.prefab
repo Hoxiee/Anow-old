@@ -86,6 +86,7 @@ GameObject:
   - component: {fileID: 4911255175600853081}
   - component: {fileID: 3979922040346786444}
   - component: {fileID: 6806184923590955183}
+  - component: {fileID: 3992356271978616634}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -142,10 +143,10 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: 3d2dc0cbd11df814e80b8087c5d625cf, type: 3}
-    m_FontSize: 50
+    m_FontSize: 40
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 5
+    m_MinSize: 4
     m_MaxSize: 50
     m_Alignment: 4
     m_AlignByGeometry: 0
@@ -154,6 +155,20 @@ MonoBehaviour:
     m_VerticalOverflow: 0
     m_LineSpacing: 1
   m_Text: Singleplayer
+--- !u!114 &3992356271978616634
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1149215709013391385}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7e8f8b77b44475190eea20030280655, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: Menu_Main:SinglePlayer
+  textType: 0
 --- !u!1 &1450366179146067034
 GameObject:
   m_ObjectHideFlags: 0
@@ -472,7 +487,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: b332ae64a70986d4aa734fb398f98f68, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 83e562792e506574fa6b5a5dd53343f2, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -737,6 +752,7 @@ GameObject:
   - component: {fileID: 30095902768943829}
   - component: {fileID: 2503178272860508923}
   - component: {fileID: 2598289933733703363}
+  - component: {fileID: 3951452829976513536}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -793,10 +809,10 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 12800000, guid: 3d2dc0cbd11df814e80b8087c5d625cf, type: 3}
-    m_FontSize: 50
+    m_FontSize: 40
     m_FontStyle: 0
     m_BestFit: 0
-    m_MinSize: 5
+    m_MinSize: 4
     m_MaxSize: 50
     m_Alignment: 4
     m_AlignByGeometry: 0
@@ -805,6 +821,20 @@ MonoBehaviour:
     m_VerticalOverflow: 0
     m_LineSpacing: 1
   m_Text: Create lobby
+--- !u!114 &3951452829976513536
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2196250304774179574}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7e8f8b77b44475190eea20030280655, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: Menu_Main:CreateLobby
+  textType: 0
 --- !u!1 &2247604877619278164
 GameObject:
   m_ObjectHideFlags: 0
@@ -2228,7 +2258,7 @@ RectTransform:
   m_AnchorMin: {x: 1, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
   m_AnchoredPosition: {x: 16, y: 0}
-  m_SizeDelta: {x: 576, y: 164}
+  m_SizeDelta: {x: 384, y: 128}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &6629834764520439906
 MonoBehaviour:

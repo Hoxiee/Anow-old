@@ -86,3 +86,9 @@ MonoBehaviour:
     value: "\u0410\u0412\u0422\u041E\u0420"
   - key: Editor:Page_General_Field_AuthorLink
     value: "\u0421\u0421\u042B\u041B\u041A\u0410 \u041D\u0410 \u0410\u0412\u0422\u041E\u0420\u0410"
+  - key: Menu_Lobby:MenuName
+    value: "\u041B\u041E\u0411\u0411\u0418"
+  - key: Menu_Main:SinglePlayer
+    value: "\u041E\u0434\u0438\u043D\u043E\u0447\u043D\u0430\u044F \u0438\u0433\u0440\u0430"
+  - key: Menu_Main:CreateLobby
+    value: "\u0421\u043E\u0437\u0434\u0430\u0442\u044C \u043B\u043E\u0431\u0431\u0438"

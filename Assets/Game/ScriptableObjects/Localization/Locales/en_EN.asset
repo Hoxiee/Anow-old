@@ -86,3 +86,9 @@ MonoBehaviour:
     value: AUTHOR
   - key: Editor:Page_General_Field_AuthorLink
     value: AUTHOR LINK
+  - key: Menu_Lobby:MenuName
+    value: LOBBY
+  - key: Menu_Main:SinglePlayer
+    value: Singleplayer
+  - key: Menu_Main:CreateLobby
+    value: Create lobby
