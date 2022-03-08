@@ -10,17 +10,32 @@ namespace Game.Scripts.Gameplay.Player
     [RequireComponent(typeof(PlayerInput))]
     public class PlayerBehaviour : MonoBehaviour
     {
-        [SerializeField] private CharacterBehaviour characterPrefab;
+        [Header("General")]
+        [SerializeField] private long id;
 #pragma warning disable 108,114
-        [SerializeField] private CameraFollowing camera;
+        [SerializeField] private string name;
 #pragma warning restore 108,114
-
+        
+        [Header("Components")]
+        [SerializeField] private CharacterBehaviour characterPrefab;
+        
         internal Action CharacterChanged;
         internal CharacterBehaviour CurrentCharacter { get; private set; }
 
-        internal void Init(CameraFollowing cameraFollowing)
+        public long Id => id;
+        public string Name => name;
+
+        private CameraFollowing _cameraFollowing;
+
+        internal void SetPlayerData(long newId, string newName)
         {
-            camera = cameraFollowing;
+            id = newId;
+            name = newName;
+        }
+
+        internal void SetCameraFollowing(CameraFollowing cameraFollowing)
+        {
+            _cameraFollowing = cameraFollowing;
         }
 
         internal void ChangeCharacter(CharacterComponent characterComponent)
@@ -36,11 +51,12 @@ namespace Game.Scripts.Gameplay.Player
                 CurrentCharacter.transform.SetParent(transform);
             }
             
-            CurrentCharacter.Init(characterComponent, GetComponent<PlayerInput>());
+            CurrentCharacter.Init(characterComponent);
+            CurrentCharacter.SetInput(GetComponent<PlayerInput>());
 
-            if (camera != null)
+            if (_cameraFollowing != null)
             {
-                camera.ChangeTarget(CurrentCharacter.transform);
+                _cameraFollowing.ChangeTarget(CurrentCharacter.transform);
             }
             
             CharacterChanged?.Invoke();

@@ -36,9 +36,7 @@ namespace Game.Scripts._DEBUG_
             {
                 Destroy(gameObject);
             }
-            
-            MenuManager = FindObjectOfType<MenuManager>();
-            
+
             moduleCharacter.Init(this, debugConsole);
             moduleManagers.Init(this, debugConsole, true);
 
@@ -112,8 +110,8 @@ namespace Game.Scripts._DEBUG_
         private void ToggleMenu()
         {
             debugMenu.gameObject.SetActive(!debugMenu.gameObject.activeSelf);
-
-            if (debugConsole != null) debugConsole.ToggleConsole(debugMenu.gameObject.activeSelf);
+            
+            moduleCharacter.ModuleReload();
 
             if (moduleCharacter.CharacterExists() == false) return;
 
@@ -154,6 +152,11 @@ namespace Game.Scripts._DEBUG_
 
         private void OnSceneChanged(Scene scene, LoadSceneMode loadSceneMode)
         {
+            if (debugConsole != null && debugConsole.Logging)
+            {
+                Debug.Log($"<color=#FFF666>Scene changed</color> => <color=lime>\"{scene.name}\"</color>");
+            }
+            
             MenuManager = FindObjectOfType<MenuManager>();
             
             moduleCharacter.ModuleReload();

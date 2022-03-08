@@ -13,16 +13,30 @@ namespace Game.Scripts.Gameplay.Player
 
         public Action<PlayerBehaviour> PlayerSpawned;
 
+        public PlayerBehaviour LocalPlayer { get; private set; }
+
         public PlayerBehaviour SpawnPlayer()
         {
-            var player = Instantiate(playerPrefab);
-            player.Init(cameraFollowing);
+            PlayerBehaviour player;
+            
+            if (LocalPlayer == null)
+            {
+                player = Instantiate(playerPrefab);
 
-            var canvas = GameObject.FindGameObjectWithTag("UICanvas").GetComponent<Canvas>();
+                player.SetCameraFollowing(cameraFollowing);
 
-            var hud = Instantiate(hudPrefab, Vector3.zero, Quaternion.identity, canvas.transform);
-            hud.transform.SetAsFirstSibling();
-            hud.Init(player);
+                var canvas = GameObject.FindGameObjectWithTag("UICanvas").GetComponent<Canvas>();
+
+                var hud = Instantiate(hudPrefab, Vector3.zero, Quaternion.identity, canvas.transform);
+                hud.transform.SetAsFirstSibling();
+                hud.Init(player);
+
+                LocalPlayer = player;
+            }
+            else
+            {
+                player = Instantiate(playerPrefab);
+            }
 
             PlayerSpawned?.Invoke(player);
 

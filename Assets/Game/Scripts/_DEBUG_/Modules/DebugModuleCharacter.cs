@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using Game.Scripts.Core.Mods;
 using Game.Scripts.Core.Mods.Components;
 using Game.Scripts.Gameplay.Camera;
@@ -21,10 +23,14 @@ namespace Game.Scripts._DEBUG_.Modules
         
         [Header("State label")]
         [SerializeField] private Text stateLabelText;
-        
+
+        [Header("Camera config")]
+        [SerializeField] private Dropdown cameraTargetDropdown;
+
         private CameraFollowing _cameraFollowing;
         private PlayerSpawner _playerSpawner;
         private PlayerBehaviour _player;
+        private List<PlayerBehaviour> _players;
 
         public override void Enable()
         {
@@ -51,32 +57,23 @@ namespace Game.Scripts._DEBUG_.Modules
             ModuleReload();
         }
 
-        private void OnDestroy()
+        private void OnEnable()
         {
-            if (_playerSpawner != null)
-            {
-                _playerSpawner.PlayerSpawned -= OnPlayerSpawned;
-            }
+            OnUpdateCameraTargetDropdown();
         }
 
         public override void ModuleReload()
         {
-            _player = null;
             _playerSpawner = FindObjectOfType<PlayerSpawner>();
             _cameraFollowing = FindObjectOfType<CameraFollowing>();
 
-            if (_playerSpawner != null && _cameraFollowing != null)
+            if (_playerSpawner != null && _playerSpawner.LocalPlayer != null && _cameraFollowing != null)
             {
-                _playerSpawner.PlayerSpawned += OnPlayerSpawned;
+                _player = _playerSpawner.LocalPlayer;
             }
             else
             {
-                _player = FindObjectOfType<PlayerBehaviour>();
-
-                if (_player == null)
-                {
-                    Disable();
-                }
+                Disable();
             }
         }
 
@@ -142,6 +139,11 @@ namespace Game.Scripts._DEBUG_.Modules
             _player.CurrentCharacter.Input.ActivateInput();
         }
 
+        public void ChangeCameraTargetById(int id)
+        {
+            _cameraFollowing.ChangeTarget(_players[id].CurrentCharacter.transform);
+        }
+
         public void Button_Heal()
         {
             if (_player.CurrentCharacter.Hp >= _player.CurrentCharacter.Stats.Data.Hp &&
@@ -202,9 +204,18 @@ namespace Game.Scripts._DEBUG_.Modules
             _cameraFollowing.ChangeZoom(value);
         }
 
-        private void OnPlayerSpawned(PlayerBehaviour player)
+        public void OnCameraFollowingChanged(bool value)
         {
-            _player = player;
+            _cameraFollowing.ChangeFollow(value);
+        }
+
+        public void OnUpdateCameraTargetDropdown()
+        {
+            _players = FindObjectsOfType<PlayerBehaviour>().ToList();
+
+            cameraTargetDropdown.ClearOptions();
+            cameraTargetDropdown.AddOptions(_players.Select(p => p.Name).ToList());
+            cameraTargetDropdown.RefreshShownValue();
         }
     }
 }

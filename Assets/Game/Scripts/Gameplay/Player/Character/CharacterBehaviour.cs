@@ -135,10 +135,9 @@ namespace Game.Scripts.Gameplay.Player.Character
                 _cooldownBetweenDash -= Time.fixedDeltaTime;
         }
 
-        public void Init(CharacterComponent component, PlayerInput input = null)
+        public void Init(CharacterComponent component)
         {
             character = component;
-            Input = input;
 
             Hp = character.Data.Hp;
             Def = character.Data.Def;
@@ -173,6 +172,11 @@ namespace Game.Scripts.Gameplay.Player.Character
                 default:
                     throw new ArgumentOutOfRangeException();
             }
+        }
+
+        public void SetInput(PlayerInput input)
+        {
+            Input = input;
         }
 
         public void ApplyDamage(int damage, bool isCritical = false)

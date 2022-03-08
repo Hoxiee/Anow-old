@@ -34,7 +34,25 @@ namespace Game.Scripts.Gameplay.Camera
 
         private void LateUpdate()
         {
-            if (isFollow) Follow();
+            if (isFollow)
+            {
+                Follow();
+            }
+        }
+
+        internal void ChangeZoom(float value)
+        {
+            Camera.DOOrthoSize(value, 0.5f);
+        }
+
+        internal void ChangeFollow(bool value)
+        {
+            isFollow = value;
+        }
+
+        internal void ChangeTarget(Transform newTarget)
+        {
+            target = newTarget;
         }
 
         private void Follow()
@@ -44,16 +62,6 @@ namespace Game.Scripts.Gameplay.Camera
                 target.position + offset,
                 ref _velocity,
                 smoothTime);
-        }
-
-        internal void ChangeZoom(float newValue)
-        {
-            Camera.DOOrthoSize(newValue, 0.5f);
-        }
-
-        internal void ChangeTarget(Transform newTarget)
-        {
-            target = newTarget;
         }
     }
 }
