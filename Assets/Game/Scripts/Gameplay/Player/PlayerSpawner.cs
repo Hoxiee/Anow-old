@@ -30,12 +30,16 @@ namespace Game.Scripts.Gameplay.Player
                 var hud = Instantiate(hudPrefab, Vector3.zero, Quaternion.identity, canvas.transform);
                 hud.transform.SetAsFirstSibling();
                 hud.Init(player);
+                
+                player.SetRandomPlayerData(); // TEMP
 
                 LocalPlayer = player;
             }
             else
             {
                 player = Instantiate(playerPrefab);
+                
+                player.SetRandomPlayerData(); // TEMP
             }
 
             PlayerSpawned?.Invoke(player);

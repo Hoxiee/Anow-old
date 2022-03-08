@@ -213,9 +213,20 @@ namespace Game.Scripts._DEBUG_.Modules
         {
             _players = FindObjectsOfType<PlayerBehaviour>().ToList();
 
+            var cachedTarget = cameraTargetDropdown.options.Count > 0 
+                ? cameraTargetDropdown.options[cameraTargetDropdown.value].text
+                : string.Empty;
+            
             cameraTargetDropdown.ClearOptions();
-            cameraTargetDropdown.AddOptions(_players.Select(p => p.Name).ToList());
-            cameraTargetDropdown.RefreshShownValue();
+            cameraTargetDropdown.AddOptions(_players.Select(p => p.GetFullName()).ToList());
+
+            for (var i = 0; i < cameraTargetDropdown.options.Count; i++)
+            {
+                if (cameraTargetDropdown.options[i].text == cachedTarget)
+                {
+                    cameraTargetDropdown.SetValueWithoutNotify(i);
+                }
+            }
         }
     }
 }

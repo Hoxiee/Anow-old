@@ -33,9 +33,20 @@ namespace Game.Scripts.Gameplay.Player
             name = newName;
         }
 
+        internal void SetRandomPlayerData()
+        {
+            var rndId = new System.Random().Next(100000, 999999);
+            SetPlayerData(rndId, "Player");
+        }
+
         internal void SetCameraFollowing(CameraFollowing cameraFollowing)
         {
             _cameraFollowing = cameraFollowing;
+        }
+
+        internal string GetFullName()
+        {
+            return $"{name}-{id}";
         }
 
         internal void ChangeCharacter(CharacterComponent characterComponent)

@@ -46,9 +46,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 30141c7f2d03192409735b72720308cd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  id: 0
+  name: 
   characterPrefab: {fileID: 8714713381477010690, guid: 315a7f6856826f84791dd2b4392b19a9,
     type: 3}
-  camera: {fileID: 0}
 --- !u!114 &6907038608666075254
 MonoBehaviour:
   m_ObjectHideFlags: 0
