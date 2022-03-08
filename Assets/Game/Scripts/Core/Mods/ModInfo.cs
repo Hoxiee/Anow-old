@@ -75,7 +75,7 @@ namespace Game.Scripts.Core.Mods
                 {
                     foreach (var image in images)
                     {
-                        Images.Add(SpriteLoader.TryLoadSprite(image));
+                        Images.Add(SpriteLoader.TryLoadSprite(image, FilterMode.Bilinear));
                     }
                 }
             }
