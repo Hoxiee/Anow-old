@@ -1,4 +1,5 @@
-﻿using System.IO;
+﻿using System;
+using System.IO;
 using Game.Scripts.Core.Settings;
 using Game.Scripts.Core.Tools;
 using UnityEngine;
@@ -22,7 +23,8 @@ namespace Game.Scripts.Core.Mods
             }
             else
             {
-                Destroy(this);
+                Destroy(gameObject);
+                return;
             }
         }
 
