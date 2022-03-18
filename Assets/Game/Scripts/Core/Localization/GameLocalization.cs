@@ -58,8 +58,6 @@ namespace Game.Scripts.Core.Localization
                 ? Languages.Find(lang => lang.Name == GameConfig.Settings.Language)
                 : Languages.Find(lang => lang.Name == "English");
 
-            Debug.LogWarning(language.Name);
-
             if (language.Keys.Count == 0)
             {
                 language.LoadKeys();
