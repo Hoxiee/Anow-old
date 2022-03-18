@@ -63,10 +63,10 @@ namespace Game.Scripts.UI.SettingsUI
             {
                 if (GameLocalization.Instance.Languages != null && GameLocalization.Instance.Languages.Count > 0)
                 {
-                    languages.AddOptions(GameLocalization.GetAvailableLanguages());
+                    languages.AddOptions(GameLocalization.GetAvailableLanguageNames());
 
                     languages.value = GameLocalization.Instance.Languages
-                        .FindIndex(locale => locale == GameLocalization.Instance.CurrentLanguage);
+                        .FindIndex(locale => locale.Name == GameLocalization.Instance.CurrentLanguage.Name);
                 }
                 
 
@@ -97,7 +97,7 @@ namespace Game.Scripts.UI.SettingsUI
 
             private void SetLanguageById(int id)
             {
-                GameConfig.Settings.SetLanguage(GameLocalization.Instance.Languages[id].LanguageName);
+                GameConfig.Settings.SetLanguage(GameLocalization.Instance.Languages[id].Name);
             }
         }
 

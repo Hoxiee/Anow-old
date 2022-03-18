@@ -4,7 +4,7 @@ using UnityEngine;
 namespace Game.Scripts.Core.Localization
 {
     [CreateAssetMenu(menuName = "Anow/Localization/Locale", fileName = "Locale", order = 0)]
-    public class LocaleSO : ScriptableObject
+    public class LocaleSOs : ScriptableObject
     {
         [SerializeField] private string languageName;
         [SerializeField] private List<LocaleItem> keys;

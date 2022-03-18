@@ -43,6 +43,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 83cb2afe32d84177bbf447dfb7a3fe0d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  languages:
-  - {fileID: 11400000, guid: 4a32a9c7bf5fa9d4d84e54259302470f, type: 2}
-  - {fileID: 11400000, guid: 7fb3fe1494336e740a759a9a8e073352, type: 2}
+  languages: []

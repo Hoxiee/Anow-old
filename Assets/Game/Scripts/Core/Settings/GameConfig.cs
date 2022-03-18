@@ -1,5 +1,6 @@
 ﻿using System;
 using System.IO;
+using Game.Scripts.Core.Localization;
 using UnityEngine;
 
 namespace Game.Scripts.Core.Settings
@@ -11,6 +12,13 @@ namespace Game.Scripts.Core.Settings
         internal static float DefaultDashingTime => 0.2f;
         internal static float DefaultAnimationFramerate => 8f;
         #endregion
+
+        static GameConfig()
+        {
+            Settings.SetLanguage(PlayerPrefs.GetString("Settings.Language"));
+            Settings.SetDiscordRichPresence(PlayerPrefs.GetInt("Settings.DiscordRP") != 0);
+            Settings.SetFPSCounter(PlayerPrefs.GetInt("Settings.FPSCounter") != 0);
+        }
 
         internal static class Settings
         {
@@ -36,7 +44,13 @@ namespace Game.Scripts.Core.Settings
 
             internal static void SetLanguage(string lang)
             {
-                Language = lang;
+                lang = GameLocalization.Instance.Languages.Find(language => language.Name == lang).Name;
+
+                Language = string.IsNullOrEmpty(lang)
+                    ? "English"
+                    : lang;
+                
+                PlayerPrefs.SetString("Settings.Language", Language);
                 
                 LanguageUpdated?.Invoke();
             }
@@ -45,6 +59,8 @@ namespace Game.Scripts.Core.Settings
             {
                 DiscordRichPresence = enabled;
 
+                PlayerPrefs.SetInt("Settings.DiscordRP", DiscordRichPresence ? 1 : 0);
+                
                 DiscordRPUpdated?.Invoke();
             }
 
@@ -52,6 +68,8 @@ namespace Game.Scripts.Core.Settings
             {
                 FPSEnabled = enabled;
 
+                PlayerPrefs.SetInt("Settings.FPSCounter", FPSEnabled ? 1 : 0);
+                
                 FPSCounterUpdated?.Invoke();
             }
         }

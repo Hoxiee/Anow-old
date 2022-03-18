@@ -382,7 +382,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7e8f8b77b44475190eea20030280655, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  key: Menu_Settings:Tab_Control
+  key: menu.settings.tab.control
+  textType: 2
 --- !u!1 &202910619313124398
 GameObject:
   m_ObjectHideFlags: 0
@@ -825,7 +826,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7e8f8b77b44475190eea20030280655, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  key: Menu_Settings:Field_Header_Game
+  key: menu.settings.header.game
+  textType: 2
 --- !u!1 &417830431178908266
 GameObject:
   m_ObjectHideFlags: 0
@@ -918,7 +920,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7e8f8b77b44475190eea20030280655, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  key: Menu_Settings:Field_Language
+  key: menu.settings.setting.language
+  textType: 0
 --- !u!1 &522832438894554258
 GameObject:
   m_ObjectHideFlags: 0
@@ -1176,7 +1179,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7e8f8b77b44475190eea20030280655, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  key: Menu_Settings:Tab_Sound
+  key: menu.settings.tab.sound
+  textType: 2
 --- !u!1 &804863680536684845
 GameObject:
   m_ObjectHideFlags: 0
@@ -1717,7 +1721,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7e8f8b77b44475190eea20030280655, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  key: Menu_Settings:Field_Header_Sounds
+  key: menu.settings.header.sounds
+  textType: 2
 --- !u!1 &1315004973148383434
 GameObject:
   m_ObjectHideFlags: 0
@@ -2007,7 +2012,7 @@ GameObject:
   - component: {fileID: 1235746386431421984}
   - component: {fileID: 4907695309898380771}
   m_Layer: 5
-  m_Name: Field_FPSCounter
+  m_Name: Setting_FPSCounter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2164,7 +2169,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7e8f8b77b44475190eea20030280655, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  key: Menu_Settings:Tab_Game
+  key: menu.settings.tab.game
+  textType: 2
 --- !u!1 &1671759499753908685
 GameObject:
   m_ObjectHideFlags: 0
@@ -2289,7 +2295,7 @@ GameObject:
   - component: {fileID: 7412407911125150696}
   - component: {fileID: 4994186494635153048}
   m_Layer: 5
-  m_Name: Field_Language
+  m_Name: Setting_Language
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3445,7 +3451,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7e8f8b77b44475190eea20030280655, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  key: Menu_Settings:Tab_Video
+  key: menu.settings.tab.video
+  textType: 2
 --- !u!1 &2843290673175719481
 GameObject:
   m_ObjectHideFlags: 0
@@ -3518,7 +3525,7 @@ GameObject:
   - component: {fileID: 1254183382359863319}
   - component: {fileID: 417532584677509226}
   m_Layer: 5
-  m_Name: Field_Resolution
+  m_Name: Setting_Resolution
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4087,7 +4094,7 @@ GameObject:
   - component: {fileID: 4004229123469271608}
   - component: {fileID: 791200593144584427}
   m_Layer: 5
-  m_Name: Field_DiscordRP
+  m_Name: Setting_DiscordRP
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4762,7 +4769,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7e8f8b77b44475190eea20030280655, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  key: Menu_Settings:Video_Field_DisplayMode
+  key: menu.settings.setting.display_mode
+  textType: 0
 --- !u!1 &4199746186656883416
 GameObject:
   m_ObjectHideFlags: 0
@@ -5416,7 +5424,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7e8f8b77b44475190eea20030280655, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  key: Menu_Settings:Video_Field_Resolution
+  key: menu.settings.setting.resolution
+  textType: 0
 --- !u!1 &4639487762219991639
 GameObject:
   m_ObjectHideFlags: 0
@@ -6241,7 +6250,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7e8f8b77b44475190eea20030280655, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  key: Menu_Settings:Field_Header_Quality
+  key: menu.settings.header.quality
+  textType: 2
 --- !u!1 &5723656938185871893
 GameObject:
   m_ObjectHideFlags: 0
@@ -6334,7 +6344,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7e8f8b77b44475190eea20030280655, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  key: Menu_Settings:Field_Header_Display
+  key: menu.settings.header.display
+  textType: 2
 --- !u!1 &5774705861414938335
 GameObject:
   m_ObjectHideFlags: 0
@@ -6752,7 +6763,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7e8f8b77b44475190eea20030280655, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  key: Menu_Settings:Field_Header_Online
+  key: menu.settings.header.online
+  textType: 2
 --- !u!1 &5969329272130939076
 GameObject:
   m_ObjectHideFlags: 0
@@ -6876,7 +6888,7 @@ GameObject:
   - component: {fileID: 7585312349306794368}
   - component: {fileID: 2534969197711292626}
   m_Layer: 5
-  m_Name: Field_DisplayMode
+  m_Name: Setting_DisplayMode
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7579,7 +7591,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7e8f8b77b44475190eea20030280655, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  key: Menu_Settings:Tab_Mods
+  key: menu.settings.tab.mods
+  textType: 2
 --- !u!1 &6685420461840401266
 GameObject:
   m_ObjectHideFlags: 0
@@ -8453,7 +8466,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7e8f8b77b44475190eea20030280655, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  key: Menu_Settings:Field_Header_Mods
+  key: menu.settings.header.mods
+  textType: 2
 --- !u!1 &8306581288772286057
 GameObject:
   m_ObjectHideFlags: 0
@@ -8465,6 +8479,7 @@ GameObject:
   - component: {fileID: 2404392193873776471}
   - component: {fileID: 6642370121234516860}
   - component: {fileID: 7474288717507973483}
+  - component: {fileID: 764952231272262187}
   m_Layer: 5
   m_Name: Label_DiscordRP
   m_TagString: Untagged
@@ -8533,6 +8548,20 @@ MonoBehaviour:
     m_VerticalOverflow: 0
     m_LineSpacing: 1
   m_Text: Discord Rich Presence
+--- !u!114 &764952231272262187
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8306581288772286057}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7e8f8b77b44475190eea20030280655, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  key: menu.settings.setting.discordRP
+  textType: 0
 --- !u!1 &8452667406164848132
 GameObject:
   m_ObjectHideFlags: 0
@@ -8773,7 +8802,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7e8f8b77b44475190eea20030280655, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  key: Menu_Settings:Field_Header_Movement
+  key: menu.settings.header.movement
+  textType: 2
 --- !u!1 &8657793604969200728
 GameObject:
   m_ObjectHideFlags: 0
@@ -9258,4 +9288,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7e8f8b77b44475190eea20030280655, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  key: Menu_Settings:Field_FPSCounter
+  key: menu.settings.setting.fps_counter
+  textType: 0

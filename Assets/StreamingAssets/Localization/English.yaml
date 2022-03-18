@@ -1,0 +1,26 @@
+base.enable: Enable
+base.disable: Disable
+base.back: Back
+base.unknown: Unknown
+
+# Menus
+menu.settings.tab.game: GAME
+menu.settings.tab.control: CONTROL
+menu.settings.tab.video: VIDEO
+menu.settings.tab.sound: SOUND
+menu.settings.tab.mods: MODS
+
+menu.settings.header.game: GAME
+menu.settings.header.online: ONLINE
+menu.settings.header.movement: MOVEMENT
+menu.settings.header.display: DISPLAY
+menu.settings.header.quality: QUALITY
+menu.settings.header.sounds: SOUNDS
+menu.settings.header.mods: MODS
+
+menu.settings.setting.language: Language
+menu.settings.setting.fps_counter: FPS Counter
+menu.settings.setting.discordRP: Discord Rich Presence
+menu.settings.setting.display_mode: Display Mode
+menu.settings.setting.resolution: Resolution
+# End menus

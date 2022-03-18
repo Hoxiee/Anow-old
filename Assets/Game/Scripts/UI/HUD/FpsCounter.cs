@@ -8,14 +8,11 @@ namespace Game.Scripts.UI.HUD
     {
         [SerializeField] private Text counterText;
         [SerializeField] private float refreshRate = 1f;
-
-        private void Awake()
-        {
-            OnCounterUpdated();
-        }
-
+        
         private void Start()
         {
+            OnCounterUpdated();
+
             GameConfig.Settings.FPSCounterUpdated += OnCounterUpdated;
         }
 
