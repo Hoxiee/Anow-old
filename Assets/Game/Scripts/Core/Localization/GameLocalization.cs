@@ -7,20 +7,27 @@ namespace Game.Scripts.Core.Localization
 {
     public class GameLocalization : MonoBehaviour
     {
+        public static GameLocalization Instance { get; private set; }
+        
         [SerializeField] private List<LocaleSO> languages = new List<LocaleSO>();
 
-        public static LocaleSO CurrentLanguage { get; private set; }
-        public static List<LocaleSO> Languages { get; private set; }
+        public LocaleSO CurrentLanguage { get; private set; }
+        public List<LocaleSO> Languages { get; private set; }
 
         private void Awake()
         {
-            if (Languages != null)
+            if (Languages == null && Instance == false)
+            {
+                Languages = languages;
+
+                Instance = this;
+                DontDestroyOnLoad(Instance);
+            }
+            else
             {
                 Destroy(gameObject);
                 return;
             }
-
-            Languages = languages;
 
             if (Languages.Count > 0)
             {
@@ -37,17 +44,17 @@ namespace Game.Scripts.Core.Localization
 
         public static List<string> GetAvailableLanguages()
         {
-            return Languages.Select(locale => locale.LanguageName).ToList();
+            return Instance.Languages.Select(locale => locale.LanguageName).ToList();
         }
 
         public static string GetLocalizedString(string key)
         {
-            return CurrentLanguage != null
-                ? CurrentLanguage.GetString(key)
+            return Instance.CurrentLanguage != null
+                ? Instance.CurrentLanguage.GetString(key)
                 : null;
         }
 
-        private static void OnLanguageUpdated()
+        private void OnLanguageUpdated()
         {
             var langList = GetAvailableLanguages();
 
