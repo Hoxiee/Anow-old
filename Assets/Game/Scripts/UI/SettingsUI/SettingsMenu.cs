@@ -147,6 +147,9 @@ namespace Game.Scripts.UI.SettingsUI
                 Destroy(dropdownDisplayModes.transform.parent.gameObject);
                 Destroy(dropdownResolutions.transform.parent.gameObject);
 #endif
+
+                dropdownFPS.value = dropdownFPS.options.FindIndex(fps => 
+                    fps.text == Application.targetFrameRate.ToString());
                 
                 toggleVSync.onValueChanged.AddListener(GameConfig.Settings.SetVSync);
                 dropdownFPS.onValueChanged.AddListener(SetFPS);
@@ -185,7 +188,7 @@ namespace Game.Scripts.UI.SettingsUI
 
             private void SetFPS(int id)
             {
-                Application.targetFrameRate = int.Parse(dropdownFPS.options[id].text);
+                GameConfig.Settings.SetFPS(int.Parse(dropdownFPS.options[id].text));
             }
         }
 

@@ -20,12 +20,13 @@ namespace Game.Scripts.Core.Settings
             Settings.SetDiscordRichPresence(PlayerPrefs.GetInt("Settings.DiscordRP", 1) != 0);
             Settings.SetFPSCounter(PlayerPrefs.GetInt("Settings.FPSCounter", 0) != 0);
             Settings.SetVSync(PlayerPrefs.GetInt("Settings.VSync", 0) != 0);
+            Settings.SetFPS(PlayerPrefs.GetInt("Settings.FPS", 60));
         }
 
         internal static class Settings
         {
             internal static Action LanguageUpdated, DiscordRPUpdated, FPSCounterUpdated;
-            internal static Action ResolutionUpdated, ScreenModeUpdated, VSyncUpdated;
+            internal static Action ResolutionUpdated, ScreenModeUpdated, VSyncUpdated, FPSUpdated;
 
             #region GAME
             
@@ -107,6 +108,15 @@ namespace Game.Scripts.Core.Settings
                 PlayerPrefs.SetInt("Settings.VSync", QualitySettings.vSyncCount);
                 
                 VSyncUpdated?.Invoke();
+            }
+
+            internal static void SetFPS(int fps)
+            {
+                Application.targetFrameRate = fps > 14 && fps < 1000 ? fps : 60;
+
+                PlayerPrefs.SetInt("Settings.FPS", Application.targetFrameRate);
+                
+                FPSUpdated?.Invoke();
             }
         }
     }
