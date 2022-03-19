@@ -7151,7 +7151,6 @@ GameObject:
   - component: {fileID: 902601399}
   - component: {fileID: 902601403}
   - component: {fileID: 902601402}
-  - component: {fileID: 902601401}
   - component: {fileID: 902601400}
   m_Layer: 5
   m_Name: Icon_Menu
@@ -7193,21 +7192,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_EffectColor: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 1}
   m_EffectDistance: {x: 0.5, y: 0.5}
-  m_UseGraphicAlpha: 1
---- !u!114 &902601401
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 902601398}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_EffectColor: {r: 0.99607843, g: 0.8784314, b: 0.7372549, a: 1}
-  m_EffectDistance: {x: 0.3, y: 0.3}
   m_UseGraphicAlpha: 1
 --- !u!114 &902601402
 MonoBehaviour:
@@ -9255,7 +9239,6 @@ GameObject:
   - component: {fileID: 1265385777}
   - component: {fileID: 1265385781}
   - component: {fileID: 1265385780}
-  - component: {fileID: 1265385779}
   - component: {fileID: 1265385778}
   m_Layer: 5
   m_Name: Arrow
@@ -9278,10 +9261,10 @@ RectTransform:
   m_Father: {fileID: 1424831939}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.5}
-  m_AnchorMax: {x: 0, y: 0.5}
-  m_AnchoredPosition: {x: -42, y: 0}
-  m_SizeDelta: {x: 36, y: 36}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: -36, y: 0}
+  m_SizeDelta: {x: 36, y: 0}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!114 &1265385778
 MonoBehaviour:
@@ -9296,22 +9279,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_EffectColor: {r: 0.1254902, g: 0.1254902, b: 0.13333334, a: 1}
-  m_EffectDistance: {x: 0.5, y: 0.5}
-  m_UseGraphicAlpha: 1
---- !u!114 &1265385779
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1265385776}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_EffectColor: {r: 0.99607843, g: 0.8784314, b: 0.7372549, a: 1}
-  m_EffectDistance: {x: 1.12, y: 0}
+  m_EffectDistance: {x: 0.25, y: 0.25}
   m_UseGraphicAlpha: 1
 --- !u!114 &1265385780
 MonoBehaviour:
@@ -9335,7 +9303,7 @@ MonoBehaviour:
       m_Calls: []
   m_Sprite: {fileID: 21300000, guid: 59c957df2d83c264ba2e32c014a04a05, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
