@@ -23,6 +23,7 @@ menu.settings.setting.fps_counter: FPS Counter
 menu.settings.setting.discordRP: Discord Rich Presence
 menu.settings.setting.display_mode: Display Mode
 menu.settings.setting.resolution: Resolution
+menu.settings.setting.vsync: VSync
 menu.settings.setting.fps: FPS
 
 # MENU MOD MANAGER

@@ -23,6 +23,7 @@ menu.settings.setting.fps_counter: FPS计数器
 menu.settings.setting.discordRP: Discord Rich Presence
 menu.settings.setting.display_mode: 显示模式
 menu.settings.setting.resolution: 决议案
+menu.settings.setting.vsync: 垂直同步
 menu.settings.setting.fps: FPS
 
 # MENU MOD MANAGER

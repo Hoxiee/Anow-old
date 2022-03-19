@@ -19,12 +19,13 @@ namespace Game.Scripts.Core.Settings
             Settings.SetLanguage(PlayerPrefs.GetString("Settings.Language", "English"));
             Settings.SetDiscordRichPresence(PlayerPrefs.GetInt("Settings.DiscordRP", 1) != 0);
             Settings.SetFPSCounter(PlayerPrefs.GetInt("Settings.FPSCounter", 0) != 0);
+            Settings.SetVSync(PlayerPrefs.GetInt("Settings.VSync", 0) != 0);
         }
 
         internal static class Settings
         {
             internal static Action LanguageUpdated, DiscordRPUpdated, FPSCounterUpdated;
-            internal static Action ResolutionUpdated, ScreenModeUpdated;
+            internal static Action ResolutionUpdated, ScreenModeUpdated, VSyncUpdated;
 
             #region GAME
             
@@ -40,7 +41,7 @@ namespace Game.Scripts.Core.Settings
 
             #region VIDEO
             
-            
+            internal static bool VSync { get; private set; }
 
             #endregion
 
@@ -95,6 +96,17 @@ namespace Game.Scripts.Core.Settings
                 }
 
                 ScreenModeUpdated?.Invoke();
+            }
+
+            internal static void SetVSync(bool enabled)
+            {
+                VSync = enabled;
+
+                QualitySettings.vSyncCount = VSync ? 1 : 0;
+                
+                PlayerPrefs.SetInt("Settings.VSync", QualitySettings.vSyncCount);
+                
+                VSyncUpdated?.Invoke();
             }
         }
     }

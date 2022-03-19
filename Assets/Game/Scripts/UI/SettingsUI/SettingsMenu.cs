@@ -55,9 +55,9 @@ namespace Game.Scripts.UI.SettingsUI
         [System.Serializable]
         private class SettingsGame
         {
-            [SerializeField] private Toggle discordRP;
-            [SerializeField] private Toggle counterFPS;
             [SerializeField] private Dropdown languages;
+            [SerializeField] private Toggle counterFPS;
+            [SerializeField] private Toggle discordRP;
 
             public void Enable()
             {
@@ -69,20 +69,17 @@ namespace Game.Scripts.UI.SettingsUI
                         lang.Name == GameLocalization.Instance.CurrentLanguage.Name);
                 }
                 
-
+                counterFPS.isOn = GameConfig.Settings.FPSEnabled;
+                
 #if UNITY_STANDALONE
                 discordRP.isOn = GameConfig.Settings.DiscordRichPresence;
+                discordRP.onValueChanged.AddListener(GameConfig.Settings.SetDiscordRichPresence);
 #else
                 Destroy(discordRP.transform.parent.gameObject);
 #endif
-                counterFPS.isOn = GameConfig.Settings.FPSEnabled;
                 
-                
-#if UNITY_STANDALONE
-                discordRP.onValueChanged.AddListener(GameConfig.Settings.SetDiscordRichPresence);
-#endif
-                counterFPS.onValueChanged.AddListener(GameConfig.Settings.SetFPSCounter);
                 languages.onValueChanged.AddListener(SetLanguageById);
+                counterFPS.onValueChanged.AddListener(GameConfig.Settings.SetFPSCounter);
             }
 
             public void Disable()
@@ -121,6 +118,7 @@ namespace Game.Scripts.UI.SettingsUI
 #if UNITY_STANDALONE
             [SerializeField] private Dropdown dropdownDisplayModes;
             [SerializeField] private Dropdown dropdownResolutions;
+            [SerializeField] private Toggle toggleVSync;
             [SerializeField] private Dropdown dropdownFPS;
 
             private List<Resolution> _resolutions;
@@ -150,6 +148,7 @@ namespace Game.Scripts.UI.SettingsUI
                 Destroy(dropdownResolutions.transform.parent.gameObject);
 #endif
                 
+                toggleVSync.onValueChanged.AddListener(GameConfig.Settings.SetVSync);
                 dropdownFPS.onValueChanged.AddListener(SetFPS);
             }
 
@@ -159,6 +158,7 @@ namespace Game.Scripts.UI.SettingsUI
                 dropdownDisplayModes.onValueChanged.RemoveListener(SetDisplayModeById);
                 dropdownResolutions.onValueChanged.RemoveListener(SetResolutionById);
 #endif
+                toggleVSync.onValueChanged.RemoveListener(GameConfig.Settings.SetVSync);
                 dropdownFPS.onValueChanged.RemoveListener(SetFPS);
             }
 
