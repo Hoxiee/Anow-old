@@ -23,6 +23,7 @@ menu.settings.setting.fps_counter: Счетчик FPS
 menu.settings.setting.discordRP: Discord Rich Presence
 menu.settings.setting.display_mode: Режим Отображения
 menu.settings.setting.resolution: Разрешение
+menu.settings.setting.fps: FPS
 
 # MENU MOD MANAGER
 menu.mod_manager.menu_name: МОДИФИКАЦИИ

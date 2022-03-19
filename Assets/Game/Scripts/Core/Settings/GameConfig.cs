@@ -1,5 +1,6 @@
 ﻿using System;
 using System.IO;
+using System.Linq;
 using Game.Scripts.Core.Localization;
 using UnityEngine;
 
@@ -15,14 +16,15 @@ namespace Game.Scripts.Core.Settings
 
         static GameConfig()
         {
-            Settings.SetLanguage(PlayerPrefs.GetString("Settings.Language"));
-            Settings.SetDiscordRichPresence(PlayerPrefs.GetInt("Settings.DiscordRP") != 0);
-            Settings.SetFPSCounter(PlayerPrefs.GetInt("Settings.FPSCounter") != 0);
+            Settings.SetLanguage(PlayerPrefs.GetString("Settings.Language", "English"));
+            Settings.SetDiscordRichPresence(PlayerPrefs.GetInt("Settings.DiscordRP", 1) != 0);
+            Settings.SetFPSCounter(PlayerPrefs.GetInt("Settings.FPSCounter", 0) != 0);
         }
 
         internal static class Settings
         {
             internal static Action LanguageUpdated, DiscordRPUpdated, FPSCounterUpdated;
+            internal static Action ResolutionUpdated, ScreenModeUpdated;
 
             #region GAME
             
@@ -30,14 +32,14 @@ namespace Game.Scripts.Core.Settings
                     ? Application.persistentDataPath
                     : Application.dataPath,
                 "Mods");
-            internal static string Language { get; private set; } = "English";
-            internal static bool DiscordRichPresence { get; private set; } = true;
-            internal static bool FPSEnabled { get; private set; } = true;
-            
+            internal static string Language { get; private set; }
+            internal static bool DiscordRichPresence { get; private set; }
+            internal static bool FPSEnabled { get; private set; }
+
             #endregion
 
             #region VIDEO
-
+            
             
 
             #endregion
@@ -71,6 +73,28 @@ namespace Game.Scripts.Core.Settings
                 PlayerPrefs.SetInt("Settings.FPSCounter", FPSEnabled ? 1 : 0);
                 
                 FPSCounterUpdated?.Invoke();
+            }
+
+            internal static void SetScreenResolution(int width, int height)
+            {
+                Screen.SetResolution(width, height, Screen.fullScreen);
+
+                ResolutionUpdated?.Invoke();
+            }
+
+            internal static void SetFullScreen(bool fullscreen)
+            {
+                if (fullscreen)
+                {
+                    var lastResolution = Screen.resolutions.Last();
+                    Screen.SetResolution(lastResolution.width, lastResolution.height, true);
+                }
+                else
+                {
+                    Screen.SetResolution(Screen.width, Screen.height, false);
+                }
+
+                ScreenModeUpdated?.Invoke();
             }
         }
     }

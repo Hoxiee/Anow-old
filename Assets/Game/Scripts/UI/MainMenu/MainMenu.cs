@@ -11,7 +11,7 @@ using Menu = Game.Scripts.Core.MenuManagement.Menu;
 
 namespace Game.Scripts.UI.MainMenu
 {
-    public class MainMenu : Core.MenuManagement.Menu
+    public class MainMenu : Menu
     {
         [SerializeField] private RectTransform startContent;
         

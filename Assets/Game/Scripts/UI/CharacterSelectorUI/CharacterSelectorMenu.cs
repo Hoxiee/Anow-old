@@ -3,7 +3,6 @@ using Game.Scripts.Core.MenuManagement;
 using Game.Scripts.Core.Mods;
 using Game.Scripts.Core.Mods.Components;
 using Game.Scripts.Gameplay.Player;
-using Game.Scripts.UI.Base;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;

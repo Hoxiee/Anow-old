@@ -3,7 +3,6 @@ using System.Linq;
 using Game.Scripts.Core.Localization;
 using Game.Scripts.Core.MenuManagement;
 using Game.Scripts.Core.Settings;
-using Game.Scripts.UI.Base;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -66,8 +65,8 @@ namespace Game.Scripts.UI.SettingsUI
                 {
                     languages.AddOptions(GameLocalization.GetAvailableLanguageNames());
 
-                    languages.value = GameLocalization.Instance.Languages
-                        .FindIndex(locale => locale.Name == GameLocalization.Instance.CurrentLanguage.Name);
+                    languages.value = GameLocalization.Instance.Languages.FindIndex(lang =>
+                        lang.Name == GameLocalization.Instance.CurrentLanguage.Name);
                 }
                 
 
@@ -119,25 +118,76 @@ namespace Game.Scripts.UI.SettingsUI
         [System.Serializable]
         private class SettingsVideo
         {
+#if UNITY_STANDALONE
             [SerializeField] private Dropdown dropdownDisplayModes;
             [SerializeField] private Dropdown dropdownResolutions;
-            
+            [SerializeField] private Dropdown dropdownFPS;
+
+            private List<Resolution> _resolutions;
+#endif
             public void Enable()
             {
-                var resolutionsString = Screen.resolutions
-                    .Reverse()
-                    .Select(resolution => $"{resolution.width}x{resolution.height}")
-                    .ToList();
-                dropdownResolutions.AddOptions(resolutionsString);
-                dropdownResolutions.value = resolutionsString.FindIndex(res =>
-                    res == $"{Screen.currentResolution.width}x{Screen.currentResolution.height}");
+#if UNITY_STANDALONE
+                dropdownDisplayModes.options.Clear();
+                dropdownResolutions.options.Clear();
+
+                _resolutions = Screen.resolutions.Reverse().ToList();
+
+                dropdownDisplayModes.AddOptions(new List<string> {"Windowed", "Fullscreen"});
+                dropdownResolutions.AddOptions(_resolutions.Select(res => $"{res.width}x{res.height}").ToList());
+
+                dropdownDisplayModes.value = Screen.fullScreen ? 1 : 0;
+                dropdownResolutions.value = _resolutions.FindIndex(res =>
+                    res.width == Screen.currentResolution.width &&
+                    res.height == Screen.currentResolution.height);
+
+                dropdownResolutions.interactable = !Screen.fullScreen;
+
+                dropdownDisplayModes.onValueChanged.AddListener(SetDisplayModeById);
+                dropdownResolutions.onValueChanged.AddListener(SetResolutionById);
+#else
+                Destroy(dropdownDisplayModes.transform.parent.gameObject);
+                Destroy(dropdownResolutions.transform.parent.gameObject);
+#endif
                 
-                // dropdownResolutions.onValueChanged.AddListener(SetResolutionById);
+                dropdownFPS.onValueChanged.AddListener(SetFPS);
             }
-            
+
             public void Disable()
             {
-                // dropdownResolutions.onValueChanged.RemoveListener(SetResolutionById);
+#if UNITY_STANDALONE
+                dropdownDisplayModes.onValueChanged.RemoveListener(SetDisplayModeById);
+                dropdownResolutions.onValueChanged.RemoveListener(SetResolutionById);
+#endif
+                dropdownFPS.onValueChanged.RemoveListener(SetFPS);
+            }
+
+#if UNITY_STANDALONE
+            private void SetResolutionById(int id)
+            {
+                GameConfig.Settings.SetScreenResolution(_resolutions[id].width, _resolutions[id].height);
+            }
+
+            private void SetDisplayModeById(int id)
+            {
+                var fullscreen = dropdownDisplayModes.value == 1;
+
+                Debug.Log(fullscreen);
+                
+                dropdownResolutions.interactable = !fullscreen;
+
+                if (fullscreen)
+                {
+                    dropdownResolutions.value = 0;
+                }
+
+                GameConfig.Settings.SetFullScreen(fullscreen);
+            }
+#endif
+
+            private void SetFPS(int id)
+            {
+                Application.targetFrameRate = int.Parse(dropdownFPS.options[id].text);
             }
         }
 
