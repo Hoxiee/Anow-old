@@ -1,4 +1,5 @@
 ﻿using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace Game.Scripts.UI.ModEditor.Editors
 {
@@ -6,5 +7,20 @@ namespace Game.Scripts.UI.ModEditor.Editors
     {
         [Header("Editors")]
         [SerializeField] private CharacterEditor characterEditor;
+
+        public void Button_Save()
+        {
+            
+        }
+
+        public void Button_Exit()
+        {
+            SceneManager.LoadSceneAsync("MainScene",  LoadSceneMode.Single);
+        }
+
+        private void SaveModInFolder()
+        {
+            
+        }
     }
 }
