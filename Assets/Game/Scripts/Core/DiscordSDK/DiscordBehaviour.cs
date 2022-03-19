@@ -65,28 +65,28 @@ namespace Game.Scripts.Core.DiscordSDK
             _discord?.Dispose();
         }
         
-        public void SetState(string value)
+        public static void SetState(string value)
         {
-            state = value;
+            Instance.state = value;
             
-            UpdateActivity();
+            Instance.UpdateActivity();
         }
 
-        public void SetDetails(string value)
+        public static void SetDetails(string value)
         {
-            details = value;
+            Instance.details = value;
             
-            UpdateActivity();
+            Instance.UpdateActivity();
         }
 
         private void CreateClient()
         {
             try
             {
-                _discord = new Discord.Discord(long.Parse(clientID), (ulong) CreateFlags.NoRequireDiscord);
+                Instance._discord = new Discord.Discord(long.Parse(Instance.clientID), (ulong) CreateFlags.NoRequireDiscord);
                 
-                _activityManager = _discord.GetActivityManager();
-                _lobbyManager = _discord.GetLobbyManager();
+                Instance._activityManager = Instance._discord.GetActivityManager();
+                Instance._lobbyManager = Instance._discord.GetLobbyManager();
                 
                 UpdateActivity();
             }
@@ -100,15 +100,15 @@ namespace Game.Scripts.Core.DiscordSDK
         {
             var activity = new Activity
             {
-                State = state,
-                Details = details,
+                State = Instance.state,
+                Details = Instance.details,
                 Party =
                 {
                     Id = "Test Party",
                     Size =
                     {
-                        CurrentSize = party,
-                        MaxSize = partySize
+                        CurrentSize = Instance.party,
+                        MaxSize = Instance.partySize
                     }
                 },
                 Secrets =
@@ -118,9 +118,9 @@ namespace Game.Scripts.Core.DiscordSDK
                 },
                 Assets =
                 {
-                    LargeImage = largeImage,
+                    LargeImage = Instance.largeImage,
                     LargeText = $"Anow v{Application.version}",
-                    SmallImage = smallImage,
+                    SmallImage = Instance.smallImage,
                     SmallText = ModLoader.Instance.ModStorage.Mods.Count > 0
                         ? $"Loaded mods: {ModLoader.Instance.ModStorage.Mods.Count}"
                         : "Not loaded mods"
@@ -139,28 +139,28 @@ namespace Game.Scripts.Core.DiscordSDK
         {
             try
             {
-                _discord.RunCallbacks();
+                Instance._discord.RunCallbacks();
             }
             catch
             {
-                Invoke(nameof(CreateClient), discordCheckRate);
+                Instance.Invoke(nameof(CreateClient), Instance.discordCheckRate);
             }
         }
 
-        private void OnDiscordStatusUpdated()
+        private static void OnDiscordStatusUpdated()
         {
             if (GameConfig.Settings.DiscordRichPresence)
             {
-                InvokeRepeating(nameof(DiscordRun), 0, repeatRate);
+                Instance.InvokeRepeating(nameof(DiscordRun), 0, Instance.repeatRate);
             }
             else
             {
-                CancelInvoke(nameof(DiscordRun));
+                Instance.CancelInvoke(nameof(DiscordRun));
                 
-                if (_discord == null) return;
+                if (Instance._discord == null) return;
                 
-                _discord.Dispose();
-                _discord = null;
+                Instance._discord.Dispose();
+                Instance._discord = null;
             }
         }
 #else
