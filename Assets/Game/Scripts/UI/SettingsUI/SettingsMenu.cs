@@ -172,8 +172,6 @@ namespace Game.Scripts.UI.SettingsUI
             {
                 var fullscreen = dropdownDisplayModes.value == 1;
 
-                Debug.Log(fullscreen);
-                
                 dropdownResolutions.interactable = !fullscreen;
 
                 if (fullscreen)

@@ -4803,7 +4803,7 @@ MonoBehaviour:
   m_CaptionImage: {fileID: 0}
   m_ItemText: {fileID: 3677717612159555238}
   m_ItemImage: {fileID: 0}
-  m_Value: 0
+  m_Value: 1
   m_Options:
     m_Options:
     - m_Text: 30
@@ -4813,10 +4813,6 @@ MonoBehaviour:
     - m_Text: 100
       m_Image: {fileID: 0}
     - m_Text: 144
-      m_Image: {fileID: 0}
-    - m_Text: 200
-      m_Image: {fileID: 0}
-    - m_Text: 300
       m_Image: {fileID: 0}
   m_OnValueChanged:
     m_PersistentCalls:
@@ -9158,7 +9154,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: 30
+  m_Text: 60
 --- !u!114 &2203624243325786083
 MonoBehaviour:
   m_ObjectHideFlags: 0
