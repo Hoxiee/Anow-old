@@ -5,6 +5,7 @@ base.back: Back
 base.unknown: Unknown
 
 # MENU SETTINGS
+menu.settings.menu_name: SETTINGS
 menu.settings.tab.game: GAME
 menu.settings.tab.control: CONTROL
 menu.settings.tab.video: VIDEO
@@ -24,8 +25,8 @@ menu.settings.setting.display_mode: Display Mode
 menu.settings.setting.resolution: Resolution
 
 # MENU MOD MANAGER
-menu.mod_manager.by: By
 menu.mod_manager.menu_name: MODS
+menu.mod_manager.by: By
 menu.mod_manager.not_loaded: Not loaded
 menu.mod_manager.no_mods_loaded: NO MODS LOADED
 menu.mod_manager.control_bar.components: COMPONENTS
@@ -37,7 +38,7 @@ menu.lobby.tab.connect: CONNECT
 menu.lobby.tab.explore: EXPLORE
 menu.lobby.button.create: CREATE
 menu.lobby.button.connect: CONNECT
-menu.lobby.input.placeholder.room_name: Room name...
+menu.lobby.input.room_name.placeholder: Room name...
 
 # MENU MAIN
 menu.main.singleplayer: Singleplayer

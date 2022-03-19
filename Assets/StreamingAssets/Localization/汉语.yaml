@@ -5,9 +5,10 @@ base.back: 返回
 base.unknown: 未知
 
 # MENU SETTINGS
+menu.settings.menu_name: 设置
 menu.settings.tab.game: 游戏
 menu.settings.tab.control: 控制
-menu.settings.tab.video: 短片
+menu.settings.tab.video: 视频
 menu.settings.tab.sound: 声音
 menu.settings.tab.mods: 游戏修改
 menu.settings.header.game: 游戏
@@ -24,8 +25,8 @@ menu.settings.setting.display_mode: 显示模式
 menu.settings.setting.resolution: 决议案
 
 # MENU MOD MANAGER
-menu.mod_manager.by: "作者:"
 menu.mod_manager.menu_name: 游戏修改
+menu.mod_manager.by: "作者:"
 menu.mod_manager.not_loaded: 未加载
 menu.mod_manager.no_mods_loaded: 没有加载游戏更改
 menu.mod_manager.control_bar.components: 组件
@@ -37,7 +38,7 @@ menu.lobby.tab.connect: 连接
 menu.lobby.tab.explore: 探索
 menu.lobby.button.create: 创建
 menu.lobby.button.connect: 连接
-menu.lobby.input.placeholder.room_name: 房间名称。 . .
+menu.lobby.input.room_name.placeholder: 房间名称。 . .
 
 # MENU MAIN
 menu.main.singleplayer: 单人游戏

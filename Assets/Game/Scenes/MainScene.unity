@@ -7176,7 +7176,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 22, y: 0}
+  m_AnchoredPosition: {x: 28, y: 0}
   m_SizeDelta: {x: 36, y: 0}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!114 &902601400
@@ -13358,7 +13358,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7e8f8b77b44475190eea20030280655, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  key: menu.lobby.input.placeholder.room_name
+  key: menu.lobby.input.room_name.placeholder
   textType: 0
 --- !u!1 &1645121755
 GameObject:

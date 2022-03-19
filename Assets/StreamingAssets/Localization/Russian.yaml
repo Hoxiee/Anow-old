@@ -5,6 +5,7 @@ base.back: Назад
 base.unknown: Неизвестно
 
 # MENU SETTINGS
+menu.settings.menu_name: НАСТРОЙКИ
 menu.settings.tab.game: ИГРА
 menu.settings.tab.control: УПРАВЛЕНИЕ
 menu.settings.tab.video: ВИДЕО
@@ -24,8 +25,8 @@ menu.settings.setting.display_mode: Режим Отображения
 menu.settings.setting.resolution: Разрешение
 
 # MENU MOD MANAGER
-menu.mod_manager.by: "Автор:"
 menu.mod_manager.menu_name: МОДИФИКАЦИИ
+menu.mod_manager.by: "Автор:"
 menu.mod_manager.not_loaded: Не загружено
 menu.mod_manager.no_mods_loaded: НЕТ ЗАГРУЖЕННЫХ МОДОВ
 menu.mod_manager.control_bar.components: КОМПОНЕНТЫ
@@ -37,7 +38,7 @@ menu.lobby.tab.connect: ПОДКЛЮЧИТЬСЯ
 menu.lobby.tab.explore: ИССЛЕДОВАТЬ
 menu.lobby.button.create: СОЗДАТЬ
 menu.lobby.button.connect: ПОДКЛЮЧИТЬСЯ
-menu.lobby.input.placeholder.room_name: Название комнаты...
+menu.lobby.input.room_name.placeholder: Название комнаты...
 
 # MENU MAIN
 menu.main.singleplayer: Одиночная игра
