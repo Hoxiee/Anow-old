@@ -148,6 +148,7 @@ namespace Game.Scripts.UI.SettingsUI
                 Destroy(dropdownResolutions.transform.parent.gameObject);
 #endif
 
+                toggleVSync.isOn = GameConfig.Settings.VSync;
                 dropdownFPS.value = dropdownFPS.options.FindIndex(fps => 
                     fps.text == Application.targetFrameRate.ToString());
                 
