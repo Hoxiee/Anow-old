@@ -167,7 +167,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7e8f8b77b44475190eea20030280655, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  key: Menu_Main:SinglePlayer
+  key: menu.main.singleplayer
   textType: 0
 --- !u!1 &1450366179146067034
 GameObject:
@@ -833,7 +833,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7e8f8b77b44475190eea20030280655, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  key: Menu_Main:CreateLobby
+  key: menu.main.create_lobby
   textType: 0
 --- !u!1 &2247604877619278164
 GameObject:

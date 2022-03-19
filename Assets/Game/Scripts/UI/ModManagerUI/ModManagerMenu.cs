@@ -159,10 +159,10 @@ namespace Game.Scripts.UI.ModManagerUI
                                      $"<size=30><color=#B8B8B8>ID: {_currentModInfo.Id}</color></size>";
             
             headerModAuthorText.text = string.IsNullOrEmpty(_currentModInfo.Author) == false
-                ? $"{GameLocalization.GetLocalizedString("Menu_ModManager:By")} " +
+                ? $"{GameLocalization.GetLocalizedString("menu.mod_manager.by")} " +
                   $"<color=#CDB022>{_currentModInfo.Author}</color>"
-                : $"{GameLocalization.GetLocalizedString("Menu_ModManager:By")} " +
-                  $"<color=#8E8984>{GameLocalization.GetLocalizedString("Base:Unknown")}</color>";
+                : $"{GameLocalization.GetLocalizedString("menu.mod_manager.by")} " +
+                  $"<color=#8E8984>{GameLocalization.GetLocalizedString("base.unknown")}</color>";
 
             var description = string.Empty;
             
@@ -181,7 +181,7 @@ namespace Game.Scripts.UI.ModManagerUI
 
             if (_currentModInfo.NotLoadedComponents.Count > 0)
             {
-                components += $"\n{GameLocalization.GetLocalizedString("Menu_ModManager:NotLoaded")} " +
+                components += $"\n{GameLocalization.GetLocalizedString("menu.mod_manager.not_loaded")} " +
                               $"({mod.NotLoadedComponents.Count}):\n";
                 _currentModInfo.NotLoadedComponents.ForEach(x =>
                     components += $"  > <color=red>{x.Path}</color> <size=22>({x.Description})</size>\n");

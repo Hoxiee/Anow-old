@@ -1,15 +1,15 @@
+# BASE
 base.enable: Включить
 base.disable: Выключить
 base.back: Назад
 base.unknown: Неизвестно
 
-# Menus
+# MENU SETTINGS
 menu.settings.tab.game: ИГРА
 menu.settings.tab.control: УПРАВЛЕНИЕ
 menu.settings.tab.video: ВИДЕО
 menu.settings.tab.sound: ЗВУК
 menu.settings.tab.mods: МОДИФИКАЦИИ
-
 menu.settings.header.game: ИГРА
 menu.settings.header.online: ОНЛАЙН
 menu.settings.header.movement: ДВИЖЕНИЕ
@@ -17,10 +17,53 @@ menu.settings.header.display: ДИСПЛЕЙ
 menu.settings.header.quality: КАЧЕСТВО
 menu.settings.header.sounds: ЗВУКИ
 menu.settings.header.mods: МОДИФИКАЦИИ
-
 menu.settings.setting.language: Язык
 menu.settings.setting.fps_counter: Счетчик FPS
 menu.settings.setting.discordRP: Discord Rich Presence
 menu.settings.setting.display_mode: Режим Отображения
 menu.settings.setting.resolution: Разрешение
-# End menus
+
+# MENU MOD MANAGER
+menu.mod_manager.by: "Автор:"
+menu.mod_manager.menu_name: МОДИФИКАЦИИ
+menu.mod_manager.not_loaded: Не загружено
+menu.mod_manager.no_mods_loaded: НЕТ ЗАГРУЖЕННЫХ МОДОВ
+menu.mod_manager.control_bar.components: КОМПОНЕНТЫ
+menu.mod_manager.control_bar.description: ОПИСАНИЕ
+
+# MENU LOBBY
+menu.lobby.menu_name: ЛОББИ
+menu.lobby.tab.connect: ПОДКЛЮЧИТЬСЯ
+menu.lobby.tab.explore: ИССЛЕДОВАТЬ
+menu.lobby.button.create: СОЗДАТЬ
+menu.lobby.button.connect: ПОДКЛЮЧИТЬСЯ
+menu.lobby.input.placeholder.room_name: Название комнаты...
+
+# MENU MAIN
+menu.main.singleplayer: Одиночная игра
+menu.main.create_lobby: Создать лобби
+
+# EDITOR MAIN TABS
+editor.main.tab.general: ОСНОВНОЕ
+editor.main.tab.components: КОМПОНЕНТЫ
+editor.main.tab.save: СОХРАНИТЬ
+editor.main.tab.exit: ВЫЙТИ
+
+# EDITOR MAIN GENERAL
+editor.main.general.main.header: ОСНОВНАЯ ИНФОРМАЦИЯ
+editor.main.general.main.field.id: ID
+editor.main.general.main.field.id.placeholder: Введите ID...
+editor.main.general.main.field.name: НАЗВАНИЕ
+editor.main.general.main.field.name.placeholder: Введите название...
+editor.main.general.main.field.version: ВЕРСИЯ
+editor.main.general.main.field.version.placeholder: Введите версию...
+editor.main.general.main.field.author: АВТОР
+editor.main.general.main.field.author.placeholder: Введите имя автора...
+editor.main.general.main.field.author_link: ССЫЛКА НА АВТОРА
+editor.main.general.main.field.author_link.placeholder: Введите ссылку для обратной связи...
+editor.main.general.description.header: ОПИСАНИЕ
+editor.main.general.description.placeholder: Введите описание...
+
+# EDITOR MAIN COMPONENTS
+editor.main.components.component.button.edit: РЕДАКТИРОВАТЬ
+editor.main.components.component.button.delete: УДАЛИТЬ
