@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace Game.Scripts.UI.Base
+namespace Game.Scripts.Core.MenuManagement
 {
     public abstract class Menu : MonoBehaviour
     {

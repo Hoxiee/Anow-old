@@ -1,6 +1,5 @@
-﻿using System;
-using DG.Tweening;
-using Game.Scripts.UI.Base;
+﻿using DG.Tweening;
+using Game.Scripts.Core.MenuManagement;
 using Game.Scripts.UI.CharacterSelectorUI;
 using Game.Scripts.UI.LobbyUI;
 using Game.Scripts.UI.ModManagerUI;
@@ -8,11 +7,11 @@ using Game.Scripts.UI.SettingsUI;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using Menu = Game.Scripts.UI.Base.Menu;
+using Menu = Game.Scripts.Core.MenuManagement.Menu;
 
 namespace Game.Scripts.UI.MainMenu
 {
-    public class MainMenu : Menu
+    public class MainMenu : Core.MenuManagement.Menu
     {
         [SerializeField] private RectTransform startContent;
         
