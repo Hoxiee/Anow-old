@@ -65,8 +65,11 @@ namespace Game.Scripts.UI.Base.Components
         [System.Serializable]
         private struct Events
         {
+            [Header("Selection events")]
             public UnityEvent OnTabSelected;
             public UnityEvent OnTabDeselected;
+            
+            [Header("Highlight events")]
             public UnityEvent OnHighlight;
             public UnityEvent OnHighlightCanceled;
         }
