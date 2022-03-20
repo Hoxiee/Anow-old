@@ -684,6 +684,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1359198547705397390}
   - component: {fileID: 3270981539896855513}
+  - component: {fileID: 8219031177685393801}
+  - component: {fileID: 2515553628345486459}
   m_Layer: 5
   m_Name: Button
   m_TagString: Untagged
@@ -778,6 +780,44 @@ MonoBehaviour:
           m_StringArgument: base.disable
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!222 &8219031177685393801
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2614270902093054630}
+  m_CullTransparentMesh: 1
+--- !u!114 &2515553628345486459
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2614270902093054630}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 0}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &2819310272902780712
 GameObject:
   m_ObjectHideFlags: 0
@@ -1413,7 +1453,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 1008, y: 0}
+  m_AnchoredPosition: {x: 1018, y: 0}
   m_SizeDelta: {x: 0, y: 64}
   m_Pivot: {x: 1, y: 0.5}
 --- !u!222 &8613901740925790668
@@ -4163,6 +4203,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   resetOnDisable: 0
   selectFirstTab: 0
+  wrapping: 0
   allowOFF: 1
   selectedTab: {fileID: 0}
   tabButtons: []
@@ -4605,7 +4646,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: DISABLE
+  m_Text: ENABLE
 --- !u!114 &7175996720457719172
 MonoBehaviour:
   m_ObjectHideFlags: 0
