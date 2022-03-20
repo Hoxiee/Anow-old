@@ -11,6 +11,7 @@ namespace Game.Scripts.UI.Base.Components
         [Header("General")]
         [SerializeField] private bool resetOnDisable;
         [SerializeField] private bool selectFirstTab;
+        [SerializeField] private bool wrapping;
         [SerializeField] private bool allowOFF;
         
         [Header("Info")]
@@ -65,6 +66,42 @@ namespace Game.Scripts.UI.Base.Components
             
             button.Deselect();
             button.DOComplete();
+        }
+
+        public void SelectNextTab()
+        {
+            var currentTabIndex = tabButtons.FindIndex(tab => tab == selectedTab);
+
+            var nextTabIndex = currentTabIndex < tabButtons.Count - 1
+                ? currentTabIndex + 1 
+                : wrapping 
+                    ? 0 
+                    : currentTabIndex;
+
+            if (currentTabIndex != nextTabIndex)
+            {
+                selectedTab.Deselect();
+                selectedTab = tabButtons[nextTabIndex];
+                selectedTab.Select();
+            }
+        }
+
+        public void SelectPreviousTab()
+        {
+            var currentTabIndex = tabButtons.FindIndex(tab => tab == selectedTab);
+
+            var nextTabIndex = currentTabIndex > 0
+                ? currentTabIndex - 1
+                : wrapping
+                    ? tabButtons.Count - 1
+                    : currentTabIndex;
+
+            if (currentTabIndex != nextTabIndex)
+            {
+                selectedTab.Deselect();
+                selectedTab = tabButtons[nextTabIndex];
+                selectedTab.Select();
+            }
         }
 
         public void OnTabSelected(TabButton button)

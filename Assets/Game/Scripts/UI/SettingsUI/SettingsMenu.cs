@@ -1,8 +1,10 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Game.Scripts.Core.Localization;
 using Game.Scripts.Core.MenuManagement;
 using Game.Scripts.Core.Settings;
+using Game.Scripts.UI.Base.Components;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -11,6 +13,7 @@ namespace Game.Scripts.UI.SettingsUI
     public class SettingsMenu : Menu
     {
         [Header("General")]
+        [SerializeField] private TabGroup tabGroupHeader;
         [SerializeField] private Button buttonBackMenu;
 
         [Header("Settings")]
@@ -45,6 +48,18 @@ namespace Game.Scripts.UI.SettingsUI
         private void OnEnable()
         {
             buttonBackMenu.interactable = _menuManager != null && _menuManager.HasLast();
+        }
+
+        private void Update()
+        {
+            if (Input.GetKeyDown(KeyCode.Q))
+            {
+                tabGroupHeader.SelectPreviousTab();
+            }
+            else if (Input.GetKeyDown(KeyCode.E))
+            {
+                tabGroupHeader.SelectNextTab();
+            }
         }
 
         public void Button_Back()
