@@ -1,7 +1,6 @@
 ﻿using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.EventSystems;
-using UnityEngine.UI;
 
 namespace Game.Scripts.UI.Base.Components
 {
@@ -14,6 +13,8 @@ namespace Game.Scripts.UI.Base.Components
         [Space]
         [SerializeField] private Events events;
 
+        public bool Interactable => interactable;
+
         private void Start()
         {
             if (tabGroup == null)
@@ -22,13 +23,6 @@ namespace Game.Scripts.UI.Base.Components
             }
             
             tabGroup.Subscribe(this);
-        }
-
-        private void Update()
-        {
-            if (interactable) return;
-
-            
         }
 
         public void OnPointerEnter(PointerEventData eventData)

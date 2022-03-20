@@ -2900,7 +2900,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 99e7a29ff9484adc8634203479b7dd1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  interactable: 1
+  interactable: 0
   tabGroup: {fileID: 0}
   events:
     OnTabSelected:
@@ -10260,7 +10260,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 99e7a29ff9484adc8634203479b7dd1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  interactable: 1
+  interactable: 0
   tabGroup: {fileID: 0}
   events:
     OnTabSelected:
@@ -10745,7 +10745,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 99e7a29ff9484adc8634203479b7dd1e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  interactable: 1
+  interactable: 0
   tabGroup: {fileID: 0}
   events:
     OnTabSelected:

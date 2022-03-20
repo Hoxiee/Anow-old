@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using DG.Tweening;
 using UnityEngine;
 
@@ -26,7 +27,7 @@ namespace Game.Scripts.UI.Base.Components
 
             for (var i = 0; i < tabButtons.Count; i++)
             {
-                if (selectFirstTab && selectedTab == null)
+                if (selectFirstTab && selectedTab == null && tabButtons[i].Interactable)
                 {
                     OnTabSelected(tabButtons[i]);
                 }
@@ -39,11 +40,13 @@ namespace Game.Scripts.UI.Base.Components
 
         private void OnDisable()
         {
-            if (resetOnDisable == false || selectedTab == tabButtons[0]) return;
+            var firstTab = tabButtons.Find(tab => tab.Interactable);
+            
+            if (resetOnDisable == false || selectedTab == firstTab) return;
 
-            if (tabButtons[0])
+            if (firstTab)
             {
-                OnTabSelected(tabButtons[0]);
+                OnTabSelected(firstTab);
             }
         }
         
@@ -72,14 +75,21 @@ namespace Game.Scripts.UI.Base.Components
         {
             var currentTabIndex = tabButtons.FindIndex(tab => tab == selectedTab);
 
-            var nextTabIndex = currentTabIndex < tabButtons.Count - 1
-                ? currentTabIndex + 1 
-                : wrapping 
-                    ? 0 
-                    : currentTabIndex;
+            var nextTabIndex = currentTabIndex < tabButtons.Count - 1 
+                ? currentTabIndex + 1 : wrapping ? 0 : currentTabIndex;
 
             if (currentTabIndex != nextTabIndex)
             {
+                for (var i = 0; i < tabButtons.Count - 1; i++)
+                {
+                    if (tabButtons[nextTabIndex].Interactable) break;
+
+                    nextTabIndex = nextTabIndex < tabButtons.Count - 1 
+                        ? nextTabIndex + 1 : wrapping ? 0 : currentTabIndex;
+
+                    if (nextTabIndex == currentTabIndex) return;
+                }
+
                 selectedTab.Deselect();
                 selectedTab = tabButtons[nextTabIndex];
                 selectedTab.Select();
@@ -91,13 +101,20 @@ namespace Game.Scripts.UI.Base.Components
             var currentTabIndex = tabButtons.FindIndex(tab => tab == selectedTab);
 
             var nextTabIndex = currentTabIndex > 0
-                ? currentTabIndex - 1
-                : wrapping
-                    ? tabButtons.Count - 1
-                    : currentTabIndex;
+                ? currentTabIndex - 1 : wrapping ? tabButtons.Count - 1 : currentTabIndex;
 
             if (currentTabIndex != nextTabIndex)
             {
+                for (var i = 0; i < tabButtons.Count - 1; i++)
+                {
+                    if (tabButtons[nextTabIndex].Interactable) break;
+
+                    nextTabIndex = nextTabIndex > 0
+                        ? nextTabIndex - 1 : wrapping ? tabButtons.Count - 1 : currentTabIndex;
+
+                    if (nextTabIndex == currentTabIndex) return;
+                }
+
                 selectedTab.Deselect();
                 selectedTab = tabButtons[nextTabIndex];
                 selectedTab.Select();
