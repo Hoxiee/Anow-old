@@ -28,6 +28,8 @@ menu.settings.setting.fps: FPS
 
 # MENU MOD MANAGER
 menu.mod_manager.menu_name: 游戏修改
+menu.mod_manager.tab.mods: 游戏修改
+menu.mod_manager.tab.editor: 编辑
 menu.mod_manager.by: "作者:"
 menu.mod_manager.not_loaded: 未加载
 menu.mod_manager.no_mods_loaded: 没有加载游戏更改

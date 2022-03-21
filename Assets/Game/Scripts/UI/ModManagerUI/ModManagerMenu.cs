@@ -14,26 +14,28 @@ namespace Game.Scripts.UI.ModManagerUI
         [Header("General")]
         [SerializeField] private RectTransform sectionLoadedMods;
         [SerializeField] private RectTransform sectionNoLoadedMods;
-
+        [SerializeField] private RectTransform sectionHeaderTabGroup;
+        
         [Header("Mod list")]
         [SerializeField] private RectTransform modTabGroupContent;
         [SerializeField] private ModTab modTabPrefab;
-
+        
         [Header("Mod details")]
         [SerializeField] private RectTransform sectionDetails;
-        [Space]
+        
+        [Header("Details header")]
         [SerializeField] private Text headerModNameText;
         [SerializeField] private Text headerModAuthorText;
-        [Space]
+        [Header("Details description")]
         [SerializeField] private Text descriptionText;
         [SerializeField] private Text componentsText;
         [SerializeField] private RectTransform sectionDescription;
-        [Space]
+        [Header("Details thumbnail")]
         [SerializeField] private RectTransform sectionThumbnails;
         [SerializeField] private Image thumbnailPrefab;
         [SerializeField] private RectTransform thumbnailView;
         [SerializeField] private Image thumbnailImage;
-        [Space]
+        [Header("Details control bar")]
         [SerializeField] private RectTransform controlLayout;
         [SerializeField] private Button descriptionButton;
         [SerializeField] private Button componentsButton;
@@ -86,11 +88,13 @@ namespace Game.Scripts.UI.ModManagerUI
             {
                 sectionLoadedMods.gameObject.SetActive(true);
                 sectionNoLoadedMods.gameObject.SetActive(false);
+                sectionHeaderTabGroup.gameObject.SetActive(true);
             }
             else
             {
                 sectionLoadedMods.gameObject.SetActive(false);
                 sectionNoLoadedMods.gameObject.SetActive(true);
+                sectionHeaderTabGroup.gameObject.SetActive(false);
             }
             
             LayoutRebuilder.ForceRebuildLayoutImmediate(controlLayout);

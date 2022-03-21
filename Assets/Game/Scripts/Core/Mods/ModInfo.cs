@@ -4,7 +4,6 @@ using Game.Scripts.Core.Mods.Components;
 using Game.Scripts.Core.Settings;
 using Game.Scripts.Core.Tools;
 using UnityEngine;
-using UnityEngine.UI;
 using YamlDotNet.Serialization;
 
 namespace Game.Scripts.Core.Mods
