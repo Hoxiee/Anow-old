@@ -40,13 +40,14 @@ namespace Game.Scripts.Core.Localization
 
         private void Localize()
         {
-            if (string.IsNullOrEmpty(GameLocalization.GetLocalizedString(key)) == false)
+            var value = GameLocalization.GetLocalizedString(key);
+            if (string.IsNullOrEmpty(value) == false)
             {
                 _text.text = textType switch
                 {
-                    TextType.Lower => GameLocalization.GetLocalizedString(key).ToLowerInvariant(),
-                    TextType.Upper => GameLocalization.GetLocalizedString(key).ToUpperInvariant(),
-                    _ => GameLocalization.GetLocalizedString(key)
+                    TextType.Lower => value.ToLowerInvariant(),
+                    TextType.Upper => value.ToUpperInvariant(),
+                    _ => value
                 };
             }
         }

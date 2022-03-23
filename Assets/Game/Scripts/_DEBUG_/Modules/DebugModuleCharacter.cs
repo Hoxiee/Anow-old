@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using Game.Scripts.Core.Mods;
 using Game.Scripts.Core.Mods.Components;
 using Game.Scripts.Gameplay.Camera;
 using Game.Scripts.Gameplay.Player;
@@ -20,9 +19,6 @@ namespace Game.Scripts._DEBUG_.Modules
         [Space]
         [SerializeField] private Button buttonDamage;
         [SerializeField] private InputField inputDamage;
-        
-        [Header("State label")]
-        [SerializeField] private Text stateLabelText;
 
         [Header("Camera config")]
         [SerializeField] private Dropdown cameraTargetDropdown;
@@ -82,7 +78,6 @@ namespace Game.Scripts._DEBUG_.Modules
             if (Enabled == false) return;
             
             UpdateCheatPanel();
-            UpdateStateLabel();
         }
 
         private void UpdateCheatPanel()
@@ -104,23 +99,6 @@ namespace Game.Scripts._DEBUG_.Modules
                 buttonResetStamina.interactable =
                     _player.CurrentCharacter.Stamina != _player.CurrentCharacter.Stats.Data.Dash.Stamina &&
                     _player.CurrentCharacter.Hp > 0;
-            }
-        }
-
-        private void UpdateStateLabel()
-        {
-            stateLabelText.transform.parent.gameObject.SetActive(ConsoleBehaviour.gameObject.activeSelf);
-            if (stateLabelText.transform.parent.gameObject.activeSelf)
-            {
-                if (_player.CurrentCharacter.CurrentState() != null)
-                {
-                    var states = $"Current State:  {_player.CurrentCharacter.CurrentState().GetType().Name}\n";
-
-                    if (_player.CurrentCharacter.PreviousState() != null)
-                        states += $"Previous State: {_player.CurrentCharacter.PreviousState().GetType().Name}";
-
-                    stateLabelText.text = states;
-                }
             }
         }
 

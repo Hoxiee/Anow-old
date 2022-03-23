@@ -75,12 +75,12 @@ namespace Game.Scripts.UI.SettingsUI
 
             public void Enable()
             {
-                if (GameLocalization.Instance.Languages != null && GameLocalization.Instance.Languages.Count > 0)
+                if (GameLocalization.Languages != null && GameLocalization.Languages.Count > 0)
                 {
                     languages.AddOptions(GameLocalization.GetAvailableLanguageNames());
 
-                    languages.value = GameLocalization.Instance.Languages.FindIndex(lang =>
-                        lang.Name == GameLocalization.Instance.CurrentLanguage.Name);
+                    languages.value = GameLocalization.Languages.FindIndex(lang =>
+                        lang.Name == GameLocalization.CurrentLanguage.Name);
                 }
                 
                 counterFPS.isOn = GameConfig.Settings.FPSEnabled;
@@ -108,7 +108,7 @@ namespace Game.Scripts.UI.SettingsUI
 
             private void SetLanguageById(int id)
             {
-                GameConfig.Settings.SetLanguage(GameLocalization.Instance.Languages[id].Name);
+                GameConfig.Settings.SetLanguage(GameLocalization.Languages[id].Name);
             }
         }
 

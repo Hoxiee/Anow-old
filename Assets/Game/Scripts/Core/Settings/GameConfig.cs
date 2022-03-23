@@ -6,15 +6,31 @@ using UnityEngine;
 
 namespace Game.Scripts.Core.Settings
 {
-    public static class GameConfig
+    public class GameConfig : MonoBehaviour
     {
+        internal static GameConfig Instance { get; private set; }
+        
         #region GAME CONFIG
         internal static float DefaultSpeedModifier => 10f;
         internal static float DefaultDashingTime => 0.2f;
         internal static float DefaultAnimationFramerate => 8f;
         #endregion
 
-        static GameConfig()
+        private void Awake()
+        {
+            if (Instance == false)
+            {
+                Instance = this;
+                DontDestroyOnLoad(Instance);
+            }
+            else
+            {
+                Destroy(gameObject);
+                return;
+            }
+        }
+
+        private void Start()
         {
             Settings.SetLanguage(PlayerPrefs.GetString("Settings.Language", "English"));
             Settings.SetDiscordRichPresence(PlayerPrefs.GetInt("Settings.DiscordRP", 1) != 0);
@@ -48,7 +64,7 @@ namespace Game.Scripts.Core.Settings
 
             internal static void SetLanguage(string lang)
             {
-                lang = GameLocalization.Instance.Languages.Find(language => language.Name == lang).Name;
+                lang = GameLocalization.Languages.Find(language => language.Name == lang).Name;
 
                 Language = string.IsNullOrEmpty(lang)
                     ? "English"

@@ -9,10 +9,12 @@ namespace Game.Scripts.Core.Localization
 {
     public class GameLocalization : MonoBehaviour
     {
-        public static GameLocalization Instance { get; private set; }
+        internal static GameLocalization Instance { get; private set; }
 
-        public Language CurrentLanguage { get; private set; }
-        public List<Language> Languages { get; } = new List<Language>();
+        internal static Language CurrentLanguage { get; private set; }
+        internal static List<Language> Languages { get; } = new List<Language>();
+
+        private const string DefaultLanguage = "English";
 
         private void Awake()
         {
@@ -28,11 +30,9 @@ namespace Game.Scripts.Core.Localization
             }
 
             LoadLanguages(false);
-            
-            if (Instance.Languages.Count > 0)
+
+            if (Languages.Count > 0)
             {
-                OnLanguageUpdated();
-                
                 GameConfig.Settings.LanguageUpdated += OnLanguageUpdated;
             }
         }
@@ -44,26 +44,32 @@ namespace Game.Scripts.Core.Localization
 
         public static List<string> GetAvailableLanguageNames()
         {
-            return Instance.Languages.Select(locale => locale.Name).ToList();
+            return Languages.Select(locale => locale.Name).ToList();
         }
 
         public static string GetLocalizedString(string key)
         {
-            return Instance.CurrentLanguage.GetString(key);
+            var value = 
+                CurrentLanguage.GetString(key) ?? 
+                Languages.Find(lang => lang.Name == DefaultLanguage).GetString(key);
+
+            return value;
         }
 
-        private void OnLanguageUpdated()
+        private static void OnLanguageUpdated()
         {
-            var language = GetAvailableLanguageNames().Contains(GameConfig.Settings.Language)
-                ? Languages.Find(lang => lang.Name == GameConfig.Settings.Language)
-                : Languages.Find(lang => lang.Name == "English");
-
-            if (language.Keys.Count == 0)
+            var languageIndex = GetAvailableLanguageNames().Contains(GameConfig.Settings.Language)
+                ? Languages.FindIndex(lang => lang.Name == GameConfig.Settings.Language)
+                : Languages.FindIndex(lang => lang.Name == DefaultLanguage);
+            
+            if (Languages[languageIndex].Keys.Count == 0)
             {
+                var language = Languages[languageIndex];
                 language.LoadKeys();
+                Languages[languageIndex] = language;
             }
-
-            Instance.CurrentLanguage = language;
+            
+            CurrentLanguage = Languages[languageIndex];
         }
 
         private static void LoadLanguages(bool loadKeys = true)
@@ -73,7 +79,7 @@ namespace Game.Scripts.Core.Localization
             {
                 var lang = LoadLanguage(langFile, loadKeys);
 
-                Instance.Languages.Add(lang);
+                Languages.Add(lang);
             }
         }
 
@@ -81,7 +87,7 @@ namespace Game.Scripts.Core.Localization
         {
             var loadedLanguage = new Language(Path.GetFileNameWithoutExtension(langFile.Name), langFile.FullName);
 
-            if (loadKeys)
+            if (loadKeys || loadedLanguage.Name == GameConfig.Settings.Language || loadedLanguage.Name == DefaultLanguage)
             {
                 loadedLanguage.LoadKeys();
             }
@@ -108,8 +114,8 @@ namespace Game.Scripts.Core.Localization
             {
                 if (string.IsNullOrEmpty(_languageFilePath)) return;
                 
-                Keys = YamlDeserializer.TryDeserialize<Dictionary<string, string>>(
-                    new FileInfo(_languageFilePath).OpenText());
+                Keys = YamlDeserializer
+                    .TryDeserialize<Dictionary<string, string>>(new FileInfo(_languageFilePath).OpenText());
             }
 
             public string GetString(string key)
@@ -119,10 +125,10 @@ namespace Game.Scripts.Core.Localization
                 #if UNITY_EDITOR
                 if (value == null)
                 {
-                    Debug.LogWarning($"Key <color=yellow>{key}</color> cannot exists");
+                    Debug.LogWarning($"[{Name}] Key <color=yellow>{key}</color> cannot exists");
                 }
                 #endif
-                
+
                 return value;
             }
         }

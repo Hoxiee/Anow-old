@@ -1,5 +1,4 @@
-﻿using System;
-using System.IO;
+﻿using System.IO;
 using Game.Scripts.Core.Settings;
 using Game.Scripts.Core.Tools;
 using UnityEngine;
@@ -26,10 +25,7 @@ namespace Game.Scripts.Core.Mods
                 Destroy(gameObject);
                 return;
             }
-        }
 
-        public void InitMods()
-        {
             ClearMods();
             
             if (!Directory.Exists(GameConfig.Settings.ModFolder))
