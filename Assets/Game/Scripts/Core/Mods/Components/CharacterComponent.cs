@@ -213,10 +213,12 @@ namespace Game.Scripts.Core.Mods.Components
         public class CharacterVisual
         {
             public TrailType Trail = TrailType.None;
-            
-            [YamlMember(Alias = "color")] public string ColorHtml = "#00000000";
+
             [YamlIgnore] public Color Color;
             public float Width = 0.9f;
+
+            [YamlMember(Alias = "color")]
+            public string ColorHtml = "#00000000";
         }
 
         [System.Serializable]
