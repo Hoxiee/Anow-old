@@ -106,15 +106,17 @@ namespace Game.Scripts.UI.ModManagerUI
 
             foreach (var mod in ModLoader.Instance.ModStorage.Mods.OrderBy(mod => mod.Name).ToList())
             {
-                Instantiate(modTabPrefab, modTabGroupContent.transform).Init(this, mod);
+                var modTab = Instantiate(modTabPrefab, modTabGroupContent.transform);
+                modTab.Init(this, mod);
+                modTab.gameObject.SetActive(true);
             }
         }
 
         private void DestroyModTabs()
         {
-            foreach (var modCard in modTabGroupContent.GetComponentsInChildren<ModTab>())
+            foreach (var modTab in modTabGroupContent.GetComponentsInChildren<ModTab>())
             {
-                Destroy(modCard.gameObject);
+                Destroy(modTab.gameObject);
             }
         }
 
@@ -149,9 +151,11 @@ namespace Game.Scripts.UI.ModManagerUI
                 sectionThumbnails.gameObject.SetActive(true);
                 sectionDescription.anchoredPosition = new Vector2(0, 80);
                 sectionDescription.sizeDelta = new Vector2(0, -160);
+                
                 foreach (var image in mod.Images)
                 {
                     var imageObject = Instantiate(thumbnailPrefab, sectionThumbnails.GetComponent<ScrollRect>().content);
+                    imageObject.gameObject.SetActive(true);
                     imageObject.sprite = image;
                     imageObject.GetComponent<Button>().onClick.AddListener(() => OpenThumbnailView(imageObject.sprite));
                 }
