@@ -7,20 +7,20 @@ namespace Game.Scripts.UI.Base.Components
     [RequireComponent(typeof(Toggle))]
     public class ToggleVisualization : MonoBehaviour
     {
-        [SerializeField] private bool isOn;
-        
         [Header("Display Objects")]
         [SerializeField] private GameObject onDisplay;
         [SerializeField] private GameObject offDisplay;
 
+        private bool _isOn;
+        
         public bool IsOn
         {
-            get => isOn;
+            get => _isOn;
             set
             {
-                if (isOn == value) return;
+                if (_isOn == value) return;
                 
-                isOn = value;
+                _isOn = value;
                 UpdateDisplay();
             }
         }
@@ -33,8 +33,8 @@ namespace Game.Scripts.UI.Base.Components
 
         private void UpdateDisplay()
         {
-            onDisplay.SetActive(isOn);
-            offDisplay.SetActive(!isOn);
+            onDisplay.SetActive(_isOn);
+            offDisplay.SetActive(!_isOn);
         }
     }
 }
