@@ -1,27 +1,50 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
-using Game.Scripts.UI.Base;
 using UnityEngine;
 
 namespace Game.Scripts.Core.MenuManagement
 {
     public class MenuManager : MonoBehaviour
     {
+        public static MenuManager Instance { get; private set; }
+        
         [SerializeField] private Menu currentMenu;
-        [Header("General")]
+        
+        [Header("Menu")]
         [SerializeField] private Menu startingMenu;
         [SerializeField] private Canvas canvasUI;
         [SerializeField] private Menu[] menus;
         [SerializeField] private List<Menu> menuObjects = new List<Menu>();
-        
-        private readonly Stack<Menu> _history = new Stack<Menu>();
 
+        [Header("Dialog")]
+        [SerializeField] private Dialog dialog;
+        
         public Menu CurrentMenu => currentMenu;
         public IEnumerable<Menu> Menus => menus;
+        
+        private readonly Stack<Menu> _history = new Stack<Menu>();
+        private Dialog _cachedDialog;
+
+        private void Awake()
+        {
+            if (Instance == false)
+            {
+                Instance = this;
+            }
+            else
+            {
+                Destroy(gameObject);
+            }
+        }
 
         private void Start()
         {
             Show(startingMenu);
+        }
+
+        private void OnDestroy()
+        {
+            Instance = null;
         }
 
         private void Update()
@@ -111,6 +134,22 @@ namespace Game.Scripts.Core.MenuManagement
                 currentMenu = menuObj;
                 currentMenu.Show();
             }
+        }
+
+        public void ShowDialog(Dialog.DialogData data)
+        {
+            if (_cachedDialog != null)
+            {
+                Destroy(_cachedDialog.gameObject);
+            }
+            
+            _cachedDialog = Instantiate(dialog, canvasUI.transform);
+            _cachedDialog.ApplyData(data);
+        }
+
+        public void CloseDialog()
+        {
+            Destroy(_cachedDialog.gameObject);
         }
     }
 }
