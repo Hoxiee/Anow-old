@@ -2,7 +2,7 @@
 using Game.Scripts.Core.MenuManagement;
 using Game.Scripts.UI.CharacterSelectorUI;
 using Game.Scripts.UI.LobbyUI;
-using Game.Scripts.UI.ModManagerUI;
+using Game.Scripts.UI.ModManager;
 using Game.Scripts.UI.SettingsUI;
 using UnityEditor;
 using UnityEngine;
