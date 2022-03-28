@@ -28,8 +28,6 @@ menu.settings.setting.fps: FPS
 
 # MENU MOD MANAGER
 menu.mod_manager.menu_name: МОДИФИКАЦИИ
-menu.mod_manager.tab.mods: МОДЫ
-menu.mod_manager.tab.editor: РЕДАКТОР
 menu.mod_manager.by: "Автор:"
 menu.mod_manager.not_loaded: Не загружено
 menu.mod_manager.no_mods_loaded: НЕТ ЗАГРУЖЕННЫХ МОДОВ

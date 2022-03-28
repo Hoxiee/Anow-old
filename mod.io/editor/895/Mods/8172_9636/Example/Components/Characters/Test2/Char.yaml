@@ -1,0 +1,60 @@
+id: KakayaToChel
+art: art.png
+icon: icon.png
+
+data:
+    hp: 33
+    speed: 1.5
+    dash:
+        type: Dash
+        stamina: 15
+        length: 8
+        cooldown: 0.1
+        regen: 1.5
+    
+attack:
+    weapon: Staff
+    sequence:
+        attack1:
+            damage: 100
+            frame: 1
+            triggers:
+                - shape: Cube
+                  size: {x: 0.65, y: 0}
+                  offset: {x: 0.8, y: 0}
+                  rotation: 33
+
+obtaining:
+    method: FreeForStart
+
+visual:
+    trail: Shadows
+
+character_pixel_height: 40
+character_height: 140
+animations:
+    idle:
+        folder: Idle
+        offset:
+            - {x: -0.1, y: 0.1}
+    walk:
+        folder: Movement
+        offset:
+            - {x: -0.1, y: 0.1}
+    dash:
+        folder: Movement
+        offset:
+            - {x: -0.1, y: 0.1}
+    die:
+        folder: Die
+        offset:
+            - {x: 0, y: 0}
+    attack1:
+        folder: Attack
+        offset:
+            - {x: 0, y: 0}
+
+localization:
+    ru:
+        name: Какая то чел...
+        description: А нету дескриптиона

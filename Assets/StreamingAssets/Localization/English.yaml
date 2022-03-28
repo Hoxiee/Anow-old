@@ -28,8 +28,8 @@ menu.settings.setting.fps: FPS
 
 # MENU MOD MANAGER
 menu.mod_manager.menu_name: MODS
-menu.mod_manager.tab.mods: MODS
-menu.mod_manager.tab.editor: EDITOR
+menu.mod_manager.tab.discover: DISCOVER
+menu.mod_manager.tab.collection: COLLECTION
 menu.mod_manager.by: By
 menu.mod_manager.not_loaded: Not loaded
 menu.mod_manager.no_mods_loaded: NO MODS LOADED
