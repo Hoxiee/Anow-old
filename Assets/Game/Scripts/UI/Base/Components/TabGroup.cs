@@ -1,12 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
+﻿using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
 
 namespace Game.Scripts.UI.Base.Components
 {
-    [AddComponentMenu("Anow/UI/Tab Group", 38)]
+    [AddComponentMenu("Anow/UI/Tab/Tab Group", 38)]
     public class TabGroup : MonoBehaviour
     {
         [Header("General")]

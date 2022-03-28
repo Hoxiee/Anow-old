@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Game.Scripts.UI.Base.Components
 {
-    [AddComponentMenu("Anow/UI/UI Tweener", 38)]
+    [AddComponentMenu("Anow/UI/Animation/UI Tweener", 38)]
     public class UITweener : MonoBehaviour
     {
         [Header("General")]
