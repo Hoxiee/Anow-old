@@ -484,6 +484,7 @@ MonoBehaviour:
   - {fileID: 818346669409775550, guid: 60d7fb3755c30134398a5ab717dfb074, type: 3}
   - {fileID: 309414975910876461, guid: 585744e1a89346f46a284b8b83f82953, type: 3}
   menuObjects: []
+  dialog: {fileID: 8030016485959801687, guid: 5dfc8b48beba2384c958a267ff3eeb61, type: 3}
 --- !u!1 &28035093
 GameObject:
   m_ObjectHideFlags: 0
