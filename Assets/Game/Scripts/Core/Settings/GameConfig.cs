@@ -46,10 +46,11 @@ namespace Game.Scripts.Core.Settings
 
             #region GAME
             
-            internal static string ModFolder { get; } = Path.Combine(Application.platform == RuntimePlatform.Android 
-                    ? Application.persistentDataPath
-                    : Application.dataPath,
-                "Mods");
+#if UNITY_STANDALONE
+            internal static string ModFolder { get; } = Path.Combine(Application.dataPath, "Mods");
+#elif UNITY_ANDROID
+            internal static string ModFolder { get; } = Path.Combine(Application.persistentDataPath, "Mods");
+#endif
             internal static string Language { get; private set; }
             internal static bool DiscordRichPresence { get; private set; }
             internal static bool FPSEnabled { get; private set; }
