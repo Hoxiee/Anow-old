@@ -7,7 +7,7 @@ using Game.Scripts.Core.Settings;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace Game.Scripts.UI.ModManagerUI
+namespace Game.Scripts.UI.ModManager
 {
     public class ModManagerMenu : Menu
     {
