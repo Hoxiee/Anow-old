@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -19,6 +20,8 @@ namespace Game.Scripts._DEBUG_
 
         public bool Logging => logging;
 
+        private bool _logUpdated;
+
         private void Awake()
         {
             Application.logMessageReceived += ConsoleLog;
@@ -34,6 +37,15 @@ namespace Game.Scripts._DEBUG_
             if (Input.GetKeyDown(KeyCode.LeftAlt))
             {
                 ToggleConsole();
+            }
+
+            if (_logUpdated)
+            {
+                _logUpdated = false;
+                
+                var logString = string.Empty;
+                _logLines.ForEach(x => logString += $"\n{x}");
+                consoleLogText.text = logString;
             }
         }
 
@@ -69,9 +81,7 @@ namespace Game.Scripts._DEBUG_
                 _logLines.RemoveAt(0);
             }
 
-            var logString = string.Empty;
-            _logLines.ForEach(x => logString += $"\n{x}");
-            consoleLogText.text = logString;
+            _logUpdated = true;
         }
     }
 }
