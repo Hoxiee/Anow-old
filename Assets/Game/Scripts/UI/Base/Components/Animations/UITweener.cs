@@ -1,9 +1,9 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
 
-namespace Game.Scripts.UI.Base.Components
+namespace Game.Scripts.UI.Base.Components.Animations
 {
-    [AddComponentMenu("Anow/UI/Animation/UI Tweener", 38)]
+    [AddComponentMenu("Anow/UI/Animations/UI Tweener", 38)]
     public class UITweener : MonoBehaviour
     {
         [Header("General")]
