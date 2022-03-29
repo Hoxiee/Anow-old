@@ -8,7 +8,9 @@ namespace Game.Scripts.Core.Mods
     public class ModLoader : MonoBehaviour
     {
         internal static ModLoader Instance { get; private set; }
-        
+
+        [SerializeField] private bool loadMods = true;
+        [Space]
         [SerializeField] private ModStorageSO modStorage;
 
         public ModStorageSO ModStorage => modStorage;
@@ -27,29 +29,39 @@ namespace Game.Scripts.Core.Mods
             }
 
             ClearMods();
-            
-            if (!Directory.Exists(GameConfig.Settings.ModFolder))
-            {
-                Directory.CreateDirectory(GameConfig.Settings.ModFolder);
-                return;
-            }
-            
-            var modDirectories = new DirectoryInfo(GameConfig.Settings.ModFolder).GetDirectories();
 
+            InitMods(loadMods ? ModType.All : ModType.OnlyBase);
+        }
+
+        private void OnDestroy()
+        {
+            ClearMods();
+        }
+
+        private void InitMods(ModType modType)
+        {
+            if (!Directory.Exists(GameConfig.ModFolder))
+            {
+                Directory.CreateDirectory(GameConfig.ModFolder);
+                return; // TODO: Make auto-downloading base mod
+            }
+
+            var modDirectories = new DirectoryInfo(GameConfig.ModFolder).GetDirectories();
+            
             foreach (var modDirectory in modDirectories)
             {
                 TryLoadMod(modDirectory.Name);
             }
         }
 
-        public void ClearMods()
+        private void ClearMods()
         {
             modStorage.Clear();
         }
 
         private void TryLoadMod(string modDirectory)
         {
-            var modInfoPath = Path.Combine(GameConfig.Settings.ModFolder, modDirectory, "modinfo.yaml");
+            var modInfoPath = Path.Combine(GameConfig.ModFolder, modDirectory, "modinfo.yaml");
             
             if (!File.Exists(modInfoPath))
                 return;
@@ -67,6 +79,12 @@ namespace Game.Scripts.Core.Mods
             
             modInfo.Init(modDirectory);
             modStorage.AddMod(modInfo);
+        }
+        
+        private enum ModType
+        {
+            All,
+            OnlyBase,
         }
     }
 }

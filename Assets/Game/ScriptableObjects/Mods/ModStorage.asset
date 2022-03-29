@@ -13,6 +13,67 @@ MonoBehaviour:
   m_Name: ModStorage
   m_EditorClassIdentifier: 
   mods:
+  - <Id>k__BackingField: Anow
+    <Name>k__BackingField: Anow
+    <Version>k__BackingField: 1.0.0
+    <GameVersion>k__BackingField: 1.0.0
+    <Author>k__BackingField: Anow
+    <AuthorLink>k__BackingField: 
+    <Description>k__BackingField: Basic content for Anow.
+    <Icon>k__BackingField: {fileID: 21300000, guid: e012186763e3f0449a94da0d34119d98,
+      type: 3}
+    <Images>k__BackingField:
+    - {fileID: 21300000, guid: 3db8d8d62014eb445b96faad74402a76, type: 3}
+    - {fileID: 21300000, guid: 19910ba55831bcb4982d5d473abd799f, type: 3}
+    characters:
+    - Id: FirstCharacter
+      ModId: Anow
+      IconPath: icon.png
+      Data:
+        Hp: 15
+        Def: 10
+        DefRegen: 5
+        Speed: 1
+        Dash:
+          Type: 1
+          Stamina: 10
+          Length: 5
+          Cooldown: 0.3
+          Regen: 3
+      Attack:
+        Weapon: 2
+        Critical: 0.5
+        CriticalChance: 0.05
+      Obtaining:
+        Method: 1
+        Currency: 0
+        Cost: 10
+        Rare: 0
+        Chance: 0.1
+        Materials: []
+        PortalLevel: 1
+      Visual:
+        Trail: 2
+        Color: {r: 0.1254902, g: 0.1254902, b: 0.1254902, a: 0.33333334}
+        Width: 0.75
+        ColorHtml: '#20202055'
+      Art: {fileID: 0}
+      CharacterPixelHeight: 30
+      CharacterHeight: 180
+      ArtPath: art.png
+    companions: []
+    enemies: []
+    items: []
+    weaponParts: []
+    <ModFolderName>k__BackingField: Anow
+    ComponentPaths:
+      <Characters>k__BackingField:
+      - Characters/First/FirstCharacter.yaml
+      <Companions>k__BackingField: []
+      <Enemies>k__BackingField: []
+      <Items>k__BackingField: []
+      <WeaponParts>k__BackingField: []
+    NotLoadedComponents: []
   - <Id>k__BackingField: Example
     <Name>k__BackingField: Example Mod
     <Version>k__BackingField: 1.0.0
@@ -55,9 +116,9 @@ MonoBehaviour:
         PortalLevel: 1
       Visual:
         Trail: 2
-        ColorHtml: '#20202055'
         Color: {r: 0.1254902, g: 0.1254902, b: 0.1254902, a: 0.33333334}
         Width: 0.75
+        ColorHtml: '#20202055'
       Art: {fileID: 0}
       CharacterPixelHeight: 30
       CharacterHeight: 180
@@ -90,9 +151,9 @@ MonoBehaviour:
         PortalLevel: 1
       Visual:
         Trail: 2
-        ColorHtml: '#80FF00C7'
         Color: {r: 0.5019608, g: 1, b: 0, a: 0.78039217}
         Width: 0.9
+        ColorHtml: '#80FF00C7'
       Art: {fileID: 0}
       CharacterPixelHeight: 50
       CharacterHeight: 200
@@ -127,9 +188,9 @@ MonoBehaviour:
         PortalLevel: 1
       Visual:
         Trail: 2
-        ColorHtml: '#00000000'
         Color: {r: 0.5, g: 0.5, b: 0.5, a: 0.66}
         Width: 0.9
+        ColorHtml: '#00000000'
       Art: {fileID: 0}
       CharacterPixelHeight: 50
       CharacterHeight: 200
@@ -162,9 +223,9 @@ MonoBehaviour:
         PortalLevel: 1
       Visual:
         Trail: 2
-        ColorHtml: '#00000000'
         Color: {r: 0.5, g: 0.5, b: 0.5, a: 0.66}
         Width: 0.9
+        ColorHtml: '#00000000'
       Art: {fileID: 0}
       CharacterPixelHeight: 40
       CharacterHeight: 140

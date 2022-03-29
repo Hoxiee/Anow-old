@@ -1,0 +1,11 @@
+id: Anow
+name: Anow
+version: 1.0.0
+game_version: 1.0.0
+author: Anow
+description: Basic content for Anow.
+icon: anow.png
+
+components: 
+    characters:
+        - Characters/First/FirstCharacter.yaml

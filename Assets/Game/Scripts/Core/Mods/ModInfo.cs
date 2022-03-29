@@ -61,14 +61,14 @@ namespace Game.Scripts.Core.Mods
             if (!string.IsNullOrEmpty(ModIconPath))
             {
                 Icon = SpriteLoader.TryLoadSprite(
-                    Path.Combine(GameConfig.Settings.ModFolder, ModFolderName, ModIconPath),
+                    Path.Combine(GameConfig.ModFolder, ModFolderName, ModIconPath),
                     FilterMode.Bilinear);
             }
 
-            if (Directory.Exists(Path.Combine(GameConfig.Settings.ModFolder, ModFolderName, "Images")))
+            if (Directory.Exists(Path.Combine(GameConfig.ModFolder, ModFolderName, "Images")))
             {
                 var images = Directory.GetFiles(
-                    Path.Combine(GameConfig.Settings.ModFolder, ModFolderName, "Images"),
+                    Path.Combine(GameConfig.ModFolder, ModFolderName, "Images"),
                     "*.png");
                 if (images.Length > 0)
                 {

@@ -14,6 +14,12 @@ namespace Game.Scripts.Core.Settings
         internal static float DefaultSpeedModifier => 10f;
         internal static float DefaultDashingTime => 0.2f;
         internal static float DefaultAnimationFramerate => 8f;
+        
+#if UNITY_STANDALONE
+        internal static string ModFolder => Path.Combine(Application.dataPath, "Mods");
+#elif UNITY_ANDROID
+        internal static string ModFolder => Path.Combine(Application.persistentDataPath, "Mods");
+#endif
         #endregion
 
         private void Awake()
@@ -32,7 +38,7 @@ namespace Game.Scripts.Core.Settings
 
         private void Start()
         {
-            Settings.SetLanguage(PlayerPrefs.GetString("Settings.Language", "English"));
+            Settings.SetLanguage(PlayerPrefs.GetString("Settings.Language", "english"));
             Settings.SetDiscordRichPresence(PlayerPrefs.GetInt("Settings.DiscordRP", 1) != 0);
             Settings.SetFPSCounter(PlayerPrefs.GetInt("Settings.FPSCounter", 0) != 0);
             Settings.SetVSync(PlayerPrefs.GetInt("Settings.VSync", 0) != 0);
@@ -46,11 +52,6 @@ namespace Game.Scripts.Core.Settings
 
             #region GAME
             
-#if UNITY_STANDALONE
-            internal static string ModFolder { get; } = Path.Combine(Application.dataPath, "Mods");
-#elif UNITY_ANDROID
-            internal static string ModFolder { get; } = Path.Combine(Application.persistentDataPath, "Mods");
-#endif
             internal static string Language { get; private set; }
             internal static bool DiscordRichPresence { get; private set; }
             internal static bool FPSEnabled { get; private set; }
@@ -65,10 +66,12 @@ namespace Game.Scripts.Core.Settings
 
             internal static void SetLanguage(string lang)
             {
-                lang = GameLocalization.Languages.Find(language => language.Name == lang).Name;
+                lang = GameLocalization.Languages
+                    .Find(language => string.Equals(language.Name, lang, StringComparison.CurrentCultureIgnoreCase))
+                    .Name;
 
                 Language = string.IsNullOrEmpty(lang)
-                    ? "English"
+                    ? "english"
                     : lang;
                 
                 PlayerPrefs.SetString("Settings.Language", Language);

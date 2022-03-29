@@ -65,6 +65,6 @@ animations:
     #         - {x: 0, y: 0}
 
 localization:
-    en:
+    english:
         name: Selicy
         description: Selicy from "One Step From Eden".

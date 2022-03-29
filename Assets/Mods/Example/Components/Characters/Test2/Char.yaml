@@ -55,6 +55,6 @@ animations:
             - {x: 0, y: 0}
 
 localization:
-    ru:
+    russian:
         name: Какая то чел...
         description: А нету дескриптиона

@@ -26,7 +26,7 @@ namespace Game.Scripts.Core.Mods.Components
         {
             base.Init(modId, modPath, componentPath);
             
-            var absComponentPath = Path.Combine(GameConfig.Settings.ModFolder, modPath, componentPath);
+            var absComponentPath = Path.Combine(modPath, componentPath);
 
             if (Data is null || Attack is null)
             {

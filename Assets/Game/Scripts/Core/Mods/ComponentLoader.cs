@@ -30,7 +30,7 @@ namespace Game.Scripts.Core.Mods
             foreach (var componentPath in componentPathList)
             {
                 var yamlFilePath =
-                    Path.Combine(GameConfig.Settings.ModFolder, _modPath, "Components", componentPath);
+                    Path.Combine(GameConfig.ModFolder, _modPath, "Components", componentPath);
 
                 if (!File.Exists(yamlFilePath))
                 {
@@ -51,7 +51,9 @@ namespace Game.Scripts.Core.Mods
                 }
 
                 deserialized.Init(
-                    modId, _modPath, Path.GetDirectoryName(componentPath) ?? string.Empty);
+                    modId, 
+                    Path.Combine(GameConfig.ModFolder, _modPath), 
+                    Path.GetDirectoryName(componentPath) ?? string.Empty);
                 
                 if (deserialized.IsLoaded == false && deserialized.NotLoadedInfo != null)
                 {

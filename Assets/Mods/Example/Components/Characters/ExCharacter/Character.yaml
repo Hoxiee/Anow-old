@@ -105,12 +105,10 @@ animations:
 # then will be used english localization.
 #
 # If doent't exist englis localization, then will be used component id.
-#
-# English [en] localization is required
-localization: #[en, ru]
-    en:
+localization:
+    english:
         name: <color=#f8d210>Example character</color> # [2-48]
         description: Example character.
-    ru:
+    russian:
         name: <color=#f8d210>Пример персонажа</color> # [2-48]
         description: Пример персонажа.

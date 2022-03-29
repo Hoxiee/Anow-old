@@ -1,7 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using Game.Scripts.Core.Localization;
 using Game.Scripts.Core.Settings;
 using Game.Scripts.Core.Tools;
 using UnityEngine;
@@ -32,7 +31,7 @@ namespace Game.Scripts.Core.Mods
 
             Localization ??= new Dictionary<string, Dictionary<string, string>>();
 
-            var absComponentPath = Path.Combine(GameConfig.Settings.ModFolder, modPath, "Components", componentPath);
+            var absComponentPath = Path.Combine(modPath, "Components", componentPath);
 
             if (Id.Length < 3 || Id.Length > 48)
             {
@@ -77,6 +76,11 @@ namespace Game.Scripts.Core.Mods
 
         internal string GetLocalizedString(string key)
         {
+            if (Localization == null)
+            {
+                return $"key:{key}";
+            }
+            
             if (Localization.ContainsKey(GameConfig.Settings.Language))
             {
                 if (Localization[GameConfig.Settings.Language].ContainsKey(key))
@@ -84,11 +88,11 @@ namespace Game.Scripts.Core.Mods
                     return Localization[GameConfig.Settings.Language][key];
                 }
             }
-            else if (Localization.ContainsKey("English"))
+            else if (Localization.ContainsKey("english"))
             {
-                if (Localization["English"].ContainsKey(key))
+                if (Localization["english"].ContainsKey(key))
                 {
-                    return Localization["English"][key];
+                    return Localization["english"][key];
                 }
             }
             else if (Localization.FirstOrDefault().Value != null && Localization.First().Value.ContainsKey(key))
