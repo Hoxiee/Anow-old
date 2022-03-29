@@ -545,6 +545,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   resetOnDisable: 1
   selectFirstTab: 1
+  wrapping: 0
   allowOFF: 0
   selectedTab: {fileID: 0}
   tabButtons:
@@ -1184,6 +1185,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   resetOnDisable: 0
   selectFirstTab: 0
+  wrapping: 0
   allowOFF: 1
   selectedTab: {fileID: 0}
   tabButtons: []
