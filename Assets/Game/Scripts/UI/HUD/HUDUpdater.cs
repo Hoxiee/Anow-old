@@ -1,5 +1,4 @@
 ﻿using System.Collections.Generic;
-using Game.Scripts.Core.Mods;
 using Game.Scripts.Core.Mods.Components;
 using Game.Scripts.Gameplay.Player;
 using UnityEngine;
@@ -18,7 +17,7 @@ namespace Game.Scripts.UI.HUD
         [Header("Dash")]
         [SerializeField] private GameObject dashBar;
         [SerializeField] private GameObject dashContent;
-        [SerializeField] private GameObject dashBarPrefab;
+        [SerializeField] private GameObject dashBarTemplate;
         [SerializeField] private Text regenTimerText;
 
         private PlayerBehaviour _player;
@@ -135,9 +134,10 @@ namespace Game.Scripts.UI.HUD
 
                 for (var i = 0; i < _player.CurrentCharacter.Stamina; i++)
                 {
-                    var image = Instantiate(dashBarPrefab, Vector3.zero, Quaternion.identity, dashContent.transform);
+                    var barObject = Instantiate(dashBarTemplate, Vector3.zero, Quaternion.identity, dashContent.transform);
 
-                    _dashBarImagePool.Add(image.GetComponentInChildren<Image>());
+                    barObject.SetActive(true);
+                    _dashBarImagePool.Add(barObject.GetComponentInChildren<Image>());
                 }
 
                 _player.CurrentCharacter.OnStatsChanged += OnUpdateDashBarUI;
