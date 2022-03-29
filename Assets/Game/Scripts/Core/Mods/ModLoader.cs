@@ -83,11 +83,5 @@ namespace Game.Scripts.Core.Mods
             modInfo.Init(modDirectory);
             modStorage.AddMod(modInfo);
         }
-        
-        private enum ModType
-        {
-            All,
-            OnlyBase,
-        }
     }
 }
