@@ -29,8 +29,7 @@ namespace Game.Scripts.Core.Mods
             }
 
             ClearMods();
-
-            InitMods(loadMods ? ModType.All : ModType.OnlyBase);
+            InitMods();
         }
 
         private void OnDestroy()
@@ -38,19 +37,23 @@ namespace Game.Scripts.Core.Mods
             ClearMods();
         }
 
-        private void InitMods(ModType modType)
+        private void InitMods()
         {
-            if (!Directory.Exists(GameConfig.ModFolder))
+            if (loadMods)
             {
-                Directory.CreateDirectory(GameConfig.ModFolder);
-                return; // TODO: Make auto-downloading base mod
-            }
 
-            var modDirectories = new DirectoryInfo(GameConfig.ModFolder).GetDirectories();
-            
-            foreach (var modDirectory in modDirectories)
-            {
-                TryLoadMod(modDirectory.Name);
+                if (!Directory.Exists(GameConfig.ModFolder))
+                {
+                    Directory.CreateDirectory(GameConfig.ModFolder);
+                    return; // TODO: Make auto-downloading base mod
+                }
+
+                var modDirectories = new DirectoryInfo(GameConfig.ModFolder).GetDirectories();
+
+                foreach (var modDirectory in modDirectories)
+                {
+                    TryLoadMod(modDirectory.Name);
+                }
             }
         }
 
