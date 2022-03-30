@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: dc1576bebeb40574eb471e713852ecd0
+guid: 68a36acf4b757c24cb9921007a521230
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -9,7 +9,7 @@ TrueTypeFontImporter:
   characterPadding: 1
   includeFontData: 1
   fontNames:
-  - Alte DIN 1451 Mittelschrift
+  - Rounds Black
   fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0

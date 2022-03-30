@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 7cac1429046264d4f80dd5cfcd0a5e58
+guid: f2e7554b571e0e04d9107236d728fe18
 TrueTypeFontImporter:
   externalObjects: {}
   serializedVersion: 4
@@ -9,7 +9,7 @@ TrueTypeFontImporter:
   characterPadding: 1
   includeFontData: 1
   fontNames:
-  - PT Sans Caption
+  - Arkhip
   fallbackFontReferences: []
   customCharacters: 
   fontRenderingMode: 0
