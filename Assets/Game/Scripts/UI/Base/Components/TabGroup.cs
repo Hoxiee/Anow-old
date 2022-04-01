@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
 
@@ -9,7 +10,7 @@ namespace Game.Scripts.UI.Base.Components
     {
         [Header("General")]
         [SerializeField] private bool resetOnDisable;
-        [SerializeField] private bool selectFirstTab;
+        [SerializeField] private TabSelection tabSelection;
         [SerializeField] private bool wrapping;
         [SerializeField] private bool allowOFF;
         
@@ -23,15 +24,34 @@ namespace Game.Scripts.UI.Base.Components
         {
             if (tabButtons.Count <= 0) return;
 
-            for (var i = 0; i < tabButtons.Count; i++)
+            switch (tabSelection)
             {
-                if (selectFirstTab && selectedTab == null && tabButtons[i].Interactable)
+                case TabSelection.First:
                 {
-                    OnTabSelected(tabButtons[i]);
+                    foreach (var tab in tabButtons)
+                    {
+                        SelectFirstInteractableTab(tab);
+                    }
+
+                    break;
                 }
-                else if (tabButtons[i] != selectedTab)
+                case TabSelection.Last:
                 {
-                    tabButtons[i].Deselect();
+                    for (var tabIndex = tabButtons.Count - 1; tabIndex >= 0; tabIndex--)
+                    {
+                        SelectFirstInteractableTab(tabButtons[tabIndex]);
+                    }
+
+                    break;
+                }
+                case TabSelection.None:
+                {
+                    foreach (var tab in tabButtons)
+                    {
+                        tab.Deselect();
+                    }
+
+                    break;
                 }
             }
         }
@@ -59,7 +79,7 @@ namespace Game.Scripts.UI.Base.Components
                 return;
             }
 
-            if (selectFirstTab && selectedTab == null)
+            if (tabSelection != TabSelection.None && selectedTab == null)
             {
                 OnTabSelected(button);
                 return;
@@ -139,6 +159,25 @@ namespace Game.Scripts.UI.Base.Components
             
             selectedTab = button;
             selectedTab.Select();
+        }
+        
+        private void SelectFirstInteractableTab(TabButton tab)
+        {
+            if (selectedTab == null && tab.Interactable)
+            {
+                OnTabSelected(tab);
+            }
+            else
+            {
+                tab.Deselect();
+            }
+        }
+
+        public enum TabSelection
+        {
+            None,
+            First,
+            Last,
         }
     }
 }

@@ -896,8 +896,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 79fc42665a4946b79ef66ed9f494baca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  resetOnDisable: 0
-  selectFirstTab: 1
+  resetOnDisable: 1
+  tabSelection: 1
   wrapping: 0
   allowOFF: 0
   selectedTab: {fileID: 0}

@@ -28,9 +28,12 @@ menu.settings.setting.fps: FPS
 
 # MENU MOD MANAGER
 menu.mod_manager.menu_name: МОДИФИКАЦИИ
+menu.mod_manager.tab.discover: ИССЛЕДОВАТЬ
+menu.mod_manager.tab.collection: КОЛЛЕКЦИЯ
+menu.mod_manager.tab.profile: ПРОФИЛЬ
 menu.mod_manager.by: "Автор:"
 menu.mod_manager.not_loaded: Не загружено
-menu.mod_manager.no_mods_loaded: НЕТ ЗАГРУЖЕННЫХ МОДОВ
+menu.mod_manager.no_mods: НЕТ МОДИФИКАЦИЙ
 menu.mod_manager.control_bar.components: КОМПОНЕНТЫ
 menu.mod_manager.control_bar.description: ОПИСАНИЕ
 

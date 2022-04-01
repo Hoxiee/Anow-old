@@ -28,9 +28,12 @@ menu.settings.setting.fps: FPS
 
 # MENU MOD MANAGER
 menu.mod_manager.menu_name: 游戏修改
+menu.mod_manager.tab.discover: 发现
+menu.mod_manager.tab.collection: 收藏
+menu.mod_manager.tab.profile: 轮廓
 menu.mod_manager.by: "作者:"
 menu.mod_manager.not_loaded: 未加载
-menu.mod_manager.no_mods_loaded: 没有加载游戏更改
+menu.mod_manager.no_mods: 没有修改
 menu.mod_manager.control_bar.components: 组件
 menu.mod_manager.control_bar.description: 资料描述
 

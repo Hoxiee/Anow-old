@@ -1,4 +1,5 @@
 ﻿using Game.Scripts.Core.Mods;
+using Game.Scripts.UI.ModManager.Pages;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,10 +11,10 @@ namespace Game.Scripts.UI.ModManager
         [SerializeField] private Image tabImage;
         [SerializeField] private Text tabText;
         
-        private ModManagerMenu _menu;
+        private ModManagerCollection _menu;
         private ModInfo _modInfo;
 
-        public void Init(ModManagerMenu menu, ModInfo modInfo)
+        public void Init(ModManagerCollection menu, ModInfo modInfo)
         {
             _menu = menu;
             _modInfo = modInfo;

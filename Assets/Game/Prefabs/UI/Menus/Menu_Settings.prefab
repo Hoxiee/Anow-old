@@ -8745,7 +8745,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   resetOnDisable: 1
-  selectFirstTab: 1
+  tabSelection: 2
   wrapping: 0
   allowOFF: 0
   selectedTab: {fileID: 0}

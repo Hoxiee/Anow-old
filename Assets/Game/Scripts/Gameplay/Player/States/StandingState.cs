@@ -1,5 +1,4 @@
 using Game.Scripts.Gameplay.Player.Character;
-using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace Game.Scripts.Gameplay.Player.States
