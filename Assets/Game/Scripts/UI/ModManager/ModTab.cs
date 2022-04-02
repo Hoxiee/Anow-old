@@ -30,13 +30,11 @@ namespace Game.Scripts.UI.ModManager
         public void UpdateModDetails()
         {
             _menu.UpdateDetails(_modInfo);
-            Debug.Log($"Add - {_modInfo.Name}");
         }
 
         public void ClearModDetails()
         {
             _menu.ClearDetails();
-            Debug.Log($"Clear - {_modInfo.Name}");
         }
     }
 }
