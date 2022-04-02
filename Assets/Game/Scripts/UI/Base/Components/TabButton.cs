@@ -17,10 +17,7 @@ namespace Game.Scripts.UI.Base.Components
 
         private void Start()
         {
-            if (tabGroup == null)
-            {
-                tabGroup = GetComponentInParent<TabGroup>();
-            }
+            tabGroup ??= GetComponentInParent<TabGroup>();
             
             tabGroup.Subscribe(this);
         }
@@ -36,7 +33,7 @@ namespace Game.Scripts.UI.Base.Components
         {
             if (interactable == false) return;
             
-            tabGroup.OnTabSelected(this);
+            tabGroup.SelectTab(this);
         }
 
         public void OnPointerExit(PointerEventData eventData)

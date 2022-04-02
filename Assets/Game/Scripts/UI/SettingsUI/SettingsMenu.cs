@@ -61,11 +61,6 @@ namespace Game.Scripts.UI.SettingsUI
             }
         }
 
-        public void Button_Back()
-        {
-            _menuManager.ShowLast();
-        }
-
         [System.Serializable]
         private class SettingsGame
         {

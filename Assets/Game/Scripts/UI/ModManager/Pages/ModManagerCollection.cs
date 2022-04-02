@@ -42,11 +42,6 @@ namespace Game.Scripts.UI.ModManager.Pages
         private void Awake()
         {
             GameConfig.Settings.LanguageUpdated += Localize;
-        }
-
-        private void Start()
-        {
-            LayoutRebuilder.ForceRebuildLayoutImmediate(sectionControlLayout);
             
             DestroyModTabs();
             InstantiateModTabs();
@@ -63,7 +58,10 @@ namespace Game.Scripts.UI.ModManager.Pages
                 hasMods.gameObject.SetActive(false);
                 noMods.gameObject.SetActive(true);
             }
-            
+        }
+
+        private void Start()
+        {
             LayoutRebuilder.ForceRebuildLayoutImmediate(sectionControlLayout);
         }
 
@@ -187,8 +185,8 @@ namespace Game.Scripts.UI.ModManager.Pages
             foreach (var mod in ModLoader.Instance.ModStorage.Mods.OrderBy(mod => mod.Name).ToList())
             {
                 var modTab = Instantiate(modTabTemplate, modTabGroupContent.transform);
-                modTab.Init(this, mod);
                 modTab.gameObject.SetActive(true);
+                modTab.Init(this, mod);
             }
         }
 

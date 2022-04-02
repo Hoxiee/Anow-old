@@ -5,6 +5,7 @@ using UnityEngine.UI;
 
 namespace Game.Scripts.UI.ModManager
 {
+    [RequireComponent(typeof(TabButton))]
     public class ModTab : MonoBehaviour
     {
         [Header("Visual")]
@@ -29,11 +30,13 @@ namespace Game.Scripts.UI.ModManager
         public void UpdateModDetails()
         {
             _menu.UpdateDetails(_modInfo);
+            Debug.Log($"Add - {_modInfo.Name}");
         }
 
         public void ClearModDetails()
         {
             _menu.ClearDetails();
+            Debug.Log($"Clear - {_modInfo.Name}");
         }
     }
 }
