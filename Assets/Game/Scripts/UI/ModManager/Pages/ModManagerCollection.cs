@@ -48,7 +48,7 @@ namespace Game.Scripts.UI.ModManager.Pages
             
             descriptionText.gameObject.SetActive(true);
             
-            if (ModLoader.Instance != null && ModLoader.Instance.ModStorage.Mods.Count > 0)
+            if (ModLoader.ModStorage.Mods.Count > 0)
             {
                 hasMods.gameObject.SetActive(true);
                 noMods.gameObject.SetActive(false);
@@ -180,9 +180,9 @@ namespace Game.Scripts.UI.ModManager.Pages
 
         private void InstantiateModTabs()
         {
-            if (ModLoader.Instance.ModStorage.Mods.Count == 0) return;
+            if (ModLoader.ModStorage.Mods.Count == 0) return;
 
-            foreach (var mod in ModLoader.Instance.ModStorage.Mods.OrderBy(mod => mod.Name).ToList())
+            foreach (var mod in ModLoader.ModStorage.Mods.OrderBy(mod => mod.Name).ToList())
             {
                 var modTab = Instantiate(modTabTemplate, modTabGroupContent.transform);
                 modTab.gameObject.SetActive(true);

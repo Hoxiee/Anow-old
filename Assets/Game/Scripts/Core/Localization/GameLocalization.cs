@@ -9,34 +9,30 @@ namespace Game.Scripts.Core.Localization
 {
     public class GameLocalization : MonoBehaviour
     {
-        internal static GameLocalization Instance { get; private set; }
+        private static GameLocalization _instance;
 
         internal static Language CurrentLanguage { get; private set; }
         internal static List<Language> Languages { get; } = new List<Language>();
 
-        private const string DefaultLanguage = "English";
-
         private void Awake()
         {
-            if (Instance == false)
+            if (_instance == false)
             {
-                Instance = this;
-                DontDestroyOnLoad(Instance);
+                _instance = this;
+                transform.SetParent(null);
+                DontDestroyOnLoad(_instance);
             }
             else
             {
                 Destroy(gameObject);
                 return;
             }
-
+            
             LoadLanguages(false);
-
-            if (Languages.Count > 0)
-            {
-                GameConfig.Settings.LanguageUpdated += OnLanguageUpdated;
-            }
+            
+            GameConfig.Settings.LanguageUpdated += OnLanguageUpdated;
         }
-
+        
         private void OnDestroy()
         {
             GameConfig.Settings.LanguageUpdated -= OnLanguageUpdated;
@@ -44,23 +40,23 @@ namespace Game.Scripts.Core.Localization
 
         public static List<string> GetAvailableLanguageNames()
         {
-            return Languages.Select(locale => locale.Name).ToList();
+            return Languages.Select(lang => lang.Name).ToList();
         }
 
         public static string GetLocalizedString(string key)
         {
-            var value = 
-                CurrentLanguage.GetString(key) ?? 
-                Languages.Find(lang => lang.Name == DefaultLanguage).GetString(key);
+            var value = CurrentLanguage.Keys.ContainsKey(key)
+                ? CurrentLanguage.GetString(key)
+                : Languages.Find(lang => lang.Name == GameConfig.DefaultLanguage).GetString(key);
 
             return value;
         }
 
         private static void OnLanguageUpdated()
         {
-            var languageIndex = GetAvailableLanguageNames().Contains(GameConfig.Settings.Language)
+            var languageIndex = Languages.Select(lang => lang.Name).Contains(GameConfig.Settings.Language)
                 ? Languages.FindIndex(lang => lang.Name == GameConfig.Settings.Language)
-                : Languages.FindIndex(lang => lang.Name == DefaultLanguage);
+                : Languages.FindIndex(lang => lang.Name == GameConfig.DefaultLanguage);
             
             if (Languages[languageIndex].Keys.Count == 0)
             {
@@ -87,7 +83,8 @@ namespace Game.Scripts.Core.Localization
         {
             var loadedLanguage = new Language(Path.GetFileNameWithoutExtension(langFile.Name), langFile.FullName);
 
-            if (loadKeys || loadedLanguage.Name == GameConfig.Settings.Language || loadedLanguage.Name == DefaultLanguage)
+            if (loadKeys || loadedLanguage.Name == GameConfig.Settings.Language ||
+                loadedLanguage.Name == GameConfig.DefaultLanguage)
             {
                 loadedLanguage.LoadKeys();
             }
@@ -104,7 +101,7 @@ namespace Game.Scripts.Core.Localization
 
             public Language(string name, string languageFilePath)
             {
-                Name = name;
+                Name = name.ToLower();
                 Keys = new Dictionary<string, string>();
                 
                 _languageFilePath = languageFilePath;
@@ -116,11 +113,19 @@ namespace Game.Scripts.Core.Localization
                 
                 Keys = YamlDeserializer
                     .TryDeserialize<Dictionary<string, string>>(new FileInfo(_languageFilePath).OpenText());
+                
+                #if UNITY_EDITOR && _debugMode == true
+                Debug.Log($"[<color=lime>LOCALIZATION</color>] Loaded keys - <color=yellow>{Name}</color>");
+                #endif
             }
 
             public string GetString(string key)
             {
-                var value = Keys.ContainsKey(key) ? Keys[key] : null;
+                var value = Keys != null 
+                    ? Keys.ContainsKey(key) 
+                        ? Keys[key] 
+                        : null 
+                    : null;
                 
                 #if UNITY_EDITOR
                 if (value == null)

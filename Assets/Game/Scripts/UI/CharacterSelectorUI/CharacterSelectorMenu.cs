@@ -79,9 +79,9 @@ namespace Game.Scripts.UI.CharacterSelectorUI
 
         private void InstantiateCharacterCards()
         {
-            if (ModLoader.Instance.ModStorage.AllCharacters.Count == 0) return;
+            if (ModLoader.ModStorage.AllCharacters.Count == 0) return;
 
-            foreach (var character in ModLoader.Instance.ModStorage.AllCharacters.OrderBy(ch => ch.Id).ToList())
+            foreach (var character in ModLoader.ModStorage.AllCharacters.OrderBy(ch => ch.Id).ToList())
             {
                 Instantiate(characterCardPrefab, contentGroup.transform).Init(character);
             }

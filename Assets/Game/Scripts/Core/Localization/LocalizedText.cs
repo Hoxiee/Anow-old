@@ -18,12 +18,9 @@ namespace Game.Scripts.Core.Localization
         {
             _text = GetComponent<Text>();
 
-            GameConfig.Settings.LanguageUpdated += Localize;
-        }
-
-        private void OnEnable()
-        {
             Localize();
+            
+            GameConfig.Settings.LanguageUpdated += Localize;
         }
 
         private void OnDestroy()
@@ -41,6 +38,7 @@ namespace Game.Scripts.Core.Localization
         private void Localize()
         {
             var value = GameLocalization.GetLocalizedString(key);
+            
             if (string.IsNullOrEmpty(value) == false)
             {
                 _text.text = textType switch

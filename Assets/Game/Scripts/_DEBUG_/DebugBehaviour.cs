@@ -69,7 +69,7 @@ namespace Game.Scripts._DEBUG_
             if (Input.GetKeyDown(KeyCode.X))
             {
                 var playerSpawner = FindObjectOfType<PlayerSpawner>();
-                playerSpawner.SpawnPlayer().ChangeCharacter(ModLoader.Instance.ModStorage.AllCharacters[0]);
+                playerSpawner.SpawnPlayer().ChangeCharacter(ModLoader.ModStorage.AllCharacters[0]);
             } // ! 
             
             if (Input.GetKeyDown(KeyCode.Tab))

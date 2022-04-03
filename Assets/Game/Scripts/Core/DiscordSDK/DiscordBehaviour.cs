@@ -9,7 +9,7 @@ namespace Game.Scripts.Core.DiscordSDK
     public class DiscordBehaviour : MonoBehaviour
     {
 #if UNITY_STANDALONE
-        internal static DiscordBehaviour Instance { get; private set; }
+        private static DiscordBehaviour _instance;
         
         [Header("General")]
         [SerializeField] private string state;
@@ -38,10 +38,11 @@ namespace Game.Scripts.Core.DiscordSDK
 
         private void Awake()
         {
-            if (Instance == false)
+            if (_instance == false)
             {
-                Instance = this;
-                DontDestroyOnLoad(Instance);
+                _instance = this;
+                transform.SetParent(null);
+                DontDestroyOnLoad(_instance);
             }
             else
             {
@@ -67,26 +68,26 @@ namespace Game.Scripts.Core.DiscordSDK
         
         public static void SetState(string value)
         {
-            Instance.state = value;
+            _instance.state = value;
             
-            Instance.UpdateActivity();
+            _instance.UpdateActivity();
         }
 
         public static void SetDetails(string value)
         {
-            Instance.details = value;
+            _instance.details = value;
             
-            Instance.UpdateActivity();
+            _instance.UpdateActivity();
         }
 
         private void CreateClient()
         {
             try
             {
-                Instance._discord = new Discord.Discord(long.Parse(Instance.clientID), (ulong) CreateFlags.NoRequireDiscord);
+                _instance._discord = new Discord.Discord(long.Parse(_instance.clientID), (ulong) CreateFlags.NoRequireDiscord);
                 
-                Instance._activityManager = Instance._discord.GetActivityManager();
-                Instance._lobbyManager = Instance._discord.GetLobbyManager();
+                _instance._activityManager = _instance._discord.GetActivityManager();
+                _instance._lobbyManager = _instance._discord.GetLobbyManager();
                 
                 UpdateActivity();
             }
@@ -100,15 +101,15 @@ namespace Game.Scripts.Core.DiscordSDK
         {
             var activity = new Activity
             {
-                State = Instance.state,
-                Details = Instance.details,
+                State = _instance.state,
+                Details = _instance.details,
                 Party =
                 {
                     Id = "Test Party",
                     Size =
                     {
-                        CurrentSize = Instance.party,
-                        MaxSize = Instance.partySize
+                        CurrentSize = _instance.party,
+                        MaxSize = _instance.partySize
                     }
                 },
                 Secrets =
@@ -118,11 +119,11 @@ namespace Game.Scripts.Core.DiscordSDK
                 },
                 Assets =
                 {
-                    LargeImage = Instance.largeImage,
+                    LargeImage = _instance.largeImage,
                     LargeText = $"Anow v{Application.version}",
-                    SmallImage = Instance.smallImage,
-                    SmallText = ModLoader.Instance.ModStorage.Mods.Count > 0
-                        ? $"Loaded mods: {ModLoader.Instance.ModStorage.Mods.Count}"
+                    SmallImage = _instance.smallImage,
+                    SmallText = ModLoader.ModStorage.Mods.Count > 0
+                        ? $"Loaded mods: {ModLoader.ModStorage.Mods.Count}"
                         : "Not loaded mods"
                 },
                 Timestamps =
@@ -139,11 +140,11 @@ namespace Game.Scripts.Core.DiscordSDK
         {
             try
             {
-                Instance._discord.RunCallbacks();
+                _instance._discord.RunCallbacks();
             }
             catch
             {
-                Instance.Invoke(nameof(CreateClient), Instance.discordCheckRate);
+                _instance.Invoke(nameof(CreateClient), _instance.discordCheckRate);
             }
         }
 
@@ -151,16 +152,16 @@ namespace Game.Scripts.Core.DiscordSDK
         {
             if (GameConfig.Settings.DiscordRichPresence)
             {
-                Instance.InvokeRepeating(nameof(DiscordRun), 0, Instance.repeatRate);
+                _instance.InvokeRepeating(nameof(DiscordRun), 0, _instance.repeatRate);
             }
             else
             {
-                Instance.CancelInvoke(nameof(DiscordRun));
+                _instance.CancelInvoke(nameof(DiscordRun));
                 
-                if (Instance._discord == null) return;
+                if (_instance._discord == null) return;
                 
-                Instance._discord.Dispose();
-                Instance._discord = null;
+                _instance._discord.Dispose();
+                _instance._discord = null;
             }
         }
 #else

@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
+using System.Text;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -42,10 +42,10 @@ namespace Game.Scripts._DEBUG_
             if (_logUpdated)
             {
                 _logUpdated = false;
-                
-                var logString = string.Empty;
-                _logLines.ForEach(x => logString += $"\n{x}");
-                consoleLogText.text = logString;
+
+                var logString = new StringBuilder();
+                _logLines.ForEach(x => logString.AppendLine($"{x}"));
+                consoleLogText.text = logString.ToString();
             }
         }
 

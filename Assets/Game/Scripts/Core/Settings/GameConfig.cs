@@ -8,9 +8,10 @@ namespace Game.Scripts.Core.Settings
 {
     public class GameConfig : MonoBehaviour
     {
-        internal static GameConfig Instance { get; private set; }
+        private static GameConfig _instance;
         
         #region GAME CONFIG
+        internal static string DefaultLanguage => "english".ToLower();
         internal static float DefaultSpeedModifier => 10f;
         internal static float DefaultDashingTime => 0.2f;
         internal static float DefaultAnimationFramerate => 8f;
@@ -24,10 +25,11 @@ namespace Game.Scripts.Core.Settings
 
         private void Awake()
         {
-            if (Instance == false)
+            if (_instance == false)
             {
-                Instance = this;
-                DontDestroyOnLoad(Instance);
+                _instance = this;
+                transform.SetParent(null);
+                DontDestroyOnLoad(_instance);
             }
             else
             {
@@ -38,7 +40,12 @@ namespace Game.Scripts.Core.Settings
 
         private void Start()
         {
-            Settings.SetLanguage(PlayerPrefs.GetString("Settings.Language", "english"));
+            InitSettings();
+        }
+
+        private static void InitSettings()
+        {
+            Settings.SetLanguage(PlayerPrefs.GetString("Settings.Language", DefaultLanguage));
             Settings.SetDiscordRichPresence(PlayerPrefs.GetInt("Settings.DiscordRP", 1) != 0);
             Settings.SetFPSCounter(PlayerPrefs.GetInt("Settings.FPSCounter", 0) != 0);
             Settings.SetVSync(PlayerPrefs.GetInt("Settings.VSync", 0) != 0);
@@ -66,16 +73,14 @@ namespace Game.Scripts.Core.Settings
 
             internal static void SetLanguage(string lang)
             {
-                lang = GameLocalization.Languages
-                    .Find(language => string.Equals(language.Name, lang, StringComparison.CurrentCultureIgnoreCase))
-                    .Name;
+                lang = GameLocalization.Languages.Find(language => language.Name == lang).Name.ToLower();
 
                 Language = string.IsNullOrEmpty(lang)
                     ? "english"
                     : lang;
-                
+
                 PlayerPrefs.SetString("Settings.Language", Language);
-                
+
                 LanguageUpdated?.Invoke();
             }
 

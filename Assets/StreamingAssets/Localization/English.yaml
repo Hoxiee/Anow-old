@@ -50,7 +50,7 @@ menu.main.singleplayer: Singleplayer
 menu.main.create_lobby: Create lobby
 
 # EDITOR MAIN TABS
-editor.main.tab.general: GENERAL
+editor.main.tab.general: A_GENERAL
 editor.main.tab.components: COMPONENTS
 editor.main.tab.save: SAVE
 editor.main.tab.exit: EXIT

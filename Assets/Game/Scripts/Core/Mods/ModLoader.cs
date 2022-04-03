@@ -7,20 +7,21 @@ namespace Game.Scripts.Core.Mods
 {
     public class ModLoader : MonoBehaviour
     {
-        internal static ModLoader Instance { get; private set; }
+        private static ModLoader _instance;
 
         [SerializeField] private bool loadMods = true;
         [Space]
         [SerializeField] private ModStorageSO modStorage;
 
-        public ModStorageSO ModStorage => modStorage;
+        public static ModStorageSO ModStorage { get; private set; }
 
         private void Awake()
         {
-            if (Instance == false)
+            if (_instance == false)
             {
-                Instance = this;
-                DontDestroyOnLoad(Instance);
+                _instance = this;
+                transform.SetParent(null);
+                DontDestroyOnLoad(_instance);
             }
             else
             {
@@ -28,6 +29,8 @@ namespace Game.Scripts.Core.Mods
                 return;
             }
 
+            ModStorage = modStorage;
+            
             ClearMods();
             InitMods();
         }
@@ -39,30 +42,28 @@ namespace Game.Scripts.Core.Mods
 
         private void InitMods()
         {
-            if (loadMods)
+            if (loadMods == false) return;
+            
+            if (!Directory.Exists(GameConfig.ModFolder))
             {
+                Directory.CreateDirectory(GameConfig.ModFolder);
+                return; // TODO: Make auto-downloading base mod
+            }
 
-                if (!Directory.Exists(GameConfig.ModFolder))
-                {
-                    Directory.CreateDirectory(GameConfig.ModFolder);
-                    return; // TODO: Make auto-downloading base mod
-                }
+            var modDirectories = new DirectoryInfo(GameConfig.ModFolder).GetDirectories();
 
-                var modDirectories = new DirectoryInfo(GameConfig.ModFolder).GetDirectories();
-
-                foreach (var modDirectory in modDirectories)
-                {
-                    TryLoadMod(modDirectory.Name);
-                }
+            foreach (var modDirectory in modDirectories)
+            {
+                TryLoadMod(modDirectory.Name);
             }
         }
 
-        private void ClearMods()
+        private static void ClearMods()
         {
-            modStorage.Clear();
+            ModStorage.Clear();
         }
 
-        private void TryLoadMod(string modDirectory)
+        private static void TryLoadMod(string modDirectory)
         {
             var modInfoPath = Path.Combine(GameConfig.ModFolder, modDirectory, "modinfo.yaml");
             
@@ -81,7 +82,7 @@ namespace Game.Scripts.Core.Mods
             }
             
             modInfo.Init(modDirectory);
-            modStorage.AddMod(modInfo);
+            ModStorage.AddMod(modInfo);
         }
     }
 }
