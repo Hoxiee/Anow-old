@@ -3,7 +3,7 @@ name: Anow
 version: 1.0.0
 game_version: 1.0.0
 author: Anow
-description: Basic content for Anow.
+description: Mod with the main content of <color=cyan>Anow</color>.
 icon: anow.png
 
 components: 
