@@ -181,7 +181,7 @@ GameObject:
   - component: {fileID: 4893579749982748575}
   - component: {fileID: 4793451036516494119}
   m_Layer: 5
-  m_Name: DD_Setting_
+  m_Name: Field_DD_
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

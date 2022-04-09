@@ -257,7 +257,7 @@ GameObject:
   - component: {fileID: 7361467612185104125}
   - component: {fileID: 5729919419659811577}
   m_Layer: 5
-  m_Name: TG_Setting_
+  m_Name: Field_TG_
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

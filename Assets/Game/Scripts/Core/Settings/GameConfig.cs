@@ -102,28 +102,6 @@ namespace Game.Scripts.Core.Settings
                 FPSCounterUpdated?.Invoke();
             }
 
-            internal static void SetScreenResolution(int width, int height)
-            {
-                Screen.SetResolution(width, height, Screen.fullScreen);
-
-                ResolutionUpdated?.Invoke();
-            }
-
-            internal static void SetFullScreen(bool fullscreen)
-            {
-                if (fullscreen)
-                {
-                    var lastResolution = Screen.resolutions.Last();
-                    Screen.SetResolution(lastResolution.width, lastResolution.height, true);
-                }
-                else
-                {
-                    Screen.SetResolution(Screen.width, Screen.height, false);
-                }
-
-                ScreenModeUpdated?.Invoke();
-            }
-
             internal static void SetVSync(bool enabled)
             {
                 VSync = enabled;
