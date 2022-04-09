@@ -1,6 +1,5 @@
 ﻿using System;
 using System.IO;
-using System.Linq;
 using Game.Scripts.Core.Localization;
 using UnityEngine;
 
@@ -48,6 +47,7 @@ namespace Game.Scripts.Core.Settings
             Settings.SetLanguage(PlayerPrefs.GetString("Settings.Language", DefaultLanguage));
             Settings.SetDiscordRichPresence(PlayerPrefs.GetInt("Settings.DiscordRP", 1) != 0);
             Settings.SetFPSCounter(PlayerPrefs.GetInt("Settings.FPSCounter", 0) != 0);
+            
             Settings.SetVSync(PlayerPrefs.GetInt("Settings.VSync", 0) != 0);
             Settings.SetFPS(PlayerPrefs.GetInt("Settings.FPS", 60));
         }
@@ -55,7 +55,7 @@ namespace Game.Scripts.Core.Settings
         internal static class Settings
         {
             internal static Action LanguageUpdated, DiscordRPUpdated, FPSCounterUpdated;
-            internal static Action ResolutionUpdated, ScreenModeUpdated, VSyncUpdated, FPSUpdated;
+            internal static Action VSyncUpdated, FPSUpdated;
 
             #region GAME
             
