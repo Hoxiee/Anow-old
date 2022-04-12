@@ -141,7 +141,7 @@ namespace Game.Scripts._DEBUG_.Modules
                 _player.CurrentCharacter.Heal();
             }
 
-            if (ConsoleBehaviour != null && ConsoleBehaviour.Logging)
+            if (DebugBehaviour.Logging)
             {
                 var value = isResurrected ? "resurrected" : "healed";
                 Debug.Log($"The character was <color=orange>{value}</color>");
@@ -152,7 +152,7 @@ namespace Game.Scripts._DEBUG_.Modules
         {
             if (_player.CurrentCharacter.Stamina >= _player.CurrentCharacter.Stats.Data.Dash.Stamina) return;
 
-            if (ConsoleBehaviour != null && ConsoleBehaviour.Logging)
+            if (DebugBehaviour.Logging)
             {
                 Debug.Log($"The character's <color=orange>stamina</color> has been restored " +
                           $"(<color=orange>{_player.CurrentCharacter.Stamina}</color> => " +
@@ -168,7 +168,7 @@ namespace Game.Scripts._DEBUG_.Modules
             
             var damageCount = Convert.ToInt32(inputDamage.text);
             
-            if (ConsoleBehaviour != null && ConsoleBehaviour.Logging)
+            if (DebugBehaviour.Logging)
             {
                 Debug.Log($"The character has been <color=orange>damaged</color> " +
                           $"(<color=orange>{damageCount}</color>)");

@@ -3,18 +3,18 @@ using Game.Scripts.Core.MenuManagement;
 using Game.Scripts.Core.Mods;
 using Game.Scripts.Gameplay.Player;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
 namespace Game.Scripts._DEBUG_
 {
     public class DebugBehaviour : MonoBehaviour
     {
         [SerializeField] private DebugMenuState state;
+        [SerializeField] private bool logging;
 
         [Header("General")]
         [SerializeField] private RectTransform debugMenu;
-        [SerializeField] private ConsoleBehaviour debugConsole;
 
         [Header("Modules")]
         [SerializeField] private DebugModuleCharacter moduleCharacter;
@@ -22,9 +22,16 @@ namespace Game.Scripts._DEBUG_
         
         [Header("Android buttons")]
         [SerializeField] private RectTransform androidButtons;
-        [SerializeField] private Button buttonToggleConsole;
 
         public MenuManager MenuManager { get; private set; }
+        public bool Logging { get; }
+
+        private readonly InputAction _toggleDebugMenuInput = new InputAction();
+
+        public DebugBehaviour()
+        {
+            Logging = logging;
+        }
 
         private void Awake()
         {
@@ -36,9 +43,14 @@ namespace Game.Scripts._DEBUG_
             {
                 Destroy(gameObject);
             }
-
-            moduleCharacter.Init(this, debugConsole);
-            moduleManagers.Init(this, debugConsole, true);
+            
+            moduleCharacter.Init(this);
+            moduleManagers.Init(this, true);
+            
+            _toggleDebugMenuInput.AddBinding("<Keyboard>/tab");
+            _toggleDebugMenuInput.AddBinding("<XInputController>/select", "SlowTap(duration=1)");
+            _toggleDebugMenuInput.Enable();
+            _toggleDebugMenuInput.performed += _ => ToggleMenu();
 
             SceneManager.sceneLoaded += OnSceneChanged;
         }
@@ -51,11 +63,6 @@ namespace Game.Scripts._DEBUG_
             androidButtons.gameObject.SetActive(false);
 #else
             androidButtons.gameObject.SetActive(true);
-            
-            if (debugConsole == null)
-            {
-                buttonToggleConsole.gameObject.SetActive(false);
-            }
 #endif
         }
 
@@ -71,23 +78,6 @@ namespace Game.Scripts._DEBUG_
                 var playerSpawner = FindObjectOfType<PlayerSpawner>();
                 playerSpawner.SpawnPlayer().ChangeCharacter(ModLoader.ModStorage.AllCharacters[0]);
             } // ! 
-            
-            if (Input.GetKeyDown(KeyCode.Tab))
-            {
-                ToggleMenu();
-            }
-            
-            if (Input.GetKeyDown(KeyCode.RightAlt))
-            {
-                if (moduleManagers.Enabled)
-                {
-                    moduleManagers.Disable();
-                }
-                else
-                {
-                    moduleManagers.Enable();
-                }
-            }
 
             ChangeToSuitableState();
 
@@ -107,7 +97,7 @@ namespace Game.Scripts._DEBUG_
             }
         }
 
-        private void ToggleMenu()
+        public void ToggleMenu()
         {
             debugMenu.gameObject.SetActive(!debugMenu.gameObject.activeSelf);
             
@@ -119,18 +109,6 @@ namespace Game.Scripts._DEBUG_
                 moduleCharacter.DeactivateInput();
             else
                 moduleCharacter.ActivateInput();
-        }
-
-        public void Button_Android_ToggleDebugMenu()
-        {
-            ToggleMenu();
-        }
-        
-        public void Button_Android_ToggleConsole()
-        {
-            if (debugConsole == null) return;
-            
-            debugConsole.ToggleConsole();
         }
 
         private void ChangeToSuitableState()
@@ -152,11 +130,6 @@ namespace Game.Scripts._DEBUG_
 
         private void OnSceneChanged(Scene scene, LoadSceneMode loadSceneMode)
         {
-            if (debugConsole != null && debugConsole.Logging)
-            {
-                Debug.Log($"<color=#FFF666>Scene changed</color> => <color=lime>\"{scene.name}\"</color>");
-            }
-            
             MenuManager = FindObjectOfType<MenuManager>();
             
             moduleCharacter.ModuleReload();
