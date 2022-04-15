@@ -14,5 +14,5 @@ EditorBuildSettings:
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: 1b5cea959073a2d4c8d29eccf803720b,
       type: 2}
-    com.unity.input.settings: {fileID: 11400000, guid: fb4e6a1006547cf499c64da4b2863fef,
+    com.unity.input.settings: {fileID: 11400000, guid: c89324cee0aee134c95d75dfb0ffe855,
       type: 2}
