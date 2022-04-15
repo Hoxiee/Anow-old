@@ -165,12 +165,12 @@ namespace Plugins.CommandTerminal
 
             _toggleConsoleSmallInput.performed += delegate
             {
-                ToggleState(TerminalState.OpenSmall);
+                ToggleToSmall();
                 _initialOpen = true;
             };
             _toggleConsoleFullInput.performed += delegate
             {
-                ToggleState(TerminalState.OpenFull);
+                ToggleToFull();
                 _initialOpen = true;
             };
         }
