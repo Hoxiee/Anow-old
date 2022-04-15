@@ -7,8 +7,8 @@ namespace Game.Scripts.UI.Base.Components
     [RequireComponent(typeof(Toggle))]
     public class ToggleSplitter : MonoBehaviour
     {
-        [SerializeField] private Toggle.ToggleEvent toggleOn = new Toggle.ToggleEvent();
-        [SerializeField] private Toggle.ToggleEvent toggleOff = new Toggle.ToggleEvent();
+        [SerializeField] private Toggle.ToggleEvent toggleOn = new();
+        [SerializeField] private Toggle.ToggleEvent toggleOff = new();
 
         private void Start()
         {

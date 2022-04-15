@@ -12,7 +12,7 @@ namespace Game.Scripts.Core.Localization
         private static GameLocalization _instance;
 
         internal static Language CurrentLanguage { get; private set; }
-        internal static List<Language> Languages { get; } = new List<Language>();
+        internal static List<Language> Languages { get; } = new();
 
         private void Awake()
         {
@@ -113,10 +113,6 @@ namespace Game.Scripts.Core.Localization
                 
                 Keys = YamlDeserializer
                     .TryDeserialize<Dictionary<string, string>>(new FileInfo(_languageFilePath).OpenText());
-                
-                #if UNITY_EDITOR && _debugMode == true
-                Debug.Log($"[<color=lime>LOCALIZATION</color>] Loaded keys - <color=yellow>{Name}</color>");
-                #endif
             }
 
             public string GetString(string key)

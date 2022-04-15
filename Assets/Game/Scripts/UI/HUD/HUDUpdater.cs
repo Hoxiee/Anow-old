@@ -25,7 +25,7 @@ namespace Game.Scripts.UI.HUD
         private float _defaultDefSliderPositionY;
         private float _defaultDashBarSizeX;
         private float _defaultDefSliderSizeX;
-        private readonly List<Image> _dashBarImagePool = new List<Image>();
+        private readonly List<Image> _dashBarImagePool = new();
 
         private void Start()
         {
@@ -52,10 +52,10 @@ namespace Game.Scripts.UI.HUD
         {
             if (_player != null && _player.CurrentCharacter.Stats.Data.Dash.Type != CharacterComponent.CharacterDashType.None)
             {
-                if (_player.CurrentCharacter.StaminaRegenCooldown >= _player.CurrentCharacter.Stats.Data.Dash.Regen)
-                    regenTimerText.text = string.Empty;
-                else
-                    regenTimerText.text = $"{_player.CurrentCharacter.StaminaRegenCooldown:F2}";
+                regenTimerText.text =
+                    _player.CurrentCharacter.StaminaRegenCooldown >= _player.CurrentCharacter.Stats.Data.Dash.Regen
+                        ? string.Empty
+                        : $"{_player.CurrentCharacter.StaminaRegenCooldown:F2}";
             }
         }
 

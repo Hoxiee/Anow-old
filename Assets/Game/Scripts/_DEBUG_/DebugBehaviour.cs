@@ -26,7 +26,7 @@ namespace Game.Scripts._DEBUG_
         public MenuManager MenuManager { get; private set; }
         public bool Logging { get; }
 
-        private readonly InputAction _toggleDebugMenuInput = new InputAction();
+        private readonly InputAction _toggleDebugMenuInput = new();
 
         public DebugBehaviour()
         {

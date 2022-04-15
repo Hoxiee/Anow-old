@@ -85,7 +85,7 @@ namespace Game.Scripts.UI.ModManager.Discover
                     Message = $"Do you wish to unsubscribe from {profile.name} and uninstall it from your system?",
                     Buttons = new List<Dialog.DialogData.DialogButton>
                     {
-                        new Dialog.DialogData.DialogButton
+                        new()
                         {
                             Text = "CANCEL",
                             Color = new Color(0.99607f, 0.77647f, 0.73725f, 1),
@@ -95,7 +95,7 @@ namespace Game.Scripts.UI.ModManager.Discover
                                 MenuManager.Instance.CloseDialog();
                             }
                         },
-                        new Dialog.DialogData.DialogButton
+                        new()
                         {
                             Text = "SUBMIT",
                             Color = new Color(0.85882f, 0.99607f, 0.73725f, 1),

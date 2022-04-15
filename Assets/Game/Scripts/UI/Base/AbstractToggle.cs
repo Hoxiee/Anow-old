@@ -1,8 +1,10 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 using UnityEngine.UI;
 
 namespace Game.Scripts.UI.Base
 {
+    [Obsolete("Very obsolete")]
     [RequireComponent(typeof(Toggle))]
     public abstract class AbstractToggle : MonoBehaviour
     {

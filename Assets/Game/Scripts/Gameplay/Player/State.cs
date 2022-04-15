@@ -4,8 +4,8 @@ namespace Game.Scripts.Gameplay.Player
 {
     public abstract class State
     {
-        protected CharacterBehaviour Character;
-        protected StateMachine StateMachine;
+        protected readonly CharacterBehaviour Character;
+        protected readonly StateMachine StateMachine;
 
         protected State(CharacterBehaviour character, StateMachine stateMachine)
         {

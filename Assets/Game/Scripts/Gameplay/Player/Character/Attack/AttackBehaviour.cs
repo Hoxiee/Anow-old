@@ -10,7 +10,7 @@ namespace Game.Scripts.Gameplay.Player.Character.Attack
     {
         [SerializeField] private AttackTrigger attackTriggerPrefab;
         
-        private readonly List<GameObject> _targets = new List<GameObject>();
+        private readonly List<GameObject> _targets = new();
 
         internal IEnumerable<GameObject> Targets => _targets;
         

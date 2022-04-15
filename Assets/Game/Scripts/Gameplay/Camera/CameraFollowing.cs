@@ -4,7 +4,6 @@ using UnityEngine;
 namespace Game.Scripts.Gameplay.Camera
 {
     // TODO: Add null target handler
-    // TODO: Add zoom system
     public class CameraFollowing : MonoBehaviour
     {
         [SerializeField] private bool isFollow = true;
@@ -25,10 +24,13 @@ namespace Game.Scripts.Gameplay.Camera
         public bool IsFollow => isFollow;
         public float Zoom => zoom;
 
-        private void Start()
+        private void Awake()
         {
             Camera = GetComponent<UnityEngine.Camera>();
-            
+        }
+
+        private void Start()
+        {
             ChangeZoom(zoom);
         }
 

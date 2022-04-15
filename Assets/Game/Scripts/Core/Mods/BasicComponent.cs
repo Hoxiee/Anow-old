@@ -16,7 +16,7 @@ namespace Game.Scripts.Core.Mods
         public string ModId;
         [YamlIgnore] public Sprite Icon { get; private set; }
 
-        public Dictionary<string, AnimationInfo> Animations = new Dictionary<string, AnimationInfo>();
+        public Dictionary<string, AnimationInfo> Animations = new();
         public Dictionary<string, Dictionary<string, string>> Localization;
 
         [YamlMember(Alias = "icon")]
@@ -48,22 +48,22 @@ namespace Game.Scripts.Core.Mods
             {
                 var zeroAnimationKeys = new List<string>();
                 
-                foreach (var animationKeyValue in Animations)
+                foreach (var (key, value) in Animations)
                 {
-                    if (animationKeyValue.Value == null)
+                    if (value == null)
                     {
-                        zeroAnimationKeys.Add(animationKeyValue.Key);
+                        zeroAnimationKeys.Add(key);
                         continue;
                     }
                     
-                    animationKeyValue.Value.Init(animationKeyValue.Key, absComponentPath);
+                    value.Init(key, absComponentPath);
                     
-                    if (animationKeyValue.Value.Frames.Count <= 0)
-                        zeroAnimationKeys.Add(animationKeyValue.Key);
+                    if (value.Frames.Count <= 0)
+                        zeroAnimationKeys.Add(key);
 
-                    if (animationKeyValue.Value.Framerate < 5 || animationKeyValue.Value.Framerate > 14)
+                    if (value.Framerate is < 5 or > 14)
                     {
-                        NotLoaded(componentPath, $"Animation \"{animationKeyValue.Value.Name}\" framerate is incorrect, must be from 5 to 14");
+                        NotLoaded(componentPath, $"Animation \"{value.Name}\" framerate is incorrect, must be from 5 to 14");
                     }
                 }
 

@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
@@ -15,7 +16,7 @@ namespace Game.Scripts.UI.Base.Components
         
         [Header("Info")]
         [SerializeField] private TabButton selectedTab;
-        [SerializeField] private List<TabButton> tabButtons = new List<TabButton>();
+        [SerializeField] private List<TabButton> tabButtons = new();
 
         public TabButton SelectedTab => selectedTab;
 
@@ -167,6 +168,10 @@ namespace Game.Scripts.UI.Base.Components
                     DeselectAllTabs();
 
                     break;
+                }
+                default:
+                {
+                    throw new ArgumentOutOfRangeException();
                 }
             }
         }

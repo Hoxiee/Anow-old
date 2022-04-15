@@ -8,7 +8,7 @@ namespace Game.Scripts.Core.Mods
     [CreateAssetMenu(menuName = "Anow/Mods/ModStorage", fileName = "ModStorage", order = 0)]
     public class ModStorageSO : ScriptableObject
     {
-        [SerializeField] private List<ModInfo> mods = new List<ModInfo>();
+        [SerializeField] private List<ModInfo> mods = new();
 
         internal List<ModInfo> Mods => mods;
         internal List<CharacterComponent> AllCharacters => mods.SelectMany(x => x.Characters).ToList();

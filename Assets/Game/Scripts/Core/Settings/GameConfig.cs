@@ -115,7 +115,7 @@ namespace Game.Scripts.Core.Settings
 
             internal static void SetFPS(int fps)
             {
-                Application.targetFrameRate = fps > 14 && fps < 1000 ? fps : 60;
+                Application.targetFrameRate = fps is > 14 and < 1000 ? fps : 60;
 
                 PlayerPrefs.SetInt("Settings.FPS", Application.targetFrameRate);
                 

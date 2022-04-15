@@ -20,7 +20,7 @@ namespace Game.Scripts.UI.SettingsUI.Pages
 
         private void InitLanguages()
         {
-            if (GameLocalization.Languages != null && GameLocalization.Languages.Count > 0)
+            if (GameLocalization.Languages is {Count: > 0})
             {
                 dropdownLanguages.AddOptions(GameLocalization.GetAvailableLanguageNames());
 

@@ -18,7 +18,7 @@ namespace Game.Scripts.Gameplay.Player.Character
         [SerializeField] private GameObject trailShadowPrefab;
 
         #region PRIVATE COMPONENTS
-        private readonly StateMachine _stateMachine = new StateMachine();
+        private readonly StateMachine _stateMachine = new();
         private SpriteRenderer _spriteRenderer;
         private TrailRenderer _trailColor;
         private ShadowTrail _trailShadow;

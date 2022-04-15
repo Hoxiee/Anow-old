@@ -12,10 +12,9 @@ namespace Game.Scripts.UI.Base.Components
         [SerializeField] private GameObject offDisplay;
 
         private bool _isOn;
-        
-        public bool IsOn
+
+        private bool IsOn
         {
-            get => _isOn;
             set
             {
                 if (_isOn == value) return;

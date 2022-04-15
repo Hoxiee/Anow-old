@@ -101,17 +101,17 @@ namespace Game.Scripts.UI.CharacterSelectorUI
 
             #region Data
             var characterData = $"hp: <color=red>{_character.Data.Hp}</color>";
-            
+
             if (_character.Data.Def > 0)
                 characterData += $"\n----------------------\n" +
                                  $"def: <color=grey>{_character.Data.Def}</color>\n" +
                                  $"def regen: <color=orange>{_character.Data.DefRegen:F1}</color>s";
-            
+
             characterData += $"\n----------------------\n" +
                              $"speed: <color=lime>{_character.Data.Speed:F1}</color>";
-            
+
             if (_character.Data.Dash.Type != CharacterComponent.CharacterDashType.None)
-                characterData += 
+                characterData +=
                     $"\n----------------------\n" +
                     $"stamina: <color=cyan>{_character.Data.Dash.Stamina}</color>\n" +
                     $"stamina regen: <color=orange>{_character.Data.Dash.Regen:F1}</color>s\n" +
@@ -128,7 +128,6 @@ namespace Game.Scripts.UI.CharacterSelectorUI
             characterWeapon += "]\n";
 
             characterWeaponDataText.text = characterWeapon;
-
             #endregion
 
             #region Description

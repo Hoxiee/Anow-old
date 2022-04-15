@@ -5,7 +5,7 @@ namespace Game.Scripts.Editor
 {
     public class EditorTweaks : EditorWindow
     {
-        [MenuItem("Anow/Clear player prefs")]
+        [MenuItem("Anow/Clear All PlayerPrefs")]
         public static void ClearPlayerPrefs()
         {
             PlayerPrefs.DeleteAll();

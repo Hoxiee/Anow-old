@@ -20,7 +20,7 @@ namespace Game.Scripts.Core.Mods
         [field: SerializeField] internal string AuthorLink { get; private set; }
         [field: SerializeField] internal string Description { get; private set; }
         [field: SerializeField] [YamlIgnore] internal Sprite Icon { get; private set; }
-        [field: SerializeField] internal List<Sprite> Images { get; private set; } = new List<Sprite>();
+        [field: SerializeField] internal List<Sprite> Images { get; private set; } = new();
         #endregion
 
         #region COMPONENT FIELDS AND PROPERTIES
@@ -48,10 +48,10 @@ namespace Game.Scripts.Core.Mods
 
         [field: SerializeField]
         [YamlMember(Alias = "components")]
-        public ComponentPathsData ComponentPaths = new ComponentPathsData();
+        public ComponentPathsData ComponentPaths = new();
         
         [field: SerializeField]
-        public List<LoadingException> NotLoadedComponents = new List<LoadingException>();
+        public List<LoadingException> NotLoadedComponents = new();
         #endregion
 
         internal void Init(string path)

@@ -9,7 +9,8 @@ namespace Game.Scripts.Gameplay.Player
     public class InteractionHandler : MonoBehaviour
     {
         [SerializeField] private GameObject tooltipPrefab;
-        [Space] [SerializeField] private List<GameObject> nearestObjects;
+        [Space]
+        [SerializeField] private List<GameObject> nearestObjects;
         [SerializeField] private GameObject nearestObject;
 
         internal GameObject NearestObject => nearestObject;

@@ -14,7 +14,7 @@ namespace Game.Scripts.Core.MenuManagement
         [SerializeField] private Menu startingMenu;
         [SerializeField] private Canvas canvasUI;
         [SerializeField] private Menu[] menus;
-        [SerializeField] private List<Menu> menuObjects = new List<Menu>();
+        [SerializeField] private List<Menu> menuObjects = new();
 
         [Header("Dialog")]
         [SerializeField] private Dialog dialog;
@@ -22,7 +22,7 @@ namespace Game.Scripts.Core.MenuManagement
         public Menu CurrentMenu => currentMenu;
         public IEnumerable<Menu> Menus => menus;
         
-        private readonly Stack<Menu> _history = new Stack<Menu>();
+        private readonly Stack<Menu> _history = new();
         private Dialog _cachedDialog;
 
         private void Awake()
