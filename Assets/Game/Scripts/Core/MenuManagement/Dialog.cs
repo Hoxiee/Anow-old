@@ -28,7 +28,7 @@ namespace Game.Scripts.Core.MenuManagement
             headerText.text = data.Header;
             messageText.text = data.Message;
 
-            data.Buttons.ForEach(button =>
+            foreach (var button in data.Buttons)
             {
                 var buttonObj = Instantiate(buttonTemplate, buttonLayout);
 
@@ -36,7 +36,7 @@ namespace Game.Scripts.Core.MenuManagement
                 buttonObj.GetComponentInChildren<Text>().text = button.Text;
                 buttonObj.targetGraphic.color = button.Color;
                 buttonObj.onClick.AddListener(() => button.Callback());
-            });
+            }
         }
         
         public struct DialogData

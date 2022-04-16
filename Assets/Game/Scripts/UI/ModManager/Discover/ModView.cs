@@ -79,7 +79,7 @@ namespace Game.Scripts.UI.ModManager.Discover
         {
             if (profile != null)
             {
-                MenuManager.Instance.ShowDialog(new Dialog.DialogData
+                var dialog = new Dialog.DialogData
                 {
                     Header = "Unsubscribe Confirmation",
                     Message = $"Do you wish to unsubscribe from {profile.name} and uninstall it from your system?",
@@ -106,7 +106,9 @@ namespace Game.Scripts.UI.ModManager.Discover
                             }
                         }
                     }
-                });
+                };
+                
+                MenuManager.Instance.ShowDialog(dialog);
             }
         }
 

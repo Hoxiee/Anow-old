@@ -10,6 +10,8 @@ namespace Game.Scripts._DEBUG_
 {
     public class DebugBehaviour : MonoBehaviour
     {
+        private DebugBehaviour _instance;
+        
         [SerializeField] private DebugMenuState state;
         [SerializeField] private bool logging;
 
@@ -35,21 +37,24 @@ namespace Game.Scripts._DEBUG_
 
         private void Awake()
         {
-            if (FindObjectsOfType<DebugBehaviour>()?.Length == 1)
+            if (_instance == false)
             {
-                DontDestroyOnLoad(this);
+                _instance = this;
+                transform.SetParent(null);
+                DontDestroyOnLoad(_instance);
             }
             else
             {
                 Destroy(gameObject);
             }
-            
+
             moduleCharacter.Init(this);
             moduleManagers.Init(this, true);
             
-            _toggleDebugMenuInput.AddBinding("<Keyboard>/tab");
+            _toggleDebugMenuInput.AddBinding("<Keyboard>/tab", "SlowTap(duration=0.4)");
             _toggleDebugMenuInput.AddBinding("<XInputController>/select", "SlowTap(duration=1)");
             _toggleDebugMenuInput.Enable();
+            
             _toggleDebugMenuInput.performed += _ => ToggleMenu();
 
             SceneManager.sceneLoaded += OnSceneChanged;
