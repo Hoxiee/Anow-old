@@ -95,14 +95,23 @@ namespace CC.Console
         // try to execute the command
         public static void ExecuteCommand(string name, string[] args)
         {
-            try
+            if (Commands.ContainsKey(name.ToLower()))
             {
                 Commands[name.ToLower()].Handler(args);
             }
-            catch
+            else
             {
                 Console.LogError($"Command \"{ name }\" not found");
             }
+            
+            // try
+            // {
+            //     Commands[name.ToLower()].Handler(args);
+            // }
+            // catch
+            // {
+            //     Console.LogError($"Command \"{ name }\" not found");
+            // }
         }
 
         #region Default Commands

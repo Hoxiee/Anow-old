@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
@@ -79,20 +80,19 @@ namespace Game.Scripts.Core.MenuManagement
         {
             foreach (var menu in menus)
             {
-                if (menu is T)
+                if (menu is not T) continue;
+                
+                if (currentMenu != null)
                 {
-                    if (currentMenu != null)
+                    if (remember)
                     {
-                        if (remember)
-                        {
-                            _history.Push(currentMenu);
-                        }
-
-                        currentMenu.Hide();
+                        _history.Push(currentMenu);
                     }
 
-                    ShowOrInstantiate(menu);
+                    currentMenu.Hide();
                 }
+
+                ShowOrInstantiate(menu);
             }
         }
 
@@ -109,6 +109,30 @@ namespace Game.Scripts.Core.MenuManagement
             }
             
             ShowOrInstantiate(menu);
+        }
+
+        public bool Show(string menuName, bool remember = true)
+        {
+            if (string.IsNullOrEmpty(menuName)) return false;
+
+            var menu = menus.ToList().Find(m => string.Equals(m.GetType().Name, menuName, 
+                StringComparison.CurrentCultureIgnoreCase));
+
+            if (menu == null) return false;
+
+            if (currentMenu != null)
+            {
+                if (remember)
+                {
+                    _history.Push(currentMenu);
+                }
+                
+                currentMenu.Hide();
+            }
+
+            ShowOrInstantiate(menu);
+
+            return true;
         }
 
         public void ShowLast()
