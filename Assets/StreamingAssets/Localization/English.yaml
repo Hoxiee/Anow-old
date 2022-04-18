@@ -49,6 +49,12 @@ menu.lobby.input.room_name.placeholder: Room name...
 menu.main.singleplayer: Singleplayer
 menu.main.create_lobby: Create lobby
 
+# INGAME MENU CHARACTER
+menu.ingame.character.tab.profile: PROFILE
+menu.ingame.character.tab.inventory: INVENTORY
+menu.ingame.character.tab.weapon: WEAPON
+menu.ingame.character.tab.skills: SKILLS
+
 # EDITOR MAIN TABS
 editor.main.tab.general: A_GENERAL
 editor.main.tab.components: COMPONENTS
