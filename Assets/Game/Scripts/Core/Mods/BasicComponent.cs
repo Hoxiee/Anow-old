@@ -33,7 +33,7 @@ namespace Game.Scripts.Core.Mods
 
             var absComponentPath = Path.Combine(modPath, "Components", componentPath);
 
-            if (Id.Length < 3 || Id.Length > 48)
+            if (Id.Length is < 3 or > 48)
             {
                 NotLoaded(componentPath, "ID length out of range");
                 return;

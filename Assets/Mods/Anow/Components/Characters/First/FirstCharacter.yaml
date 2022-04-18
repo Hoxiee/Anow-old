@@ -9,8 +9,12 @@
 #   {value} - default
 
 id: FirstCharacter          # [3-48] # Unique identifier for character
-art: art.png                # Path to art in character selection
 icon: icon.png              # Relative path to png image, must be square [width=height]
+
+art:
+    image: art.png
+    size: {x: 1, y: 1}
+    offset: {x: 0, y: 0}
 
 # All basic stats and data in character
 # Important for declaration
